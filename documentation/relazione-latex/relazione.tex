@@ -40,6 +40,8 @@
 \usepackage{color}
 \usepackage{float}
 \usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{img/greenIT/}{img/websiteCarbon/}}
 \hypersetup{
     colorlinks=true,
     linkcolor=primary,
@@ -465,16 +467,96 @@
     \subsection{Ambientale \& Tecnico}
 
     \subsubsection{EcoIndex}
+    Di seguito sono riportati i principali risultati del report generato tramite EcoIndex per l'applicazione nella versione \emph{before}.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.95\textwidth]{img/ecoIndex/before/report-1.png}
+    \end{figure}
+    \clearpage
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.95\textwidth]{img/ecoIndex/before/report-2.png}
+    \end{figure}
+    \clearpage
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.95\textwidth]{img/ecoIndex/before/report-3.png}
+        \caption{Principali risultati del report di EcoIndex (\emph{before}).}
+        \label{fig:ecoindex-before}
+    \end{figure}
 
     \subsubsection{GreenIT Analysis}
+    Di seguito sono riportati i report generati dall'estensione GreenIT Analysis per le principali viste dell'applicazione nella versione \emph{before}.
 
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.92\textwidth]{before/login-1.png}\\[0.4em]
+        \includegraphics[width=0.92\textwidth]{before/login-2.png}
+        \caption{Analisi GreenIT della pagina di Login (\emph{before}).}
+        \label{fig:greenit-before-login}
+    \end{figure}
 
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.92\textwidth]{before/registration-1.png}\\[0.4em]
+        \includegraphics[width=0.92\textwidth]{before/registration-2.png}
+        \caption{Analisi GreenIT della pagina di Registrazione (\emph{before}).}
+        \label{fig:greenit-before-registration}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.92\textwidth]{before/dashboard-1.png}\\[0.4em]
+        \includegraphics[width=0.92\textwidth]{before/dashboard-2.png}
+        \caption{Analisi GreenIT della Dashboard Candidato (\emph{before}).}
+        \label{fig:greenit-before-dashboard}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.92\textwidth]{before/resume-builder-1.png}\\[0.4em]
+        \includegraphics[width=0.92\textwidth]{before/resume-builder-2.png}
+        \caption{Analisi GreenIT della pagina Resume Builder (\emph{before}).}
+        \label{fig:greenit-before-resume-builder}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.92\textwidth]{before/search-job-1.png}\\[0.4em]
+        \includegraphics[width=0.92\textwidth]{before/search-job-2.png}
+        \caption{Analisi GreenIT della pagina di Ricerca Lavori (\emph{before}).}
+        \label{fig:greenit-before-search-job}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.92\textwidth]{before/reset-password-1.png}\\[0.4em]
+        \includegraphics[width=0.92\textwidth]{before/reset-password-2.png}
+        \caption{Analisi GreenIT della pagina di Reset Password (\emph{before}).}
+        \label{fig:greenit-before-reset-password}
+    \end{figure}
 
 
     \subsubsection{Website Carbon Calculator}
+    Di seguito è riportato il report generato tramite Website Carbon Calculator per l'applicazione nella versione \emph{before}.
 
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.78\textwidth]{img/websiteCarbon/before/report-1.png}\\[0.35em]
+        \includegraphics[width=0.78\textwidth]{img/websiteCarbon/before/report-2.png}\\[0.35em]
+        \includegraphics[width=0.78\textwidth]{img/websiteCarbon/before/report-3.png}
+    \end{figure}
 
-
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.78\textwidth]{img/websiteCarbon/before/report-4.png}\\[0.35em]
+        \includegraphics[width=0.78\textwidth]{img/websiteCarbon/before/report-5.png}
+        \caption{Report completo di Website Carbon Calculator (\emph{before}).}
+        \label{fig:websitecarbon-before}
+    \end{figure}
 
     \subsubsection{Creedengo}
 
@@ -558,7 +640,7 @@
     Per cui le issues segnalate da Creedengo nella misurazione \texttt{after} che appartengono a
     queste categorie sono stati considerati come falsi positivi.
 
-    \subsubsection{Performance e Microbenchmark -- Anlisi dinamica}
+    \subsubsection{Performance e Microbenchmark -- Analisi dinamica}
     Sulla base dei risultati dei test di microbenchmark e performance sono state individuate le
     funzionalità più critiche in termini di consumo energetico e prestazioni, sulle quali sono state
     valutate delle possibili ottimizzazioni ispezionando il codice. In particolare le funzionalità più
