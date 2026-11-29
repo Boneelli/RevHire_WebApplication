@@ -40,6 +40,7 @@
 \usepackage{color}
 \usepackage{float}
 \usepackage{booktabs}
+\usepackage{subcaption}
 \usepackage{graphicx}
 \graphicspath{{img/greenIT/}{img/websiteCarbon/}}
 \hypersetup{
@@ -64,19 +65,24 @@
         \vspace{0.8cm}
         {\color{primary}\rule{0.5\textwidth}{0.8pt}\par}
         \vspace{0.8cm}
-        {\large Corso di Sustainable Software Engineering a.a. 2026/2027\par}
+        {\large Corso di Sustainable Software Engineering a.a. 2026/2027\\
+        \href{https://github.com/Boneelli/RevHire_WebApplication}{Link al repository GitHub}\par}
         \vfill
         {\large
-        Alessandro Bonelli [NF22500420]\\[0.3em]
+        Elisa Picilli [NF22500332]\\[0.3em]
         Alessia Gatto [NF22500351]\\[0.3em]
-        Elisa Picilli [NF22500332]\par}
+        Alessandro Bonelli [NF22500420]\par}
         \vspace*{3cm}
     \end{titlepage}
 
     \tableofcontents
     \newpage
 
-% Contenuto
+%-----------------------------------------------------------------------------------------------%
+%-----------------------------------------------------------------------------------------------%
+% INTRODUZIONE
+%-----------------------------------------------------------------------------------------------%
+%-----------------------------------------------------------------------------------------------%
     \section{Introduzione}
 
     \subsection{Descrizione del progetto originale}
@@ -140,6 +146,14 @@
     Mockito, e il codice dei test è organizzato come quello dell'applicazione
     (controller, servizi e repository).
 
+
+%-----------------------------------------------------------------------------------------------%
+%-----------------------------------------------------------------------------------------------%
+% CAPITOLO 2: OBIETTIVI
+%-----------------------------------------------------------------------------------------------%
+%-----------------------------------------------------------------------------------------------%
+
+
     \section{Obiettivi}
     L'obiettivo del progetto è quello di misurare le prestazioni del sistema attuale
     in merito ai 4 pilastri della sostenibilità software (ambientale, tecnica, sociale ed economica), al fine
@@ -156,25 +170,29 @@
     \textbf{Descrizione:} Misurare le prestazioni del back-end di RevHire in termini di consumo energetico e di efficienza
     delle funzionalità core, al fine di individuare eventuali criticità e proporre ottimizzazioni. In particolare, lo scopo è di misurare il
     consumo energetico durante scenari di esecuzione riproducibili e sotto carico.\\
-    \textbf{Tool(s):} \texttt{EnergiBridge}
+    \textbf{Tool(s):} \texttt{EnergiBridge}\\
+    \textbf{SDG collegati:} \textbf{SDG 7} (\textit{Affordable and Clean Energy}) e \textbf{SDG 13} (\textit{Climate Action}), poiché l'ottimizzazione del consumo energetico lato server riduce gli sprechi elettrici e le emissioni di gas serra associate all'esecuzione del software.
 
     \item[G2 -- Analisi delle prestazioni energetiche del front-end]
     \textbf{Descrizione:} Analizzare le prestazioni energetiche del front-end di RevHire, misurando il consumo di energia durante l'interazione degli utenti con l'applicazione.
     In particolare, lo scopo è di analizzare la complessità delle pagine, il peso delle risorse e il numero di richieste HTTP. \\
-    \textbf{Tool(s):} \texttt{EcoIndex}, \texttt{GreenIT Analysis}, \texttt{Website Carbon Calculator}
+    \textbf{Tool(s):} \texttt{EcoIndex}, \texttt{GreenIT Analysis}, \texttt{Website Carbon Calculator}\\
+    \textbf{SDG collegati:} \textbf{SDG 12} (\textit{Responsible Consumption and Production}) e \textbf{SDG 13} (\textit{Climate Action}), in quanto la riduzione del peso delle pagine e del traffico di rete limita il consumo di risorse sui dispositivi client e l'impronta carbonica dell'interazione digitale.
     \end{description}
     
     \subsection{Obiettivi per la sostenibilità tecnica}
     \begin{description}[style=nextline, leftmargin=1em, itemsep=1em]
     \item[G3 -- Rilevamento di criticità strutturali nel codice sorgente]
     \textbf{Descrizione:} Il tool scelto consente di rilevare le criticità strutturali (dal punto di vista energetico) e le violazioni delle best practices di sviluppo presenti nel codice sorgente di RevHire, al fine di identificare possibili miglioramenti e ottimizzazioni. \\
-    \textbf{Tool(s):} \texttt{Creedengo, utilizzato come plugin di SonarQube}
+    \textbf{Tool(s):} \texttt{Creedengo, utilizzato come plugin di SonarQube}\\
+    \textbf{SDG collegati:} \textbf{SDG 12} (\textit{Responsible Consumption and Production}) e \textbf{SDG 8} (\textit{Decent Work and Economic Growth}), poiché l'adozione di standard di \textit{green coding} e la rimozione di inefficienze strutturali riducono lo spreco computazionale e aumentano la manutenibilità del codice, migliorando al contempo la \textit{Developer Experience} e riducendo lo stress legato alla gestione del debito tecnico.
 
     \item[G4 -- Analisi delle prestazioni e del comportamento del backend]
     \textbf{Descrizione:} L'analisi è volta a esaminare il comportamento del sistema in condizioni di carico,
     individuare eventuali limitazioni nell'elaborazione e verificare l'efficacia degli interventi di ottimizzazione sulle prestazioni complessive e sulle singole componenti.
     \\
-    \textbf{Tool(s):} \texttt{JMH, JMeter}
+    \textbf{Tool(s):} \texttt{JMH, JMeter}\\
+    \textbf{SDG collegati:} \textbf{SDG 9} (\textit{Industry, Innovation, and Infrastructure}), in quanto migliorare la scalabilità e l'efficienza elaborativa contribuisce a costruire un'infrastruttura digitale resiliente e capace di gestire i carichi senza sovradimensionamenti hardware.
     \end{description}
 
     \subsection{Obiettivi per la sostenibilità sociale}
@@ -182,7 +200,8 @@
     \item[G5 -- Analisi delle dinamiche organizzative e collaborative del team di sviluppo]
     \textbf{Descrizione:} Lo scopo è quello di capire come il lavoro è organizzato all'interno del team di sviluppo e come si collabora per raggiungere gli obiettivi comuni. \\
     Inoltre, verrà analizzato se sono presenti eventuali community smell che possano indicare criticità nella comunicazione e nella collaborazione tra i membri del team. \\
-    \textbf{Tool(s):} \texttt{GUIDO, CS Detector, Codescene}
+    \textbf{Tool(s):} \texttt{GUIDO, CS Detector, Codescene}\\
+    \textbf{SDG collegati:} \textbf{SDG 8} (\textit{Decent Work and Economic Growth}), poiché individuare e mitigare i \textit{community smell} migliora il benessere organizzativo, previene il debito sociale e favorisce condizioni di lavoro sane ed eque per gli sviluppatori.
     \end{description}
 
 
@@ -191,8 +210,17 @@
     \begin{description}[style=nextline, leftmargin=1em, itemsep=1em]
     \item[G6 -- TODO ]
     \textbf{Descrizione:}  \\
-    \textbf{Tool(s):} \texttt{}
+    \textbf{Tool(s):} \texttt{} \\
+    \textbf{SDG collegati:}
     \end{description}
+
+
+%-----------------------------------------------------------------------------------------------%
+%-----------------------------------------------------------------------------------------------%
+% CAPITOLO 3: METODOLOGIA
+%-----------------------------------------------------------------------------------------------%
+%-----------------------------------------------------------------------------------------------%
+
 
     \section{Metodologia}
 
@@ -210,7 +238,7 @@
     e utilizzando gli stessi strumenti e parametri di carico delle misurazioni \textit{before}.
 
     Per poter effettuare le misurazioni sul front-end, l'applicazione è stata distribuita
-    su Render (\url{https://revhire.onrender.com/}) su un branch a parte (\texttt{deploy}) e i test sono stati applicati alle
+    su Render (\url{https://revhire-webapplication.onrender.com/}) su un branch a parte (\texttt{deploy}) e i test sono stati applicati alle
     pagine web generate lato server. Poiché Render non offre un database Oracle, per
     rendere possibile il deploy è stato necessario modificare il codice originale,
     rimuovendo la dipendenza da Oracle e adottando un database MySQL fornito tramite
@@ -435,6 +463,7 @@
     dinamiche di comunicazione del team e squilibri nella gestione e proprietà del codice.
 
     \subsubsection{GUIDO \& CS Detector}
+    \label{subsubsec:guido}
     GUIDO e CS Detector sono strumenti di analisi socio-tecnica e sono stati utilizzati per esaminare lo storico GitHub
     di RevHire per individuare eventuali community smell e distribuzione del lavoro. In particolare, GUIDO
     utilizza internamente CS Detector come motore di analisi, aggiungendo un’interfaccia web che rende
@@ -458,6 +487,11 @@
     \subsubsection{FOSSA}
 
 
+%-----------------------------------------------------------------------------------------------%
+%-----------------------------------------------------------------------------------------------%
+% CAPITOLO 4: RISULTATI BEFORE
+%-----------------------------------------------------------------------------------------------%
+%-----------------------------------------------------------------------------------------------%
 
 
     \section{Risultati -- Before}
@@ -559,7 +593,22 @@
     \end{figure}
 
     \subsubsection{Creedengo}
-
+    Di seguito sono riportate il numero di issue rilevate da SonarQube per le regole di Creedengo nella versione \emph{before} del progetto.
+    \begin{figure}[H]
+        \centering
+        \begin{subfigure}[b]{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{img/creedengo/creedengo-before2.png}
+            \label{fig:img_sinistra}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{img/creedengo/creedengo-before1.png}
+            \label{fig:img_destra}
+        \end{subfigure}
+        \caption{Issue rilevate da SonarQube per le regole di Creedengo nella versione \emph{before}.}
+    \end{figure}
 
 
 
@@ -614,6 +663,47 @@
 
     \subsection{Sociale}
     \subsubsection{GUIDO \& CS Detector}
+    Nonostante le due differenti "strategie" di applicazione dei tool (descritte in precedenza
+    nella Sezione~\ref{subsubsec:guido}), i risultati prodotti dalle due analisi risultano essere pienamente
+    congruenti. Tale convergenza non è casuale, ma è dovuta al fatto che entrambi gli strumenti si poggiano
+    sul medesimo motore di analisi sottostante, ovvero \textbf{CS Detector}.
+    In particolare però, aver riscontrato una piena coerenza tra le due esecuzioni ci ha permesso di validare
+    la correttezza e l'affidabilità di entrambe le analisi condotte sul repository.
+
+    I risultati dunque identificano cinque \textbf{community smell} (mostrati dalla Figura~\ref{fig:guido-analysis})
+    all'interno del team di sviluppo: \emph{Black-cloud Effect} (BCE), \emph{Prima-donnas Effect}
+    (PDE), \emph{Radio Silence} (RS), \emph{Unhealthy Interaction} (UI) e \emph{Toxic Communication} (TC).
+    L'emergere di questi smell trova riscontro diretto nelle metriche strutturali estratte durante l'analisi, infatti
+    mentre sul piano dei commit tutti i membri collaborano in modo paritario (Figura~\ref{fig:commit-centrality}),
+    la rete delle Pull Request evidenziata in Figura~\ref{fig:prs-centrality}, mostra invece una forte centralizzazione,
+    in cui un solo sviluppatore agisce da snodo principale. Tuttavia, tali evidenze devono essere però
+    interpretate anche rispetto al contesto universitario e all'arco temporale in cui si è svolto lo sviluppo
+    (team ristretto collocato nello stesso fuso orario e gran parte del coordinamento
+    avvenuto su canali esterni al repository), che ha portato i modelli automatizzati a sovrastimare alcune
+    anomalie comunicative.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.95\textwidth]{img/social/GUIDO-Analysis.png}
+        \caption{Risultato dell'analisi GUIDO sul repository di RevHire.}
+        \label{fig:guido-analysis}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.65\textwidth]{img/social/commitCentrality_0.pdf}
+        \caption{Grafo dell'analisi CsDetector sulla centralità dei commit.}
+        \label{fig:commit-centrality}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.65\textwidth]{img/social/PRs_0.pdf}
+        \caption{Grafo dell'analisi CsDetector sulla centralità delle Pull Request.}
+        \label{fig:prs-centrality}
+    \end{figure}
+
+
     \subsubsection{CodeScene}
 
     \subsection{Economica}
@@ -641,6 +731,7 @@
     queste categorie sono stati considerati come falsi positivi.
 
     \subsubsection{Performance e Microbenchmark -- Analisi dinamica}
+    \label{subsubsec:modifiche-performance}
     Sulla base dei risultati dei test di microbenchmark e performance sono state individuate le
     funzionalità più critiche in termini di consumo energetico e prestazioni, sulle quali sono state
     valutate delle possibili ottimizzazioni ispezionando il codice. In particolare le funzionalità più
@@ -698,6 +789,130 @@
     
     
     \section{Risultati e Confronto}
+    In questa sezione vengono riportati i risultati delle misurazioni effettuate sul progetto dopo le modifiche e 
+    ottimizzazioni descritte nella sezione precedente, e viene effettuato un confronto con i risultati della 
+    versione originale del progetto.
+
+    \subsection{Ambientale \& Tecnico}
+
+    \subsubsection{EcoIndex}
+
+    \subsubsection{GreenIT Analysis}
+
+    \subsubsection{Website Carbon Calculator}
+
+    \subsubsection{Creedengo}
+    Nella Figura~\ref{fig:confronto_creedengo} sono riportati i risultati dell'analisi statica di Creedengo
+    effettuata in seguito alle modifiche, dove si può notare come il numero d issue rilevate dal tool sia
+    passato da 902 iniziali a 381. Nello specifico, le 381 issue rimanenti sono tutte relative alla stessa
+    regola "\texttt{The variable is never reassigned and can be 'final'}" e sono state considerate come falsi
+    positivi, come spiegato nella Sezione~\ref{subsubsec:modifiche-performance}.
+    \begin{figure}[H]
+        \centering
+        \begin{subfigure}[b]{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{img/creedengo/creedengo-before.png}
+            \caption{Versione \emph{before}.}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{img/creedengo/creedengo_after.png}
+            \caption{Versione \emph{after}.}
+        \end{subfigure}
+        \caption{Confronto tra le issue rilevate da Creedengo prima e dopo le modifiche.}
+        \label{fig:confronto_creedengo}
+    \end{figure}
+
+
+
+    \subsubsection{JMH}
+    Nella Tabella~\ref{tab:jmh_comparison} sono riportati i risultati dei benchmark JMH prima e dopo le modifiche.
+    In particolare, si può notare l'effetto positivo delle ottimizzazioni sulle funzionalità di ricerca globale e
+    filtrata dei job e sulla conversione del CV in html, mentre invece le altre funzionalità non intaccate dalle
+    modifiche (descritte nella Sezione~\ref{subsubsec:modifiche-performance}) hanno mantenuto le stesse prestazioni.
+
+
+    % --- TABELLA 1: PRIMA DEL REFACTORING ---
+    \begin{table}[htbp]
+        \centering
+        \caption{Confronto delle prestazioni dei benchmark JMH prima e dopo le modifiche.}
+        \label{tab:jmh_comparison}
+        \footnotesize
+        \setlength{\tabcolsep}{3.5pt}
+
+        % --- TABELLA 1: PRIMA DEL REFACTORING ---
+        \begin{subtable}[t]{0.56\textwidth}
+            \centering
+            \caption{Versione \emph{before}.}
+            \label{tab:jmh_before}
+            \begin{tabular}{llrr}
+                \toprule
+                \textbf{Benchmark} & \textbf{Param.} & \textbf{Score} & \textbf{Errore ($\pm$)} \\
+                \midrule
+                \texttt{getAllOpenJobs} & 100 & 0,206 ms & 0,001 ms \\
+                \texttt{getAllOpenJobs} & 1000 & 1,370 ms & 0,007 ms \\
+                \texttt{getAllOpenJobs} & 10000 & 14,594 ms & 0,181 ms \\
+                \midrule
+                \texttt{searchJobsByTitle} & 100 & 0,093 ms & 0,0003 ms \\
+                \texttt{searchJobsByTitle} & 1000 & 0,560 ms & 0,002 ms \\
+                \texttt{searchJobsByTitle} & 10000 & 5,481 ms & 0,057 ms \\
+                \midrule
+                \texttt{login} & 10 & 56,351 ms & 0,365 ms \\
+                \texttt{login} & 12 & 221,847 ms & 0,325 ms \\
+                \midrule
+                \texttt{registerUser} & 10 & 55,384 ms & 0,082 ms \\
+                \texttt{registerUser} & 12 & 220,873 ms & 0,168 ms \\
+                \midrule
+                \texttt{generateResumeHtml} & 5 & 0,568 $\mu$s & 0,005 $\mu$s \\
+                \texttt{generateResumeHtml} & 50 & 5,112 $\mu$s & 0,013 $\mu$s \\
+                \texttt{generateResumeHtml} & 500 & 43,771 $\mu$s & 0,666 $\mu$s \\
+                \midrule
+                \texttt{htmlToPdf} & 5 & 0,433 ms & 0,028 ms \\
+                \texttt{htmlToPdf} & 25 & 1,264 ms & 0,050 ms \\
+                \texttt{htmlToPdf} & 100 & 4,544 ms & 0,184 ms \\
+                \bottomrule
+            \end{tabular}
+        \end{subtable}
+        \hfill
+        % --- TABELLA 2: DOPO IL REFACTORING ---
+        \begin{subtable}[t]{0.38\textwidth}
+            \centering
+            \caption{Versione \emph{after}.}
+            \label{tab:jmh_after}
+            \begin{tabular}{lrr}
+                \toprule
+                \textbf{Param.} & \textbf{Score} & \textbf{Errore ($\pm$)} \\
+                \midrule
+                100 & \textbf{0,025 ms} & 0,001 ms \\
+                1000 & \textbf{0,184 ms} & 0,026 ms \\
+                10000 & \textbf{1,959 ms} & 0,251 ms \\
+                \midrule
+                100 & \textbf{0,052 ms} & 0,001 ms \\
+                1000 & \textbf{0,356 ms} & 0,005 ms \\
+                10000 & \textbf{3,609 ms} & 0,238 ms \\
+                \midrule
+                10 & 56,171 ms & 0,369 ms \\
+                12 & 220,756 ms & 0,385 ms \\
+                \midrule
+                10 & 54,968 ms & 0,085 ms \\
+                12 & 219,278 ms & 0,235 ms \\
+                \midrule
+                5 & \textbf{0,496 $\mu$s} & 0,001 $\mu$s \\
+                50 & \textbf{4,069 $\mu$s} & 0,017 $\mu$s \\
+                500 & \textbf{37,894 $\mu$s} & 0,093 $\mu$s \\
+                \midrule
+                5 & 0,449 ms & 0,018 ms \\
+                25 & 1,265 ms & 0,047 ms \\
+                100 & 4,607 ms & 0,182 ms \\
+                \bottomrule
+            \end{tabular}
+        \end{subtable}
+    \end{table}
+
+
+    \subsubsection{JMeter}
+
 
     
 \end{document}
