@@ -563,8 +563,7 @@
     \begin{itemize}
         \item \textbf{Dipendenza da librerie e font esterni su CDN} (Fig.~\ref{fig:ecoindex-confronto}:
         peso della pagina principale pari a 0,179~MB e 3 richieste HTTP verso domini esterni nella
-        versione \emph{before}, con conseguente impatto sulle emissioni stimato in
-        Fig.~\ref{fig:websitecarbon-confronto});
+        versione \emph{before};
         \item \textbf{Richieste HTTP superflue ed errori 404} (assenza della favicon dichiarata nei
         template, con conseguenti richieste automatiche fallite verso \texttt{/favicon.ico}, e
         riferimenti errati a script locali nella dashboard).
@@ -840,42 +839,35 @@
     \subsubsection{Website Carbon Calculator}
     L'analisi tramite Website Carbon Calculator è stata impiegata per stimare l'impronta
     carbonica della pagina principale dell'applicazione e tradurre il consumo energetico
-    legato al trasferimento dati in indicatori ambientali immediati. Il confronto tra la
-    versione originale (\emph{before}) e la versione ottimizzata (\emph{after}), riportato in
-    Figura~\ref{fig:websitecarbon-confronto}, conferma il raggiungimento del massimo livello di
-    efficienza energetica: l'applicazione ottiene la valutazione \textbf{A+}, risultando più
-    pulita del \textbf{100\%} delle pagine web testate a livello globale. Grazie all'eliminazione
-    delle risorse esterne superflue e alla drastica riduzione del peso trasferito per singola
-    richiesta, le emissioni per visualizzazione scendono al di sotto di \textbf{0,01~g di CO$_2$}.
-    Su una proiezione annua di 10.000 visualizzazioni mensili, l'impatto complessivo si riduce
-    a valori prossimi allo zero (\textbf{0~kg di CO$_2$ equivalente} e \textbf{0~kWh} di energia
-    consumata, pari all'assorbimento annuo di \textbf{0 alberi}), evidenziando come la sola
-    ottimizzazione del codice e degli asset permetta di abbattere l'impatto ambientale anche in
-    assenza di hosting alimentato da fonti rinnovabili.
+    legato al trasferimento dati in indicatori ambientali immediati. Poiché i valori rilevati
+    prima e dopo gli interventi di ottimizzazione sono rimasti identici, in
+    Figura~\ref{fig:websitecarbon-confronto} viene riportato l'unico report ottenuto, valido
+    per entrambe le versioni: l'applicazione mantiene la valutazione massima \textbf{A+},
+    risultando più pulita del \textbf{97\%} delle pagine web testate a livello globale, con
+    emissioni stimate pari a \textbf{0,02~g di CO$_2$} per singola visita e un impatto annuo
+    (su 10.000 visualizzazioni mensili) pari a \textbf{2,24~kg di CO$_2$}, \textbf{5~kWh} di
+    energia consumata e l'assorbimento equivalente di \textbf{1 albero}.
+
+    L'assenza di variazioni tra le due misurazioni è dovuta alla granularità del modello
+    statistico impiegato dallo strumento: la pagina principale partiva già da un peso molto
+    ridotto (0,179~MB), collocandosi nella fascia massima \textbf{A+}. Poiché Website Carbon
+    Calculator applica fattori di conversione energetica medi e arrotonda le stime a due cifre
+    decimali, la riduzione del peso del solo documento HTML (da 0,179~MB a 0,002~MB, rilevata
+    da EcoIndex) non è sufficiente a determinare un miglioramento nelle soglie di
+    arrotondamento del report.
 
     \begin{figure}[H]
         \centering
-        \begin{subfigure}[t]{0.48\textwidth}
-            \centering
-            \includegraphics[height=0.135\textheight]{img/websiteCarbon/before/report-1.png}\\[0.3em]
-            \includegraphics[height=0.135\textheight]{img/websiteCarbon/before/report-2.png}\\[0.3em]
-            \includegraphics[height=0.135\textheight]{img/websiteCarbon/before/report-3.png}\\[0.3em]
-            \includegraphics[height=0.135\textheight]{img/websiteCarbon/before/report-4.png}\\[0.3em]
-            \includegraphics[height=0.135\textheight]{img/websiteCarbon/before/report-5.png}
-            \caption{Report versione \emph{before}.}
-        \end{subfigure}
-        \hfill
-        \begin{subfigure}[t]{0.48\textwidth}
-            \centering
-            \includegraphics[height=0.135\textheight]{img/websiteCarbon/after/report-1.png}\\[0.3em]
-            \includegraphics[height=0.135\textheight]{img/websiteCarbon/after/report-2.png}\\[0.3em]
-            \includegraphics[height=0.135\textheight]{img/websiteCarbon/after/report-3.png}\\[0.3em]
-            \includegraphics[height=0.135\textheight]{img/websiteCarbon/after/report-4.png}\\[0.3em]
-            \includegraphics[height=0.135\textheight]{img/websiteCarbon/after/report-5.png}
-            \caption{Report versione \emph{after}.}
-        \end{subfigure}
+        \includegraphics[width=0.78\textwidth]{img/websiteCarbon/report-1.png}\\[0.35em]
+        \includegraphics[width=0.78\textwidth]{img/websiteCarbon/report-2.png}\\[0.35em]
+        \includegraphics[width=0.78\textwidth]{img/websiteCarbon/report-3.png}
+    \end{figure}
 
-        \caption{Confronto tra i report di Website Carbon Calculator prima e dopo le modifiche.}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.78\textwidth]{img/websiteCarbon/report-4.png}\\[0.35em]
+        \includegraphics[width=0.78\textwidth]{img/websiteCarbon/report-5.png}
+        \caption{Report di Website Carbon Calculator sulla pagina principale dell'applicazione }
         \label{fig:websitecarbon-confronto}
     \end{figure}
 
