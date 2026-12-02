@@ -486,229 +486,6 @@
 
     \subsubsection{FOSSA}
 
-
-%-----------------------------------------------------------------------------------------------%
-%-----------------------------------------------------------------------------------------------%
-% CAPITOLO 4: RISULTATI BEFORE
-%-----------------------------------------------------------------------------------------------%
-%-----------------------------------------------------------------------------------------------%
-
-
-    \section{Risultati -- Before}
-    In questa sezione vengono riportati i risultati delle misurazioni effettuate tramite la metodologia descritta nella sezione precedente,
-    sulla versione originale del progetto, prima di applicare le modifiche e le ottimizzazioni individuate.
-    
-    \subsection{Ambientale \& Tecnico}
-
-    \subsubsection{EcoIndex}
-    Di seguito sono riportati i principali risultati del report generato tramite EcoIndex per l'applicazione nella versione \emph{before}.
-
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.95\textwidth]{img/ecoIndex/before/report-1.png}
-    \end{figure}
-    \clearpage
-
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.95\textwidth]{img/ecoIndex/before/report-2.png}
-    \end{figure}
-    \clearpage
-
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.95\textwidth]{img/ecoIndex/before/report-3.png}
-        \caption{Principali risultati del report di EcoIndex (\emph{before}).}
-        \label{fig:ecoindex-before}
-    \end{figure}
-
-    \subsubsection{GreenIT Analysis}
-    Di seguito sono riportati i report generati dall'estensione GreenIT Analysis per le principali viste dell'applicazione nella versione \emph{before}.
-
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.92\textwidth]{before/login-1.png}\\[0.4em]
-        \includegraphics[width=0.92\textwidth]{before/login-2.png}
-        \caption{Analisi GreenIT della pagina di Login (\emph{before}).}
-        \label{fig:greenit-before-login}
-    \end{figure}
-
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.92\textwidth]{before/registration-1.png}\\[0.4em]
-        \includegraphics[width=0.92\textwidth]{before/registration-2.png}
-        \caption{Analisi GreenIT della pagina di Registrazione (\emph{before}).}
-        \label{fig:greenit-before-registration}
-    \end{figure}
-
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.92\textwidth]{before/dashboard-1.png}\\[0.4em]
-        \includegraphics[width=0.92\textwidth]{before/dashboard-2.png}
-        \caption{Analisi GreenIT della Dashboard Candidato (\emph{before}).}
-        \label{fig:greenit-before-dashboard}
-    \end{figure}
-
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.92\textwidth]{before/resume-builder-1.png}\\[0.4em]
-        \includegraphics[width=0.92\textwidth]{before/resume-builder-2.png}
-        \caption{Analisi GreenIT della pagina Resume Builder (\emph{before}).}
-        \label{fig:greenit-before-resume-builder}
-    \end{figure}
-
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.92\textwidth]{before/search-job-1.png}\\[0.4em]
-        \includegraphics[width=0.92\textwidth]{before/search-job-2.png}
-        \caption{Analisi GreenIT della pagina di Ricerca Lavori (\emph{before}).}
-        \label{fig:greenit-before-search-job}
-    \end{figure}
-
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.92\textwidth]{before/reset-password-1.png}\\[0.4em]
-        \includegraphics[width=0.92\textwidth]{before/reset-password-2.png}
-        \caption{Analisi GreenIT della pagina di Reset Password (\emph{before}).}
-        \label{fig:greenit-before-reset-password}
-    \end{figure}
-
-
-    \subsubsection{Website Carbon Calculator}
-    Di seguito è riportato il report generato tramite Website Carbon Calculator per l'applicazione nella versione \emph{before}.
-
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.78\textwidth]{img/websiteCarbon/before/report-1.png}\\[0.35em]
-        \includegraphics[width=0.78\textwidth]{img/websiteCarbon/before/report-2.png}\\[0.35em]
-        \includegraphics[width=0.78\textwidth]{img/websiteCarbon/before/report-3.png}
-    \end{figure}
-
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.78\textwidth]{img/websiteCarbon/before/report-4.png}\\[0.35em]
-        \includegraphics[width=0.78\textwidth]{img/websiteCarbon/before/report-5.png}
-        \caption{Report completo di Website Carbon Calculator (\emph{before}).}
-        \label{fig:websitecarbon-before}
-    \end{figure}
-
-    \subsubsection{Creedengo}
-    Di seguito sono riportate il numero di issue rilevate da SonarQube per le regole di Creedengo nella versione \emph{before} del progetto.
-    \begin{figure}[H]
-        \centering
-        \begin{subfigure}[b]{0.48\textwidth}
-            \centering
-            \includegraphics[width=\textwidth]{img/creedengo/creedengo-before2.png}
-            \label{fig:img_sinistra}
-        \end{subfigure}
-        \hfill
-        \begin{subfigure}[b]{0.48\textwidth}
-            \centering
-            \includegraphics[width=\textwidth]{img/creedengo/creedengo-before1.png}
-            \label{fig:img_destra}
-        \end{subfigure}
-        \caption{Issue rilevate da SonarQube per le regole di Creedengo nella versione \emph{before}.}
-    \end{figure}
-
-
-
-    \subsubsection{JMH}
-    \begin{table}[H]
-        \centering
-        \small
-        \begin{tabular}{lll r@{\,$\pm$\,}l l}
-            \toprule
-            \textbf{Classe} & \textbf{Metodo} & \textbf{Parametro} & \multicolumn{2}{c}{\textbf{Score $\pm$ Errore}} & \textbf{Unità} \\
-            \midrule
-            \texttt{JobSearchBenchmark} & \texttt{getAllOpenJobs} & numJobs = 100   & 0.2058 & 0.0008 & ms/op \\
-            &                         & numJobs = 1000  & 1.370  & 0.007  & ms/op \\
-            &                         & numJobs = 10000 & 14.59  & 0.18   & ms/op \\
-            \cmidrule{2-6}
-            & \texttt{searchJobsByTitle} & numJobs = 100   & 0.0934 & 0.0003 & ms/op \\
-            &                            & numJobs = 1000  & 0.560  & 0.002  & ms/op \\
-            &                            & numJobs = 10000 & 5.48   & 0.06   & ms/op \\
-            \midrule
-            \texttt{PasswordBenchmark}  & \texttt{login}        & strength = 10 & 56.35  & 0.36 & ms/op \\
-            &                       & strength = 12 & 221.85 & 0.33 & ms/op \\
-            \cmidrule{2-6}
-            & \texttt{registerUser} & strength = 10 & 55.38  & 0.08 & ms/op \\
-            &                       & strength = 12 & 220.87 & 0.17 & ms/op \\
-            \midrule
-            \texttt{ResumeHtmlBenchmark} & \texttt{generateResumeHtml} & itemsPerSection = 5   & 0.568 & 0.005 & $\mu$s/op \\
-            &                             & itemsPerSection = 50  & 5.112 & 0.013 & $\mu$s/op \\
-            &                             & itemsPerSection = 500 & 43.77 & 0.67  & $\mu$s/op \\
-            \midrule
-            \texttt{ResumePdfBenchmark}  & \texttt{htmlToPdf} & itemsPerSection = 5   & 0.433 & 0.028 & ms/op \\
-            &                    & itemsPerSection = 25  & 1.264 & 0.050 & ms/op \\
-            &                    & itemsPerSection = 100 & 4.54  & 0.18  & ms/op \\
-            \bottomrule
-        \end{tabular}
-        \caption{Risultati JMH prima delle modifiche (modalità \texttt{avgt}, 1 thread).}
-        \label{tab:jmh-before}
-    \end{table}
-
-
-
-    \subsubsection{JMeter}
-
-
-
-
-    \subsubsection{EnergiBridge}
-
-
-
-
-
-
-    \subsection{Sociale}
-    \subsubsection{GUIDO \& CS Detector}
-    Nonostante le due differenti "strategie" di applicazione dei tool (descritte in precedenza
-    nella Sezione~\ref{subsubsec:guido}), i risultati prodotti dalle due analisi risultano essere pienamente
-    congruenti. Tale convergenza non è casuale, ma è dovuta al fatto che entrambi gli strumenti si poggiano
-    sul medesimo motore di analisi sottostante, ovvero \textbf{CS Detector}.
-    In particolare però, aver riscontrato una piena coerenza tra le due esecuzioni ci ha permesso di validare
-    la correttezza e l'affidabilità di entrambe le analisi condotte sul repository.
-
-    I risultati dunque identificano cinque \textbf{community smell} (mostrati dalla Figura~\ref{fig:guido-analysis})
-    all'interno del team di sviluppo: \emph{Black-cloud Effect} (BCE), \emph{Prima-donnas Effect}
-    (PDE), \emph{Radio Silence} (RS), \emph{Unhealthy Interaction} (UI) e \emph{Toxic Communication} (TC).
-    L'emergere di questi smell trova riscontro diretto nelle metriche strutturali estratte durante l'analisi, infatti
-    mentre sul piano dei commit tutti i membri collaborano in modo paritario (Figura~\ref{fig:commit-centrality}),
-    la rete delle Pull Request evidenziata in Figura~\ref{fig:prs-centrality}, mostra invece una forte centralizzazione,
-    in cui un solo sviluppatore agisce da snodo principale. Tuttavia, tali evidenze devono essere però
-    interpretate anche rispetto al contesto universitario e all'arco temporale in cui si è svolto lo sviluppo
-    (team ristretto collocato nello stesso fuso orario e gran parte del coordinamento
-    avvenuto su canali esterni al repository), che ha portato i modelli automatizzati a sovrastimare alcune
-    anomalie comunicative.
-
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.95\textwidth]{img/social/GUIDO-Analysis.png}
-        \caption{Risultato dell'analisi GUIDO sul repository di RevHire.}
-        \label{fig:guido-analysis}
-    \end{figure}
-
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.65\textwidth]{img/social/commitCentrality_0.pdf}
-        \caption{Grafo dell'analisi CsDetector sulla centralità dei commit.}
-        \label{fig:commit-centrality}
-    \end{figure}
-
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=0.65\textwidth]{img/social/PRs_0.pdf}
-        \caption{Grafo dell'analisi CsDetector sulla centralità delle Pull Request.}
-        \label{fig:prs-centrality}
-    \end{figure}
-
-
-    \subsubsection{CodeScene}
-
-    \subsection{Economica}
-    \subsubsection{FOSSA}
-
     \section{SSE Improvements}
     In questa sezione vengono descritte le modifiche apportate al sistema, al seguito delle misurazioni
     effettuate sulla versione originale del progetto attraverso gli strumenti descritti nella sezione della metodologia.
@@ -778,28 +555,329 @@
     non viene più riletto, sempre al fine di provare a ridurre il consumo energetico e migliorare le prestazioni.
 
     \subsection{Frontend}
-    
-    
-    
-    
+    \subsubsection{Riduzione del carico di rete e delle risorse esterne}
+    Sulla base dei risultati ottenuti tramite \textbf{EcoIndex}, \textbf{GreenIT Analysis} e
+    \textbf{Website Carbon Calculator} sono state individuate le principali criticità legate al
+    caricamento delle pagine e al trasferimento delle risorse statiche, ispezionando i template
+    HTML dell'applicazione. In particolare, le criticità più rilevanti risultano essere:
+    \begin{itemize}
+        \item \textbf{Dipendenza da librerie e font esterni su CDN} (Fig.~\ref{fig:ecoindex-confronto}:
+        peso della pagina principale pari a 0,179~MB e 3 richieste HTTP verso domini esterni nella
+        versione \emph{before}, con conseguente impatto sulle emissioni stimato in
+        Fig.~\ref{fig:websitecarbon-confronto});
+        \item \textbf{Richieste HTTP superflue ed errori 404} (assenza della favicon dichiarata nei
+        template, con conseguenti richieste automatiche fallite verso \texttt{/favicon.ico}, e
+        riferimenti errati a script locali nella dashboard).
+    \end{itemize}
+
+    Le modifiche effettuate hanno come scopo la riduzione del numero di richieste HTTP, il volume
+    dei dati trasferiti in rete e le dipendenze da server di terze parti, al fine di diminuire il
+    consumo energetico lato client e lungo l'infrastruttura di rete mantenendo invariata la grafica
+    e le funzionalità dell'interfaccia.
+
+    \paragraph{}
+    Sebbene alcune viste (come la pagina di ricerca delle offerte di lavoro,
+    Fig.~\ref{fig:greenit-confronto-search-job}) presentino un numero elevato di elementi nel DOM
+    rispetto alle pagine di autenticazione, è stato deciso di non modificare la struttura
+    funzionale del layout e neanche di rimuovere i componenti informativi, poiché tali elementi
+    sono necessari all'usabilità della piattaforma e si è preferito preservare l'esperienza utente
+    a discapito di una ulteriore diminuzione dei nodi DOM.
+
+    \paragraph{}
+    Per quanto riguarda la \textbf{dipendenza da librerie e font esterni}, è stato individuato un
+    sovraccarico dovuto al caricamento di fogli di stile e set di icone ospitati su CDN esterni
+    (tra cui Font Awesome e Google Fonts). La soluzione adottata è stata quella di rimuovere tali
+    collegamenti esterni nei template HTML (\emph{Home}, \emph{Login}, \emph{Registrazione},
+    \emph{Reset Password}, \emph{Dashboard}, \emph{Resume Builder} e \emph{Ricerca Lavori}),
+    sostituendoli con regole CSS native leggere (basate su Flexbox e CSS Grid), font di sistema
+    standard e icone vettoriali \texttt{<svg>} integrate direttamente nel markup, riducendo
+    drasticamente i kilobyte scaricati per ciascuna vista.
+
+    \subsubsection{Conformità alle best practice di ecodesign}
+    Dall'analisi delle regole di ecodesign verificate dagli strumenti è emersa inoltre la seguente
+    criticità strutturale trasversale a tutte le viste:
+    \begin{itemize}
+        \item \textbf{Assenza del foglio di stile dedicato alla stampa}
+        (Figg.~\ref{fig:greenit-confronto-login}--\ref{fig:greenit-confronto-reset-password}:
+        violazione della \emph{best practice} \emph{Provide print stylesheet} su tutte le viste
+        analizzate).
+    \end{itemize}
+
+    Per risolvere l'assenza del foglio di stile di stampa senza introdurre nuove richieste HTTP né
+    provocare l'invio di cookie di sessione su risorse statiche aggiuntive, è stato inserito
+    nell'intestazione (\texttt{<head>}) dei template un foglio di stile \texttt{@media print}
+    minificato e codificato come \emph{Data URI} (\texttt{media="print"}), che nasconde barre di
+    navigazione e pulsanti durante la stampa. Contestualmente, è stato aggiunto il tag
+    \texttt{<link rel="icon" href="data:,">} e sono stati corretti i percorsi degli script locali
+    per azzerare gli errori HTTP 404.
+
+
     \subsection{Mitigazione degli smell sociali}
-    
-    
+
+
     \subsection{Qualcosa sulle licenze}
-    
-    
+
+
+%-----------------------------------------------------------------------------------------------%
+%-----------------------------------------------------------------------------------------------%
+% CAPITOLO 5: RISULTATI
+%-----------------------------------------------------------------------------------------------%
+%-----------------------------------------------------------------------------------------------%
+
+
     \section{Risultati e Confronto}
-    In questa sezione vengono riportati i risultati delle misurazioni effettuate sul progetto dopo le modifiche e 
-    ottimizzazioni descritte nella sezione precedente, e viene effettuato un confronto con i risultati della 
+    In questa sezione vengono riportati i risultati delle misurazioni effettuate sul progetto dopo le modifiche e
+    ottimizzazioni descritte nella sezione precedente, e viene effettuato un confronto con i risultati della
     versione originale del progetto.
 
     \subsection{Ambientale \& Tecnico}
 
     \subsubsection{EcoIndex}
+    L'analisi tramite EcoIndex è stata utilizzata per valutare l'impatto ambientale complessivo
+    della vista principale dell'applicazione, fornendo una stima sintetica basata su complessità
+    del DOM, numero di richieste HTTP e volume di dati trasferiti.
+    Il confronto tra la versione originale (\emph{before}) e la versione ottimizzata (\emph{after}),
+    riportato in Figura~\ref{fig:ecoindex-confronto}, evidenzia un miglioramento netto degli indicatori
+    legati al traffico di rete: pur mantenendo la classe qualitativa \textbf{A}, il punteggio
+    complessivo sale da \textbf{94/100} a \textbf{96/100} (migliorando il posizionamento globale
+    da 5126/643306 a 2228/657087). Tale incremento è riconducibile all'eliminazione delle dipendenze
+    da CDN esterni e alla sostituzione delle icone con elementi SVG inline, interventi che hanno
+    ridotto il peso trasferito da \textbf{0,179~MB} a \textbf{0,002~MB} (-98,9\%) e le richieste
+    HTTP da \textbf{3} a \textbf{1} singola richiesta, lasciando invariata la struttura snella del
+    DOM (\textbf{47 elementi}) e riducendo le emissioni stimate su 1.000 visite mensili da
+    \textbf{1,12~kgCO$_2$e} a \textbf{1,08~kgCO$_2$e} (e il consumo idrico da \textbf{16,8~l} a
+    \textbf{16,2~l}).
+
+    \begin{figure}[H]
+        \centering
+        \begin{subfigure}[b]{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{img/ecoIndex/before/report-1.png}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{img/ecoIndex/after/report-1.png}
+        \end{subfigure}
+
+        \vspace{0.5em}
+
+        \begin{subfigure}[b]{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{img/ecoIndex/before/report-2.png}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{img/ecoIndex/after/report-2.png}
+        \end{subfigure}
+
+        \vspace{0.5em}
+
+        \begin{subfigure}[b]{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{img/ecoIndex/before/report-3.png}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.48\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{img/ecoIndex/after/report-3.png}
+        \end{subfigure}
+
+        \caption{Confronto tra i report di EcoIndex prima e dopo le modifiche.}
+        \label{fig:ecoindex-confronto}
+    \end{figure}
 
     \subsubsection{GreenIT Analysis}
+    L'analisi condotta tramite l'estensione GreenIT Analysis sulle principali viste dell'applicazione
+    (\emph{Login}, \emph{Registrazione}, \emph{Dashboard Candidato}, \emph{Resume Builder},
+    \emph{Ricerca Lavori} e \emph{Reset Password}) evidenzia un miglioramento generale degli
+    indicatori di sostenibilità nella versione ottimizzata (\emph{after}) rispetto alla versione
+    originale (\emph{before}). In particolare, per tutte le pagine analizzate si osserva:
+    \begin{itemize}
+        \item \textbf{Incremento del punteggio EcoIndex:} tutte le viste consolidano la classe
+        di efficienza \textbf{A} con valori compresi tra \textbf{93,45} e \textbf{97,98}
+        (nello specifico: \textbf{97,98} per \emph{Login}, \textbf{96,96} per \emph{Registrazione},
+        \textbf{94,55} per \emph{Dashboard Candidato}, \textbf{94,40} per \emph{Resume Builder} e
+        \textbf{93,45} per \emph{Ricerca Lavori});
+        \item \textbf{Riduzione del carico di rete e snellezza del DOM:} grazie alla navigazione
+        client-side ottimizzata, all'eliminazione dei font esterni e alla sostituzione delle icone
+        con elementi SVG inline, il traffico di rete si azzera nella maggior parte delle transizioni
+        (\textbf{0 richieste} e \textbf{0~KB} trasferiti, con sole 2 richieste sulla vista di
+        \emph{Reset Password}) mantenendo una struttura del DOM estremamente contenuta
+        (da \textbf{38 elementi} nella \emph{Login} fino a un massimo di \textbf{127 elementi}
+        nella pagina \emph{Ricerca Lavori});
+        \item \textbf{Risoluzione di tutte le criticità sulle \emph{best practice}:} il tool
+        restituisce esito positivo su tutti i controlli, confermando la corretta minificazione
+        di CSS e JavaScript, l'assenza di font personalizzati esterni, l'ottimizzazione delle
+        risorse e la presenza del foglio di stile dedicato alla stampa (\texttt{@media print});
+        \item \textbf{Riduzione dell'impronta ambientale per visita:} il consumo idrico stimato
+        scende a valori compresi tra \textbf{1,56~cl} e \textbf{1,70~cl}, mentre le emissioni di
+        gas serra si attestano tra \textbf{1,04~gCO$_2$e} e \textbf{1,13~gCO$_2$e} per singola
+        visualizzazione.
+    \end{itemize}
+
+% --- 1. LOGIN ---
+    \begin{figure}[H]
+        \centering
+        \begin{subfigure}[b]{0.62\textwidth}
+            \centering
+            \includegraphics[height=0.21\textheight]{before/login-1.png}\\[0.3em]
+            \includegraphics[height=0.21\textheight]{before/login-2.png}
+            \caption{Versione \emph{before}.}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.34\textwidth}
+            \centering
+            \includegraphics[height=0.21\textheight]{after/login-1.png}\\[0.3em]
+            \includegraphics[height=0.21\textheight]{after/login-2.png}
+            \caption{Versione \emph{after}.}
+        \end{subfigure}
+        \caption{Confronto analisi GreenIT della pagina di Login.}
+        \label{fig:greenit-confronto-login}
+    \end{figure}
+
+    % --- 2. REGISTRAZIONE ---
+    \begin{figure}[H]
+        \centering
+        \begin{subfigure}[b]{0.62\textwidth}
+            \centering
+            \includegraphics[height=0.21\textheight]{before/registration-1.png}\\[0.3em]
+            \includegraphics[height=0.21\textheight]{before/registration-2.png}
+            \caption{Versione \emph{before}.}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.34\textwidth}
+            \centering
+            \includegraphics[height=0.21\textheight]{after/registration-1.png}\\[0.3em]
+            \includegraphics[height=0.21\textheight]{after/registration-2.png}
+            \caption{Versione \emph{after}.}
+        \end{subfigure}
+        \caption{Confronto analisi GreenIT della pagina di Registrazione.}
+        \label{fig:greenit-confronto-registration}
+    \end{figure}
+
+    % --- 3. DASHBOARD ---
+    \begin{figure}[H]
+        \centering
+        \begin{subfigure}[b]{0.62\textwidth}
+            \centering
+            \includegraphics[height=0.21\textheight]{before/dashboard-1.png}\\[0.3em]
+            \includegraphics[height=0.21\textheight]{before/dashboard-2.png}
+            \caption{Versione \emph{before}.}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.34\textwidth}
+            \centering
+            \includegraphics[height=0.21\textheight]{after/dashboard-1.png}\\[0.3em]
+            \includegraphics[height=0.21\textheight]{after/dashboard-2.png}
+            \caption{Versione \emph{after}.}
+        \end{subfigure}
+        \caption{Confronto analisi GreenIT della Dashboard Candidato.}
+        \label{fig:greenit-confronto-dashboard}
+    \end{figure}
+
+    % --- 4. RESUME BUILDER ---
+    \begin{figure}[H]
+        \centering
+        \begin{subfigure}[b]{0.62\textwidth}
+            \centering
+            \includegraphics[height=0.21\textheight]{before/resume-builder-1.png}\\[0.3em]
+            \includegraphics[height=0.21\textheight]{before/resume-builder-2.png}
+            \caption{Versione \emph{before}.}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.34\textwidth}
+            \centering
+            \includegraphics[height=0.21\textheight]{after/resume-builder-1.png}\\[0.3em]
+            \includegraphics[height=0.21\textheight]{after/resume-builder-2.png}
+            \caption{Versione \emph{after}.}
+        \end{subfigure}
+        \caption{Confronto analisi GreenIT della pagina Resume Builder.}
+        \label{fig:greenit-confronto-resume-builder}
+    \end{figure}
+
+    % --- 5. RICERCA LAVORI ---
+    \begin{figure}[H]
+        \centering
+        \begin{subfigure}[b]{0.62\textwidth}
+            \centering
+            \includegraphics[height=0.21\textheight]{before/search-job-1.png}\\[0.3em]
+            \includegraphics[height=0.21\textheight]{before/search-job-2.png}
+            \caption{Versione \emph{before}.}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.34\textwidth}
+            \centering
+            \includegraphics[height=0.21\textheight]{after/search-job-1.png}\\[0.3em]
+            \includegraphics[height=0.21\textheight]{after/search-job-2.png}
+            \caption{Versione \emph{after}.}
+        \end{subfigure}
+        \caption{Confronto analisi GreenIT della pagina di Ricerca Lavori.}
+        \label{fig:greenit-confronto-search-job}
+    \end{figure}
+
+    % --- 6. RESET PASSWORD ---
+    \begin{figure}[H]
+        \centering
+        \begin{subfigure}[b]{0.62\textwidth}
+            \centering
+            \includegraphics[height=0.21\textheight]{before/reset-password-1.png}\\[0.3em]
+            \includegraphics[height=0.21\textheight]{before/reset-password-2.png}
+            \caption{Versione \emph{before}.}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[b]{0.34\textwidth}
+            \centering
+            \includegraphics[height=0.21\textheight]{after/reset-password-1.png}\\[0.3em]
+            \includegraphics[height=0.21\textheight]{after/reset-password-2.png}
+            \caption{Versione \emph{after}.}
+        \end{subfigure}
+        \caption{Confronto analisi GreenIT della pagina di Reset Password.}
+        \label{fig:greenit-confronto-reset-password}
+    \end{figure}
 
     \subsubsection{Website Carbon Calculator}
+    L'analisi tramite Website Carbon Calculator è stata impiegata per stimare l'impronta
+    carbonica della pagina principale dell'applicazione e tradurre il consumo energetico
+    legato al trasferimento dati in indicatori ambientali immediati. Il confronto tra la
+    versione originale (\emph{before}) e la versione ottimizzata (\emph{after}), riportato in
+    Figura~\ref{fig:websitecarbon-confronto}, conferma il raggiungimento del massimo livello di
+    efficienza energetica: l'applicazione ottiene la valutazione \textbf{A+}, risultando più
+    pulita del \textbf{100\%} delle pagine web testate a livello globale. Grazie all'eliminazione
+    delle risorse esterne superflue e alla drastica riduzione del peso trasferito per singola
+    richiesta, le emissioni per visualizzazione scendono al di sotto di \textbf{0,01~g di CO$_2$}.
+    Su una proiezione annua di 10.000 visualizzazioni mensili, l'impatto complessivo si riduce
+    a valori prossimi allo zero (\textbf{0~kg di CO$_2$ equivalente} e \textbf{0~kWh} di energia
+    consumata, pari all'assorbimento annuo di \textbf{0 alberi}), evidenziando come la sola
+    ottimizzazione del codice e degli asset permetta di abbattere l'impatto ambientale anche in
+    assenza di hosting alimentato da fonti rinnovabili.
+
+    \begin{figure}[H]
+        \centering
+        \begin{subfigure}[t]{0.48\textwidth}
+            \centering
+            \includegraphics[height=0.135\textheight]{img/websiteCarbon/before/report-1.png}\\[0.3em]
+            \includegraphics[height=0.135\textheight]{img/websiteCarbon/before/report-2.png}\\[0.3em]
+            \includegraphics[height=0.135\textheight]{img/websiteCarbon/before/report-3.png}\\[0.3em]
+            \includegraphics[height=0.135\textheight]{img/websiteCarbon/before/report-4.png}\\[0.3em]
+            \includegraphics[height=0.135\textheight]{img/websiteCarbon/before/report-5.png}
+            \caption{Report versione \emph{before}.}
+        \end{subfigure}
+        \hfill
+        \begin{subfigure}[t]{0.48\textwidth}
+            \centering
+            \includegraphics[height=0.135\textheight]{img/websiteCarbon/after/report-1.png}\\[0.3em]
+            \includegraphics[height=0.135\textheight]{img/websiteCarbon/after/report-2.png}\\[0.3em]
+            \includegraphics[height=0.135\textheight]{img/websiteCarbon/after/report-3.png}\\[0.3em]
+            \includegraphics[height=0.135\textheight]{img/websiteCarbon/after/report-4.png}\\[0.3em]
+            \includegraphics[height=0.135\textheight]{img/websiteCarbon/after/report-5.png}
+            \caption{Report versione \emph{after}.}
+        \end{subfigure}
+
+        \caption{Confronto tra i report di Website Carbon Calculator prima e dopo le modifiche.}
+        \label{fig:websitecarbon-confronto}
+    \end{figure}
 
     \subsubsection{Creedengo}
     Nella Figura~\ref{fig:confronto_creedengo} sono riportati i risultati dell'analisi statica di Creedengo
@@ -824,16 +902,12 @@
         \label{fig:confronto_creedengo}
     \end{figure}
 
-
-
     \subsubsection{JMH}
     Nella Tabella~\ref{tab:jmh_comparison} sono riportati i risultati dei benchmark JMH prima e dopo le modifiche.
     In particolare, si può notare l'effetto positivo delle ottimizzazioni sulle funzionalità di ricerca globale e
     filtrata dei job e sulla conversione del CV in html, mentre invece le altre funzionalità non intaccate dalle
     modifiche (descritte nella Sezione~\ref{subsubsec:modifiche-performance}) hanno mantenuto le stesse prestazioni.
 
-
-    % --- TABELLA 1: PRIMA DEL REFACTORING ---
     \begin{table}[htbp]
         \centering
         \caption{Confronto delle prestazioni dei benchmark JMH prima e dopo le modifiche.}
@@ -841,7 +915,6 @@
         \footnotesize
         \setlength{\tabcolsep}{3.5pt}
 
-        % --- TABELLA 1: PRIMA DEL REFACTORING ---
         \begin{subtable}[t]{0.56\textwidth}
             \centering
             \caption{Versione \emph{before}.}
@@ -875,7 +948,6 @@
             \end{tabular}
         \end{subtable}
         \hfill
-        % --- TABELLA 2: DOPO IL REFACTORING ---
         \begin{subtable}[t]{0.38\textwidth}
             \centering
             \caption{Versione \emph{after}.}
@@ -910,9 +982,55 @@
         \end{subtable}
     \end{table}
 
-
     \subsubsection{JMeter}
 
+    \subsubsection{EnergiBridge}
 
-    
+    \subsection{Sociale}
+    \subsubsection{GUIDO \& CS Detector}
+    Nonostante le due differenti "strategie" di applicazione dei tool (descritte in precedenza
+    nella Sezione~\ref{subsubsec:guido}), i risultati prodotti dalle due analisi risultano essere pienamente
+    congruenti. Tale convergenza non è casuale, ma è dovuta al fatto che entrambi gli strumenti si poggiano
+    sul medesimo motore di analisi sottostante, ovvero \textbf{CS Detector}.
+    In particolare però, aver riscontrato una piena coerenza tra le due esecuzioni ci ha permesso di validare
+    la correttezza e l'affidabilità di entrambe le analisi condotte sul repository.
+
+    I risultati dunque identificano cinque \textbf{community smell} (mostrati dalla Figura~\ref{fig:guido-analysis})
+    all'interno del team di sviluppo: \emph{Black-cloud Effect} (BCE), \emph{Prima-donnas Effect}
+    (PDE), \emph{Radio Silence} (RS), \emph{Unhealthy Interaction} (UI) e \emph{Toxic Communication} (TC).
+    L'emergere di questi smell trova riscontro diretto nelle metriche strutturali estratte durante l'analisi, infatti
+    mentre sul piano dei commit tutti i membri collaborano in modo paritario (Figura~\ref{fig:commit-centrality}),
+    la rete delle Pull Request evidenziata in Figura~\ref{fig:prs-centrality}, mostra invece una forte centralizzazione,
+    in cui un solo sviluppatore agisce da snodo principale. Tuttavia, tali evidenze devono essere però
+    interpretate anche rispetto al contesto universitario e all'arco temporale in cui si è svolto lo sviluppo
+    (team ristretto collocato nello stesso fuso orario e gran parte del coordinamento
+    avvenuto su canali esterni al repository), che ha portato i modelli automatizzati a sovrastimare alcune
+    anomalie comunicative.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.95\textwidth]{img/social/GUIDO-Analysis.png}
+        \caption{Risultato dell'analisi GUIDO sul repository di RevHire.}
+        \label{fig:guido-analysis}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.65\textwidth]{img/social/commitCentrality_0.pdf}
+        \caption{Grafo dell'analisi CsDetector sulla centralità dei commit.}
+        \label{fig:commit-centrality}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.65\textwidth]{img/social/PRs_0.pdf}
+        \caption{Grafo dell'analisi CsDetector sulla centralità delle Pull Request.}
+        \label{fig:prs-centrality}
+    \end{figure}
+
+    \subsubsection{CodeScene}
+
+    \subsection{Economica}
+    \subsubsection{FOSSA}
+
 \end{document}
