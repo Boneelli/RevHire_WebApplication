@@ -23,4 +23,4 @@ jobs:
       - name: Run FOSSA Analysis
         uses: fossas/fossa-action@v1
         with:
-          api-key: ${{ secrets.FOSSA_API_KEY }}
+          api-key: ${{ 1dea218996cb04eb60a4148375051036 }}
