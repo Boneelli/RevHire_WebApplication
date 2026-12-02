@@ -2,7 +2,7 @@ name: FOSSA
 
 on:
   push:
-    branches: [ fix-dependencies ]
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
