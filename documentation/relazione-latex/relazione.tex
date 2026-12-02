@@ -555,8 +555,61 @@
     non viene più riletto, sempre al fine di provare a ridurre il consumo energetico e migliorare le prestazioni.
 
     \subsection{Frontend}
+    \subsubsection{Riduzione del carico di rete e delle risorse esterne}
+    Sulla base dei risultati ottenuti tramite \textbf{EcoIndex}, \textbf{GreenIT Analysis} e
+    \textbf{Website Carbon Calculator} sono state individuate le principali criticità legate al
+    caricamento delle pagine e al trasferimento delle risorse statiche, ispezionando i template
+    HTML dell'applicazione. In particolare, le criticità più rilevanti risultano essere:
+    \begin{itemize}
+        \item \textbf{Dipendenza da librerie e font esterni su CDN} (Fig.~\ref{fig:ecoindex-confronto}:
+        peso della pagina principale pari a 0,179~MB e 3 richieste HTTP verso domini esterni nella
+        versione \emph{before}, con conseguente impatto sulle emissioni stimato in
+        Fig.~\ref{fig:websitecarbon-confronto});
+        \item \textbf{Richieste HTTP superflue ed errori 404} (assenza della favicon dichiarata nei
+        template, con conseguenti richieste automatiche fallite verso \texttt{/favicon.ico}, e
+        riferimenti errati a script locali nella dashboard).
+    \end{itemize}
 
+    Le modifiche effettuate hanno come scopo la riduzione del numero di richieste HTTP, il volume
+    dei dati trasferiti in rete e le dipendenze da server di terze parti, al fine di diminuire il
+    consumo energetico lato client e lungo l'infrastruttura di rete mantenendo invariata la grafica
+    e le funzionalità dell'interfaccia.
 
+    \paragraph{}
+    Sebbene alcune viste (come la pagina di ricerca delle offerte di lavoro,
+    Fig.~\ref{fig:greenit-confronto-search-job}) presentino un numero elevato di elementi nel DOM
+    rispetto alle pagine di autenticazione, è stato deciso di non modificare la struttura
+    funzionale del layout e neanche di rimuovere i componenti informativi, poiché tali elementi
+    sono necessari all'usabilità della piattaforma e si è preferito preservare l'esperienza utente
+    a discapito di una ulteriore diminuzione dei nodi DOM.
+
+    \paragraph{}
+    Per quanto riguarda la \textbf{dipendenza da librerie e font esterni}, è stato individuato un
+    sovraccarico dovuto al caricamento di fogli di stile e set di icone ospitati su CDN esterni
+    (tra cui Font Awesome e Google Fonts). La soluzione adottata è stata quella di rimuovere tali
+    collegamenti esterni nei template HTML (\emph{Home}, \emph{Login}, \emph{Registrazione},
+    \emph{Reset Password}, \emph{Dashboard}, \emph{Resume Builder} e \emph{Ricerca Lavori}),
+    sostituendoli con regole CSS native leggere (basate su Flexbox e CSS Grid), font di sistema
+    standard e icone vettoriali \texttt{<svg>} integrate direttamente nel markup, riducendo
+    drasticamente i kilobyte scaricati per ciascuna vista.
+
+    \subsubsection{Conformità alle best practice di ecodesign}
+    Dall'analisi delle regole di ecodesign verificate dagli strumenti è emersa inoltre la seguente
+    criticità strutturale trasversale a tutte le viste:
+    \begin{itemize}
+        \item \textbf{Assenza del foglio di stile dedicato alla stampa}
+        (Figg.~\ref{fig:greenit-confronto-login}--\ref{fig:greenit-confronto-reset-password}:
+        violazione della \emph{best practice} \emph{Provide print stylesheet} su tutte le viste
+        analizzate).
+    \end{itemize}
+
+    Per risolvere l'assenza del foglio di stile di stampa senza introdurre nuove richieste HTTP né
+    provocare l'invio di cookie di sessione su risorse statiche aggiuntive, è stato inserito
+    nell'intestazione (\texttt{<head>}) dei template un foglio di stile \texttt{@media print}
+    minificato e codificato come \emph{Data URI} (\texttt{media="print"}), che nasconde barre di
+    navigazione e pulsanti durante la stampa. Contestualmente, è stato aggiunto il tag
+    \texttt{<link rel="icon" href="data:,">} e sono stati corretti i percorsi degli script locali
+    per azzerare gli errori HTTP 404.
 
 
     \subsection{Mitigazione degli smell sociali}
@@ -704,7 +757,7 @@
         \label{fig:greenit-confronto-registration}
     \end{figure}
 
-    % --- 3. DASHBOARD CANDIDATO ---
+    % --- 3. DASHBOARD ---
     \begin{figure}[H]
         \centering
         \begin{subfigure}[b]{0.62\textwidth}
