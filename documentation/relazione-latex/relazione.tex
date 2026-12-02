@@ -50,6 +50,7 @@
     pdftitle={RevHire -- Technical Report},
     pdfauthor={Alessandro Bonelli, Alessia Gatto, Elisa Picilli}
 }
+\newcommand{\voce}[2]{\textcolor[HTML]{#1}{\rule{1.8ex}{1.8ex}}~#2}
 
 \begin{document}
 
@@ -514,18 +515,19 @@
     valutate delle possibili ottimizzazioni ispezionando il codice. In particolare le funzionalità più
     critiche risultano essere:
     \begin{itemize}
-        \item \textbf{Login e Registrazione} (Tab.~\ref{tab:jmh-password}, Fig.~\ref{fig:stress-login}:
-        56--222~ms nel microbenchmark, throughput fermo a circa 85 richieste/s nello stress test)
-        \item \textbf{Candidature ricevute dagli employer} (Tab.~\ref{tab:load-misto}, Fig.~\ref{fig:soak}:
-        36,4~ms di media nel load test, +40\% nel soak test)
+        \item \textbf{Login e Registrazione} (Tab.~\ref{tab:jmh_comparison}:
+        56--222~ms nel microbenchmark; nello stress test del login il throughput resta
+        intorno a un massimo di 85 richieste/s)
+        \item \textbf{Candidature ricevute dagli employer} (Tab.~\ref{tab:load-before-after},
+        Fig.~\ref{fig:soak}: 36,4~ms di media nel load test, +40\% nel soak test)
         \item \textbf{Candidature inviate e preferiti dai job seeker} (Fig.~\ref{fig:soak}:
-        +35\% e +27\% nel soak test, mentre le altre funzionalità restano stabili)
+        +35\% e +27\% nel soak test; oltre a queste, crescono solo le candidature ricevute)
         \item \textbf{Dashboard employer} (Fig.~\ref{fig:stress-employer}:
         da 6,7 a 97,2~ms nello stress test)
-        \item \textbf{Conversione CV in pdf} (Tab.~\ref{tab:jmh-pdf}, Fig.~\ref{fig:stress-pdf}:
-        da 8,2 a 58,6~ms nello stress test, throughput fermo a circa 1200 richieste/s)
-        \item \textbf{Ricerca e filtraggio dei job} (Tab.~\ref{tab:jmh-job}, Fig.~\ref{fig:stress-search}:
-        costo lineare con il numero di job nel microbenchmark, da 9,7 a 48,3~ms nello stress test)
+        \item \textbf{Conversione CV in pdf} (da 8,2 a 58,6~ms nello stress test, throughput fermo a circa 1200 richieste/s)
+        \item \textbf{Ricerca e filtraggio dei job} (Tab.~\ref{tab:jmh_comparison},
+        Fig.~\ref{fig:stress-search}: costo lineare con il numero di job nel microbenchmark;
+        nello stress test la lista dei job passa da 9,7 a 48,3~ms e la ricerca da 2,1 a 40,0~ms)
     \end{itemize}
     Gli interventi effettuati seguono la strategia di ridurre il numero di interrogazioni al database
     necessarie per servire ciascuna richiesta, e la quantità di dati letti, al fine di provare a ridurre il costo
@@ -902,11 +904,9 @@
 
     \begin{table}[htbp]
         \centering
-        \caption{Confronto delle prestazioni dei benchmark JMH prima e dopo le modifiche.}
         \label{tab:jmh_comparison}
         \footnotesize
         \setlength{\tabcolsep}{3.5pt}
-
         \begin{subtable}[t]{0.56\textwidth}
             \centering
             \caption{Versione \emph{before}.}
@@ -972,11 +972,170 @@
                 \bottomrule
             \end{tabular}
         \end{subtable}
+        \caption{Confronto delle prestazioni dei benchmark JMH prima e dopo le modifiche.}
     \end{table}
 
     \subsubsection{JMeter}
 
+    Attraverso i test di performance effettuati con JMeter, sono stati ottenuti i seguenti risultati:
+
+    \begin{itemize}
+        \item Nel \textbf{load test} a uso misto (Tabella~\ref{tab:load-before-after}), la versione \texttt{after} ha
+        mostrato una riduzione del tempo medio globale (da 9,0 a 7,3 ms), con benefici più marcati sulle funzionalità precedentemente affette
+        da query $N+1$ (come \textit{Candidature ricevute}, \textit{Le mie candidature} e \textit{Lista preferiti}), mentre più contenuto è il miglioramento sulla \textit{Lista job}.
+        \textit{Ricerca job} e \textit{Dashboard employer} presentano invece un incremento
+        del tempo medio piccolo in termini assoluti.
+
+        \item Nel \textbf{soak test} (Figura~\ref{fig:soak}) si osserva nella versione \texttt{before} un progressivo aumento
+        dei tempi medi di risposta, marcato per \textit{Candidature ricevute} (da circa 31 a 50 ms) e più contenuto per
+        \textit{Le mie candidature} e \textit{Lista preferiti}. Nella versione \texttt{after} i tempi si riducono nettamente:
+        \textit{Le mie candidature} e \textit{Lista preferiti} restano sostanzialmente stabili intorno ai 4 ms, mentre
+        \textit{Candidature ricevute} si mantiene tra circa 8 e 11 ms, con una lieve risalita nella parte finale del test.
+
+        \item Nello \textbf{spike test} entrambe le versioni assorbono il picco senza errori e tornano rapidamente ai valori
+        precedenti. Durante il picco la versione \texttt{after} riduce il tempo medio globale, con i benefici
+        principali sulla \textit{Lista job} (da 6,2 a 3,3 ms) e sulla \textit{Ricerca job} (da 1,9 a 1,2 ms), mentre
+        \textit{Dettaglio job}, \textit{Registrazione} e candidatura a un job restano sostanzialmente invariati.
+
+        \item Infine, lo \textbf{stress test} ha messo in evidenza i benefici più significativi per le funzionalità ottimizzate. Nello scenario relativo a
+        \textit{Dashboard employer} e \textit{Candidature ricevute} (Figura~\ref{fig:stress-employer}) il \textit{throughput}
+        massimo passa da 674 a 2107 richieste al secondo e (con 70 utenti) il tempo medio scende da 106,3 a 34,4 ms.
+        Nello scenario relativo a \textit{Lista job} e \textit{Ricerca job}
+        (Figura~\ref{fig:stress-search}), il \textit{throughput} massimo passa da 1665 a 2290 richieste al secondo
+        e (sempre con 70 utenti) il tempo medio di risposta scende da 44,2 a 32,6 ms.
+        Tra le componenti non modificate, \textit{Dashboard seeker} e \textit{CV in PDF} restano
+        allineati alla baseline, mentre il \textit{Login} mostra nella versione \texttt{after} tempi superiori di circa il 20\%
+        tra 20 e 50 utenti, con uno scostamento non attribuibile agli interventi effettuati.
+    \end{itemize}
+
+    Tali differenze tra le due versioni dimostrano che gli interventi applicati offrono miglioramenti concreti in termini di prestazioni, stabilità e
+    scalabilità, confermando l'efficacia del refactoring effettuato sul backend. Di seguito sono riportati i grafici e le tabelle più esplicative per le ottimizzazioni applicate.
+    \begin{table}[H]
+        \centering
+        \small
+        \label{tab:load-before-after}
+        \resizebox{\textwidth}{!}{
+            \begin{tabular}{lrrrrrr}
+                \toprule
+                & \multicolumn{3}{c}{\textbf{Tempo medio}} & \multicolumn{3}{c}{\textbf{p95 medio}} \\
+                \cmidrule(lr){2-4} \cmidrule(lr){5-7}
+                \textbf{Funzionalità} & Before & After & Var. & Before & After & Var. \\
+                \midrule
+                Candidature ricevute & 36,4 & 9,1 & $-75\%$ & 57,7 & 13,0 & $-77\%$ \\
+                Le mie candidature & 10,5 & 3,2 & $-70\%$ & 21,0 & 5,0 & $-76\%$ \\
+                Lista preferiti & 9,8 & 3,5 & $-64\%$ & 20,0 & 5,7 & $-72\%$ \\
+                Lista job & 9,5 & 8,1 & $-15\%$ & 16,7 & 11,0 & $-34\%$ \\
+                Ricerca job & 3,8 & 4,3 & $+13\%$ & 7,3 & 7,0 & $-4\%$ \\
+                Dashboard employer & 7,0 & 8,8 & $+26\%$ & 13,7 & 13,0 & $-5\%$ \\
+                \midrule
+                \textbf{Totale (tutte le richieste)} & 9,0 & 7,3 & $-19\%$ & 37,7 & 14,7 & $-61\%$ \\
+                \bottomrule
+            \end{tabular}
+        }
+        \caption{Load test a uso misto: confronto before/after (media di 3 ripetizioni, tempi in ms).}
+    \end{table}
+
+    \begin{figure}[H]
+        \centering
+        \begin{subfigure}{0.95\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{img/jmeter/soak.png}
+            \caption{\emph{before}}
+        \end{subfigure}
+
+        \vspace{0.5em}
+
+        \begin{subfigure}{0.95\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{img/jmeter/soak-after.png}
+            \caption{\emph{after}}
+        \end{subfigure}
+
+        \vspace{0.5em}
+        {\small
+        \voce{65A558}{Candidature ricevute [GET /applications/employer/\{userId\}]}\quad \\
+        \voce{B7D7F5}{Le mie candidature [GET /applications/seeker/\{seekerId\}]}\quad \\
+        \voce{B89C47}{Lista preferiti} [GET /api/jobseeker/favorites/\{seekerId\}]}
+        \caption{Soak test: tempi di risposta nel tempo.}
+        \label{fig:soak}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \begin{subfigure}{0.95\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{img/jmeter/stress-employer.png}
+            \caption{\emph{before}}
+        \end{subfigure}
+
+        \vspace{0.5em}
+
+        \begin{subfigure}{0.95\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{img/jmeter/stress-employer-after.png}
+            \caption{\emph{after}}
+        \end{subfigure}
+
+        \vspace{0.5em}
+        {\small
+        \voce{E6C459}{Candidature ricevute [GET /applications/employer/\{userId\}]}\quad \\
+        \voce{BC5450}{Dashboard employer [GET /employer/dashboard/\{userId\}]}}
+        \caption{Stress test lato employer: tempi di risposta nel tempo.}
+        \label{fig:stress-employer}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \begin{subfigure}{0.95\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{img/jmeter/stress-search.png}
+            \caption{\emph{before}}
+        \end{subfigure}
+
+        \vspace{0.5em}
+
+        \begin{subfigure}{0.95\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{img/jmeter/stress-search-after.png}
+            \caption{\emph{after}}
+        \end{subfigure}
+
+        \vspace{0.5em}
+        \voce{E6C459}{Lista job [GET /job]}\quad
+        \voce{B7D7F5}{Ricerca job [GET /jobseeker/jobs/search?title=java]}
+        \caption{Stress test di lista e ricerca dei job: tempi di risposta nel tempo.}
+        \label{fig:stress-search}
+    \end{figure}
+
+
+
     \subsubsection{EnergiBridge}
+    \begin{table}[H]
+        \centering
+        \small
+        \label{tab:energibridge}
+        \begin{tabular}{lrrr}
+            \toprule
+            \textbf{Metrica} & \textbf{Before} & \textbf{After} & \textbf{Var.} \\
+            \midrule
+            Consumo a riposo (W) & 2,05 & 1,61 & $-21{,}5\%$ \\
+            Potenza media sotto carico (W) & 7,24 & 3,43 & $-52{,}6\%$ \\
+            CPU media (\%) & 24,6 & 19,9 & $-19{,}3\%$ \\
+            Richieste servite & 59\,098 & 58\,213 & $-1{,}5\%$ \\
+            \midrule
+            Energia totale (J) & 1850,9 & 876,8 & $-52{,}6\%$ \\
+            Energia per richiesta (J) & 0,0313 & 0,0151 & $-51{,}8\%$ \\
+            Energia netta (J) & 1326,2 & 466,6 & $-64{,}8\%$ \\
+            Energia netta per richiesta (J) & 0,02244 & 0,00802 & $-64{,}3\%$ \\
+            \midrule
+            Variazione tra le 3 misure (energia totale) & 8,7\% & 3,3\% & \\
+            Variazione tra le 3 misure (energia netta) & 12,0\% & 6,1\% & \\
+            \bottomrule
+        \end{tabular}
+        \caption{Misure di energia con EnergiBridge durante il load test a uso misto con 50 utenti: media di 3 misure per ciascuna configurazione,
+            della durata di circa 255~s. L'energia netta è l'energia misurata meno quella che il
+            sistema consuma a riposo nello stesso intervallo.}
+    \end{table}
 
     \subsection{Sociale}
     \subsubsection{GUIDO \& CS Detector}
