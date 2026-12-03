@@ -614,7 +614,28 @@
 
 
     \subsection{Mitigazione degli smell sociali}
+    A differenza delle ottimizzazioni tecniche effettuate sul codice backend e frontend, per i
+    \emph{community smells} non è stato eseguito un ciclo di misurazione \emph{before} e \emph{after},
+    poiché la loro risoluzione richiede modifiche ai processi di comunicazione e collaborazione del team
+    nel medio-lungo periodo.
 
+    Per mitigare le criticità emerse dall'analisi socio-tecnica del repository (dettagliate nella
+    Sezione~\ref{result-GUIDO}), è possibile applicare le strategie operative proposte da \textbf{GUIDO}:
+    \begin{itemize}
+        \item \textbf{Definizione di un piano di comunicazione (\emph{Create communication plan}):}
+        stabilire canali dedicati, scadenze regolari e regole chiare per la condivisione delle decisioni
+        tecniche, prevenendo il sovraccarico informativo (\emph{BCE}) e riducendo i ritardi nelle
+        interazioni (\emph{UI});
+        \item \textbf{Ristrutturazione dei flussi di collaborazione (\emph{Restructure the community}):}
+        decentralizzare la gestione delle Pull Request eliminando i colli di bottiglia informativi
+        (\emph{RS}) e favorendo una revisione paritaria tra tutti i membri (\emph{PDE});
+        \item \textbf{Mentoring ed esercizi di coesione (\emph{Mentoring} e \emph{Cohesion exercising}):}
+        affiancare i contributori più isolati e promuovere pratiche condivise per rafforzare il dialogo
+        costruttivo e prevenire episodi di comunicazione tossica (\emph{TC});
+        \item \textbf{Monitoraggio e meccanismi di feedback (\emph{Monitoring}, \emph{Social-rewarding}
+        e \emph{Social sanctioning mechanism}):} introdurre verifiche periodiche del clima collaborativo,
+        valorizzando i contributi costruttivi e scoraggiando comportamenti isolazionisti.
+    \end{itemize}
 
     \subsection{Qualcosa sulle licenze}
 
@@ -1139,6 +1160,7 @@
 
     \subsection{Sociale}
     \subsubsection{GUIDO \& CS Detector}
+    \label{result-GUIDO}
     Nonostante le due differenti "strategie" di applicazione dei tool (descritte in precedenza
     nella Sezione~\ref{subsubsec:guido}), i risultati prodotti dalle due analisi risultano essere pienamente
     congruenti. Tale convergenza non è casuale, ma è dovuta al fatto che entrambi gli strumenti si poggiano
