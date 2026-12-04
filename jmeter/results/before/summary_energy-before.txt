@@ -1,0 +1,10 @@
+ENERGIA - colonna di EnergiBridge: SYSTEM_POWER (Watts)
+Consumo a riposo: 2.22 W (media di 1 misure). Energia netta = energia - (consumo a riposo x durata).
+misura                                       durata s energia J  media W  CPU % richieste J/richiesta    netta J netta J/ric.
+A riposo (nessun carico), ore 16:48:13          302.2     670.9     2.22    4.3         -           -          -            -
+Carico misto (50 utenti), ore 17:00:25          255.9    1961.4     7.67   26.5     59128      0.0332     1393.4      0.02357
+Carico misto (50 utenti), ore 17:04:47          255.8    1884.0     7.36   24.6     58878      0.0320     1316.0      0.02235
+Carico misto (50 utenti), ore 17:09:09          255.4    1776.3     6.96   24.3     58777      0.0302     1209.3      0.02058
+MEDIA DELLE 3 MISURE SOTTO CARICO: energia 1873.9 J (variazione tra le misure 9.9%), 0.0318 J/richiesta
+                                    energia netta 1306.3 J (variazione 14.1%), 0.02216 J/richiesta netti
+

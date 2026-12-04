@@ -1,0 +1,40 @@
+LEGENDA (nome -> richiesta JMeter)
+   Login seeker               POST /auth/login (seeker)
+   Login employer             POST /auth/login (employer)
+   Lista job                  GET /jobs
+   Dettaglio job              GET /jobs/get/{id}
+   Ricerca job                GET /jobseeker/jobs/search?title=java
+   Dashboard seeker           GET /jobseeker/dashboard/{userId}
+   Candidarsi a un job        POST /applications/submit-application
+   Le mie candidature         GET /applications/seeker/{seekerId}
+   Aggiungi ai preferiti      POST /api/jobseeker/favorites/{userId}/{jobId}
+   Lista preferiti            GET /api/jobseeker/favorites/{seekerId}
+   CV in PDF                  GET /api/resume/resume-pdf/{id}
+   Dashboard employer         GET /employer/dashboard/{userId}
+   Candidature ricevute       GET /applications/employer/{userId}
+   Cambio stato candidatura   POST /applications/update-status/{id}
+
+== SOAK · Uso misto (seeker + employer)   [soak_mixed_20261126_173754]
+   Totali per fascia di tempo  (esclusi i primi 60 s di avvio)
+   minuti          utenti    req/s    medio     p95     p99      max   err %
+   1-6                 50     33.2      7.3      14      26       50    0.00
+   6-11                50     32.9      7.2      13      24      154    0.00
+   11-16               50     33.0      7.0      12      22       57    0.00
+   16-20               50     33.1      7.2      13      22       80    0.00
+
+   Per funzionalita': prima fascia (1-6 min) contro ultima (16-20 min)
+   funzionalita'                            prima            ultima   variazione
+                                   medio      p95    medio      p95        medio
+   Lista job                         9.5       12      9.1       11          -4%
+   Dettaglio job                     4.8        7      4.7        7          -1%
+   Ricerca job                       5.4        8      5.6        7          +5%
+   Dashboard seeker                  7.2       11      6.8        9          -5%
+   Candidarsi a un job              23.0       30     20.6       25         -10%
+   Le mie candidature                3.8        6      3.9        5          +1%
+   Aggiungi ai preferiti            15.7       20     13.5       18         -14%
+   Lista preferiti                   3.8        5      4.2        6          +9%
+   CV in PDF                        24.5       34     21.3       26         -13%
+   Dashboard employer               11.3       16     10.1       13         -10%
+   Candidature ricevute              8.9       12      9.9       13         +11%
+   Cambio stato candidatura         15.4       22     13.2       16         -15%
+
