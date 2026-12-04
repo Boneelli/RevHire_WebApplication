@@ -105,7 +105,7 @@
     dashboard con il numero di offerte, di offerte attive, di candidature
     ricevute e di quelle ancora da valutare.
 
-    L'applicazione segue il pattern MVC, per cui il codice è diviso in controller,
+    L'applicazione possiede un architettura a strati, per cui il codice è diviso in controller,
     servizi, repository ed entità, le pagine sono generate lato server con
     Thymeleaf e i dati sono salvati su un database Oracle tramite JPA/Hibernate.
 
@@ -243,8 +243,8 @@
     pagine web generate lato server. Poiché Render non offre un database Oracle, per
     rendere possibile il deploy è stato necessario modificare il codice originale,
     rimuovendo la dipendenza da Oracle e adottando un database MySQL fornito tramite
-    Aiven. Tali modifiche non alterano il markup delle pagine né, in generale, i risultati delle misure: le versioni \emph{before} e \emph{after} del front-end sono
-    state testate nello stesso ambiente di deploy, mentre le misure sul back-end (JMH, JMeter, EnergiBridge) sono state eseguite in locale con Oracle.
+    Aiven. Tali modifiche non alterano comunque il markup delle pagine né, in generale, i risultati delle misure.
+    Per cui, le versioni \emph{before} e \emph{after} del front-end sono state testate nello stesso ambiente di deploy, mentre le misure sul back-end (JMH, JMeter, EnergiBridge) sono state eseguite in locale con Oracle.
 
     \subsubsection{EcoIndex}
     EcoIndex è uno strumento che stima l'impatto ambientale di una pagina web analizzando tre parametri principali:
@@ -304,8 +304,7 @@
     rinnovabili).
 
     Lo strumento è stato utilizzato direttamente via browser inserendo l'URL della pagina principale dell'applicazione
-    RevHire distribuita su Render, al fine di determinare l'impatto ambientale generato da ciascuna visita in termini
-    di emissioni di CO$_2$.
+    RevHire distribuita su Render.
 
     L'output generato dalla piattaforma è costituito da:
     \begin{itemize}
@@ -437,9 +436,7 @@
         con 50 utenti, 10 secondi per arrivare a regime, 240 secondi di carico e 200 ms
         di pausa tra una richiesta e l'altra.
     \end{itemize}
-    Per fare in modo che i risultati fossero confrontabili, le consizioni sono rimaste
-    le stesse in tutte le prove. EnergiBridge ha inoltre richiesto i privilegi
-    di amministratore per accedere ai contatori dell'hardware. \\
+    Le condizioni sono rimaste invariate in entrambe le prove per fare in modo che i risultati fossero confrontabili. \\
     Ogni prova produce:
     \begin{itemize}
         \item un file \textit{energy.csv} con il consumo campionato nel tempo e un breve
@@ -465,17 +462,14 @@
 
     \subsubsection{GUIDO \& CS Detector}
     \label{subsubsec:guido}
-    GUIDO e CS Detector sono strumenti di analisi socio-tecnica e sono stati utilizzati per esaminare lo storico GitHub
-    di RevHire per individuare eventuali community smell e distribuzione del lavoro. In particolare, GUIDO
+    GUIDO e CS Detector sono strumenti di analisi socio-tecnica, utilizzati per esaminare lo storico GitHub
+    del repository originale di RevHire, al fine di individuare eventuali community smell e analizzare la distribuzione del lavoro. In particolare, GUIDO
     utilizza internamente CS Detector come motore di analisi, aggiungendo un’interfaccia web che rende
-    più semplice eseguire le analisi e interpretarne i risultati. Così,
-    attraverso i dati dei commit e delle interazioni tra i membri del team, questi strumenti permettono
-    di valutare la sostenibilità sociale dello sviluppo e di
-    evidenziare criticità che potrebbero ostacolare manutenzione e lavoro condiviso.
+    più semplice eseguire le analisi e interpretarne i risultati.
 
     Poiché il repository in esame risultava essere privo di issue, l'esecuzione dell'analisi tramite GUIDO e CS Detector veniva interrotta.
-    Tale criticità è stata risolta intervenendo sul codice sorgente di CS Detector per aggirare il vincolo che bloccava l'elaborazione
-    in assenza di segnalazioni. Per quanto riguarda GUIDO, invece, il problema è stato superato creando un'issue direttamente
+    Tale criticità è stata risolta in modo diverso per entrambi i tool: per CS Detector, è stato necessario intervenire sul codice sorgente per aggirare il vincolo che bloccava l'elaborazione
+    in assenza di segnalazioni, mentre per GUIDO, il problema è stato superato creando un'issue direttamente
     su GitHub. Questi accorgimenti hanno consentito di completare l'analisi ed estrarre i risultati desiderati.
 
     \subsubsection{CodeScene}
@@ -483,9 +477,15 @@
     con i dati storici di Git Hub. Permette di individuare gli hotspot (file ad alta complessità modificati frequentemente), valutare il
     debito tecnico e analizzare le dinamiche sociali dei team di sviluppo per prevenire colli di bottiglia e rischi architetturali.
 
+    TODO
+
     \subsection{Economica}
 
+    TODO
+
     \subsubsection{FOSSA}
+
+    TODO
 
     \section{SSE Improvements}
     In questa sezione vengono descritte le modifiche apportate al sistema, al seguito delle misurazioni
@@ -638,6 +638,8 @@
     \end{itemize}
 
     \subsection{Qualcosa sulle licenze}
+
+    TODO
 
 
 %-----------------------------------------------------------------------------------------------%
@@ -1060,7 +1062,7 @@
         \centering
         \begin{subfigure}{0.95\textwidth}
             \centering
-            \includegraphics[width=\textwidth]{img/jmeter/soak.png}
+            \includegraphics[width=\textwidth]{img/jmeter/soak}
             \caption{\emph{before}}
         \end{subfigure}
 
@@ -1131,31 +1133,50 @@
 
 
     \subsubsection{EnergiBridge}
+    La Tabella~\ref{tab:energibridge} mette a confronto il comportamento energetico
+    del sistema prima e dopo gli interventi, mostrando valori che sono medie sulle tre
+    misure effettuate per ciascuna configurazione. Dato il consumo a riposo quasi identico nei due casi
+    (2,22~W contro 2,20~W), le due serie partono da condizioni di base confrontabili.
+
+    Si può notare come l'energia consumata passa da 1873,9~J a 1048,5~J ($-44{,}0\%$), con una potenza media che scende da 7,33~W a 4,10~W. Le richieste servite sono quasi le stesse (calano solo dell'$1{,}3\%$), e l'energia necessaria per ciascuna passa da 0,0318~J a 0,0180~J ($-43{,}4\%$).
+    In particolare, sottraendo al consumo totale il consumo della macchina a riposo (per considerare solo l'energia dovuta al test), la riduzione risulta ancora maggiore, con $-62{,}7\%$ sull'energia netta e $-62{,}2\%$ su quella netta per richiesta.
+
+    Per quanto riguarda invece la memoria usata, nella versione after aumenta appena dell'$1{,}5\%$ in media e dello $0{,}5\%$ al massimo.
+
+    Infine, le tre misure della versione ottimizzata risultano più simili tra loro, con la differenza tra una misura e l'altra che
+    scende dal 9,9\% al 2,9\% per l'energia totale e dal 14,1\% al 6,1\% per quella netta. Da ciò deriva quindi che i risultati dopo le ottimizzazioni sono più
+    ripetibili.
+
+
     \begin{table}[H]
         \centering
         \small
-        \label{tab:energibridge}
-        \begin{tabular}{lrrr}
+        \begin{tabular}{lrrrr}
             \toprule
-            \textbf{Metrica} & \textbf{Before} & \textbf{After} & \textbf{Var.} \\
+            \textbf{Metrica} & \textbf{Before} & \textbf{After} & \textbf{Diff.} & \textbf{Var.} \\
             \midrule
-            Consumo a riposo (W) & 2,05 & 1,61 & $-21{,}5\%$ \\
-            Potenza media sotto carico (W) & 7,24 & 3,43 & $-52{,}6\%$ \\
-            CPU media (\%) & 24,6 & 19,9 & $-19{,}3\%$ \\
-            Richieste servite & 59\,098 & 58\,213 & $-1{,}5\%$ \\
+            Consumo a riposo (W) & 2,22 & 2,20 & $-0{,}02$ & $-0{,}9\%$ \\
+            Potenza media sotto carico (W) & 7,33 & 4,10 & $-3{,}23$ & $-44{,}0\%$ \\
+            Frequenza CPU media (MHz) & 3\,504 & 3\,504 & $0$ & $0{,}0\%$ \\
+            CPU usage medio (\%) & 25,1 & 20,9 & $-4{,}2$ & $-16{,}7\%$ \\
+            CPU usage picco (\%) & 70,3 & 69,9 & $-0{,}4$ & $-0{,}6\%$ \\
+            Memoria usata media (MB) & 6\,015 & 6\,108 & $+93$ & $+1{,}5\%$ \\
+            Memoria usata picco (MB) & 6\,216 & 6\,248 & $+32$ & $+0{,}5\%$ \\
+            Richieste servite & 58\,928 & 58\,154 & $-774$ & $-1{,}3\%$ \\
             \midrule
-            Energia totale (J) & 1850,9 & 876,8 & $-52{,}6\%$ \\
-            Energia per richiesta (J) & 0,0313 & 0,0151 & $-51{,}8\%$ \\
-            Energia netta (J) & 1326,2 & 466,6 & $-64{,}8\%$ \\
-            Energia netta per richiesta (J) & 0,02244 & 0,00802 & $-64{,}3\%$ \\
+            Energia totale (J) & 1873,9 & 1048,5 & $-825{,}4$ & $-44{,}0\%$ \\
+            Energia per richiesta (J) & 0,0318 & 0,0180 & $-0{,}0138$ & $-43{,}4\%$ \\
+            Energia netta (J) & 1306,3 & 487,2 & $-819{,}1$ & $-62{,}7\%$ \\
+            Energia netta per richiesta (J) & 0,02216 & 0,00838 & $-0{,}01378$ & $-62{,}2\%$ \\
             \midrule
-            Variazione tra le 3 misure (energia totale) & 8,7\% & 3,3\% & \\
-            Variazione tra le 3 misure (energia netta) & 12,0\% & 6,1\% & \\
+            Variazione tra le 3 misure (energia totale) & 9,9\% & 2,9\% & $-7{,}0$~pt & \\
+            Variazione tra le 3 misure (energia netta) & 14,1\% & 6,1\% & $-8{,}0$~pt & \\
             \bottomrule
         \end{tabular}
         \caption{Misure di energia con EnergiBridge durante il load test a uso misto con 50 utenti: media di 3 misure per ciascuna configurazione,
             della durata di circa 255~s. L'energia netta è l'energia misurata meno quella che il
-            sistema consuma a riposo nello stesso intervallo.}
+            sistema consuma a riposo nello stesso intervallo. CPU usage e memoria sono valori di sistema: la CPU è la media sugli 8 core, il picco è il massimo del campione (200~ms) mediato sulle 3 misure.}
+        \label{tab:energibridge}
     \end{table}
 
     \subsection{Sociale}
