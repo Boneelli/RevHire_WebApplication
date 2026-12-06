@@ -3,6 +3,8 @@
 ---
 
 # 🛍️ Welcome to RevHire P2 WebApplication
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FBoneelli%2FRevHire_WebApplication.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2FBoneelli%2FRevHire_WebApplication?ref=badge_shield)
+
 
 RevHire P2 is a full-stack monolithic job portal web application developed as part of the Revature Training Program (Phase 2) by the PES Mandya Batch.
 
@@ -175,3 +177,7 @@ src
 
 > 🚧 Repo is Private and Actively under development.  
 > This organization contains all repositories related to the **P2 – RevHire implementation**.
+
+
+## License
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FBoneelli%2FRevHire_WebApplication.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2FBoneelli%2FRevHire_WebApplication?ref=badge_large)
