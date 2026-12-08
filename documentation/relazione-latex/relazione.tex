@@ -124,13 +124,13 @@
 
     Gli utenti si dividono in due ruoli: JobSeeker (il candidato) e Employer (il datore di lavoro).
     Il candidato può registrarsi, compilare
-    un curriculum oppure caricarlo in PDF o DOCX, cercare offerte
+    un curriculum oppure caricarlo in PDF, cercare offerte
     con vari filtri e candidarsi con un click. Può anche ritirare una candidatura,
     salvare le offerte tra i preferiti e controllare lo stato di ciò che ha
     inviato.
 
-    Il datore di lavoro, invece, registra la propria azienda, pubblica le
-    offerte e le può modificare, chiudere, riaprire o eliminare. Per ogni
+    Il datore di lavoro, invece, puà registrare la propria azienda e pubblicare, modificare,
+    chiudere, riaprire o eliminare le offerte di lavoro. Per ogni
     offerta vede i candidati, può filtrarli per competenze ed esperienza,
     accettare o rifiutare le candidature e scrivere note interne. Ha anche una
     dashboard con il numero di offerte, di offerte attive, di candidature
@@ -191,7 +191,7 @@
     in merito ai 4 pilastri della sostenibilità software (ambientale, tecnica, sociale ed economica), al fine
     di individuare eventuali criticità e proporre ottimizzazioni (ove possibile) per mitigare i possibili
     impatti negativi.
-    Si nota che le metriche che riguardano la \textbf{fairness} non sono state utilizzate in quanto il progetto non presente
+    Si nota che le metriche che riguardano la \textbf{fairness} non sono state utilizzate in quanto il progetto non presenta
     moduli di intelligenza artificiale.
 
     Di seguito sono riportati gli obiettivi specifici che sono stati definiti.
@@ -260,8 +260,8 @@
 
     \subsection{Ambientale \& Tecnico}
     La valutazione del profilo tecnico-ambientale e del consumo energetico di RevHire
-    segue un approccio \emph{before/after}. Le prestazioni, i consumi energetici
-    e la qualità del codice sono stati misurati una prima volta sulla versione
+    segue un approccio \emph{before/after} che è stata descritta accorpando le due dimensioni poichè esse risultano fortemente accoppiate e legate.
+    Le prestazioni, i consumi energetici e la qualità del codice sono stati misurati una prima volta sulla versione
     originale del progetto (\emph{baseline}), appena clonato il repository.
     Dopo aver applicato le ottimizzazioni individuate, le stesse misure sono
     state ripetute sulla versione modificata. Entrambe le misurazioni sono state
@@ -330,7 +330,7 @@
     evidenziano un minore impatto ambientale.
 
     \subsubsection{Website Carbon Calculator}
-    Website Carbon Calculator è uno strumento online che non richiede installazione ed è utilizzato per stimare
+    Website Carbon Calculator è uno strumento online utilizzato per stimare
     l'impronta di carbonio e l'efficienza energetica delle pagine web. La valutazione si basa sulla quantità di
     dati trasferiti durante il caricamento di una pagina, integrando parametri relativi all'intensità carbonica
     della rete elettrica globale e al tipo di hosting utilizzato (standard o con energia proveniente da fonti
@@ -359,8 +359,8 @@
     pattern di codice che consumano energia in modo inutile e suggerisce
     ottimizzazioni sulla base di regole.
 
-    L'analisi \emph{before} è stata eseguita sul codice dell'applicazione prima
-    delle modifiche introdotte dal team, all'inizio del branch \texttt{main}, mentre
+    Come descritto in precedenza, l'analisi \emph{before} è stata eseguita sul codice dell'applicazione prima
+    delle modifiche introdotte dal team (all'inizio del branch \texttt{main}), mentre
     l'analisi \emph{after} è stata eseguita alla fine dello stesso branch, dopo le
     modifiche. Entrambe le analisi usano lo stesso profilo di regole.
 
@@ -368,7 +368,7 @@
     regole di Creedengo e/o di SonarQube. Ogni issue sulla qualità del codice
     appartiene a una categoria (\emph{Maintainability}, \emph{Reliability} o
     \emph{Security}) ed è corredata da tag che indicano il tipo di regola
-    violata. In particolare per le regole di Creedengo è presente il
+    violata. In particolare, le regole target per la nostra analisi sono quelle di Creedengo, che sono segnalate con il
     tag \texttt{creedengo}.
 
     \subsubsection{JMH}
@@ -438,7 +438,7 @@
         in presenza di un numero definito di utenti concorrenti. Sono stati
         eseguiti test sulle funzionalità di ricerca delle offerte, login,
         download del PDF del CV e registrazione. È stato inoltre utilizzato
-        uno scenario Mixed, ripetuto tre volte, con 100 utenti per 300 secondi.
+        uno scenario \textit{mixed}, ripetuto tre volte, con 100 utenti per 300 secondi.
 
         \item \textbf{Stress test}: valuta la capacità dell'applicazione di
         gestire carichi progressivamente crescenti, con l'obiettivo di
@@ -455,14 +455,14 @@
 
         \item \textbf{Soak test}: valuta la stabilità dell'applicazione
         mantenendo un carico costante per un periodo prolungato. È stato
-        utilizzato lo scenario Mixed con 50 utenti virtuali per 20 minuti.
+        utilizzato lo scenario \textit{mixed} con 50 utenti virtuali per 20 minuti.
 
 
     \end{itemize}
 
-    Lo scenario Mixed rappresenta una modalità di utilizzo
-    che combina le operazioni di diverse categorie di utenti.
-    In particolare, simula l'attività di seeker ed employer, in cui gli utenti seeker (80\%)
+    Lo scenario \textit{mixed} (utilizzato per i test di load e soak) rappresenta una modalità di utilizzo
+    che combina le operazioni principali di diverse categorie di utenti.
+    In particolare, simula l'attività di seeker ed employer, in cui gli utenti seeker (l'80\% del totale)
     possono cercare e consultare offerte, inviare candidature, gestire
     i preferiti e scaricare il CV, mentre gli utenti employer (20\%) possono consultare la
     dashboard e le candidature ricevute, oltre ad aggiornarne lo stato.
@@ -478,6 +478,8 @@
     \textit{misure\_reali.sh}, che definisce le prove da eseguire e i relativi parametri.
     Lo script \textit{run\_jmeter.sh} si occupa invece di avviare l'applicazione dal
     JAR e, durante le prove sotto carico, di avviare EnergiBridge insieme a JMeter.
+    Lo scenario utilizzato per le misurazioni sotto carico è lo scenario \textit{mixed} (lo stesso
+    usato per il load test),
     Al termine della misurazione, EnergiBridge viene arrestato e i dati acquisiti
     vengono salvati nella cartella della relativa run.
 
@@ -490,8 +492,8 @@
         del sistema in assenza di carico applicativo.
 
         \item \textbf{Consumo sotto carico}: vengono eseguite tre prove con lo
-        scenario Mixed di JMeter, utilizzando 50 utenti virtuali. Il tempo di
-        \textit{ramp-up} è di 10 secondi, mentre il carico viene mantenuto per
+        scenario Mixed di JMeter utilizzando 50 utenti virtuali, al fine di simulare un carico realistico e rappresentativo dell'utilizzo dell'applicazione.
+        Il tempo di \textit{ramp-up} è di 10 secondi, mentre il carico viene mantenuto per
         240 secondi. Tra le richieste è impostata una pausa fissa di 200 ms.
         Durante ciascuna prova EnergiBridge acquisisce i dati energetici
         dell'intero sistema.
@@ -538,9 +540,9 @@
     più semplice eseguire le analisi e interpretarne i risultati.
 
     Poiché il repository in esame risultava essere privo di issue, l'esecuzione dell'analisi tramite GUIDO e CS Detector veniva interrotta.
-    Tale criticità è stata risolta in modo diverso per entrambi i tool: per CS Detector, è stato necessario intervenire sul codice sorgente per aggirare il vincolo che bloccava l'elaborazione
-    in assenza di segnalazioni, mentre per GUIDO, il problema è stato superato creando un'issue direttamente
-    su GitHub. Questi accorgimenti hanno consentito di completare l'analisi ed estrarre i risultati desiderati.
+    Tale criticità è stata risolta creando un'issue direttamente
+    sul repository GitHub, in modo da aggirare il vincolo che bloccava l'elaborazione da parte di CS Detector (e di conseguenza anche di GUIDO).
+    Tale accorgimento ha consentito di completare l'analisi ed estrarre i risultati desiderati.
 
     \subsubsection{CodeScene}
     CodeScene è una piattaforma web di analisi del software basata sulla behavioral code analysis che combina la qualità del codice sorgente
@@ -1267,14 +1269,7 @@
     \subsection{Sociale}
     \subsubsection{GUIDO \& CS Detector}
     \label{result-GUIDO}
-    Nonostante le due differenti "strategie" di applicazione dei tool (descritte in precedenza
-    nella Sezione~\ref{subsubsec:guido}), i risultati prodotti dalle due analisi risultano essere pienamente
-    congruenti. Tale convergenza non è casuale, ma è dovuta al fatto che entrambi gli strumenti si poggiano
-    sul medesimo motore di analisi sottostante, ovvero \textbf{CS Detector}.
-    In particolare però, aver riscontrato una piena coerenza tra le due esecuzioni ci ha permesso di validare
-    la correttezza e l'affidabilità di entrambe le analisi condotte sul repository.
-
-    I risultati dunque identificano cinque \textbf{community smell} (mostrati dalla Figura~\ref{fig:guido-analysis})
+    I risultati prodotti dai due strumenti identificano cinque \textbf{community smell} (mostrati dalla Figura~\ref{fig:guido-analysis})
     all'interno del team di sviluppo: \emph{Black-cloud Effect} (BCE), \emph{Prima-donnas Effect}
     (PDE), \emph{Radio Silence} (RS), \emph{Unhealthy Interaction} (UI) e \emph{Toxic Communication} (TC).
     L'emergere di questi smell trova riscontro diretto nelle metriche strutturali estratte durante l'analisi, infatti
@@ -1425,5 +1420,44 @@
         \includegraphics[width=0.99\textwidth]{img/fossa/FOSSA_after.png}
         \caption{After - dashboard di FOSSA dopo gli interventi}
     \end{figure}
+
+
+
+\newpage
+    \section{Conclusioni}
+    \label{sec:conclusioni}
+
+    Il lavoro svolto su RevHire ci ha permesso di metterci alla prova su un progetto software non sviluppato da noi, al fine di individuare le principali inefficienze, intervenire su di esse valutando i relativi trade-off e verificarne gli effetti.
+
+    Da questa esperienza abbiamo imparato che la sostenibilità del software non si limita al risparmio di energia, ma coinvolge anche la qualità del codice, la possibilità di mantenerlo nel tempo e gli aspetti sociali e legali del progetto.
+    Abbiamo inoltre compreso che non è un aspetto da valutare soltanto nella fase iniziale, ma deve essere considerata durante l'intero processo di sviluppo del software, dalla progettazione fino alla manutenzione.
+
+    \subsection{Miglioramenti conseguiti e trade-off}
+
+    Gli interventi principali hanno riguardato la sostenibilità ambientale, e si sono basati su un'ottimizzazione dell'accesso ai dati nella gestione delle candidature e dei preferiti, nell'elenco e nella ricerca delle offerte di lavoro e nella dashboard del datore di lavoro.
+    Tali modifiche, insieme alle altre (come la risoluzione delle segnalazioni di Creedengo e degli strumenti di analisi del front-end), hanno portato a un miglioramento complessivo delle prestazioni e della sostenibilità ambientale del sistema, pur richiedendo alcuni compromessi.
+
+    Tra i trade-off individuati troviamo:
+    \begin{itemize}
+        \item \textbf{Efficienza e manutenibilità:} le query che restituiscono direttamente i DTO riducono il lavoro richiesto al database e all'applicazione, ma legano maggiormente lo strato di persistenza al formato delle risposte.
+        \item \textbf{Consumo e sicurezza:} il costo computazionale del login, dovuto anche all'uso di BCrypt, è un compromesso che abbiamo scelto di mantenere, poiché ridurlo per risparmiare risorse indebolirebbe la protezione delle password.
+    \end{itemize}
+
+    \subsection{Limiti rimanenti}
+    Nonostante i miglioramenti ottenuti dalle ottimizzazioni risultino soddisfacenti, permangono alcuni limiti che vale la pena evidenziare, come:
+    \begin{itemize}
+        \item \textbf{Analisi sociale:} per poter eseguire csDetector è stato necessario aprire noi una issue nel repository. I risultati sono quindi influenzati da un dato introdotto dal gruppo, anche se tale issue ha avuto un peso minimo sull'analisi complessiva.
+        \item \textbf{Ambiente di misurazione:} applicazione, database e generatore di carico erano eseguiti sulla stessa macchina, per cui i consumi misurati non possono essere attribuiti alla sola applicazione.
+        \item \textbf{Differenze tra ambienti:} il front-end è stato misurato sulla versione distribuita su Render con database MySQL, mentre il back-end in locale con Oracle.
+        \item \textbf{Licenza:} il progetto originale non dispone di una licenza e di conseguenza non è stato possibile attribuire una licenza alla nostra fork senza un'approvazione del team proprietario del repository.
+    \end{itemize}
+
+    \subsection{Possibili sviluppi futuri}
+    Per quanto riguarda gli sviluppi futuri, si possono individuare alcune direzioni per migliorare ulteriormente e mantenere nel tempo la sostenibilità del software, come:
+    \begin{itemize}
+        \item ripetere le misure in un ambiente dedicato, con più ripetizioni alternate e un dataset più ampio;
+        \item integrare test di prestazioni nella pipeline di sviluppo per intercettare eventuali regressioni.
+    \end{itemize}
+
 
 \end{document}
