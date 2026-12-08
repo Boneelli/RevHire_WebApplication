@@ -6,6 +6,8 @@
 \usepackage[italian]{babel}
 \usepackage{lmodern}
 \usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc}
 
 % Impaginazione
 \usepackage[a4paper,margin=2.5cm]{geometry}
@@ -13,6 +15,7 @@
 \linespread{1.2}
 \usepackage{enumitem}
 \setlist[itemize]{itemsep=3pt, topsep=5pt, leftmargin=*}
+
 
 % Colori e titoli
 \usepackage[dvipsnames]{xcolor}
@@ -24,6 +27,10 @@
 {\large\bfseries\color{primary}}{\thesubsection}{0.8em}{}
 \titlespacing*{\section}{0pt}{1.6em}{0.8em}
 \titlespacing*{\subsection}{0pt}{1.2em}{0.5em}
+\definecolor{primary}{RGB}{36,99,235}
+\definecolor{softgray}{RGB}{107,114,128}
+\definecolor{lightprimary}{RGB}{219,230,253}
+
 
 % Intestazione e piè di pagina
 \usepackage{fancyhdr}
@@ -55,25 +62,49 @@
 \begin{document}
 
 %Copertina
+    % Copertina
     \begin{titlepage}
+        \begin{tikzpicture}[remember picture,overlay]
+            % fascia superiore
+            \fill[primary] (current page.north west) rectangle
+            ([yshift=-1cm]current page.north east);
+            % fascia inferiore chiara
+            \fill[lightprimary] (current page.south west) rectangle
+            ([yshift=0.8cm]current page.south east);
+        \end{tikzpicture}
+
         \centering
-        \vspace*{3cm}
-        {\small\scshape Technical Report\par}
+        \vspace*{3.5cm}
+
+        {\small\scshape\color{softgray} Technical Report\par}
         \vspace{1cm}
-        {\fontsize{40}{44}\selectfont\bfseries\color{primary} RevHire\par}
+
+        {\fontsize{48}{54}\selectfont\bfseries\color{primary} RevHire\par}
         \vspace{0.4cm}
-        {\Large Piattaforma web per la ricerca di lavoro\par}
+        {\Large\itshape Piattaforma web per la ricerca di lavoro\par}
+
         \vspace{0.8cm}
-        {\color{primary}\rule{0.5\textwidth}{0.8pt}\par}
+        {\color{primary}\rule{0.35\textwidth}{1.2pt}\par}
         \vspace{0.8cm}
-        {\large Corso di Sustainable Software Engineering a.a. 2026/2027\\
-        \href{https://github.com/Boneelli/RevHire_WebApplication}{Link al repository GitHub}\par}
+
+        {\large Corso di Sustainable Software Engineering\par}
+        {\color{softgray} a.a.\ 2026/2027\par}
+        \vspace{0.8cm}
+
+        \hypersetup{urlcolor=white}
+        \href{https://github.com/Boneelli/RevHire_WebApplication}{%
+            \tikz[baseline=(txt.base)]\node[fill=primary, text=white, rounded corners=3pt,
+                inner xsep=14pt, inner ysep=7pt] (txt) {\textbf{Repository GitHub}};}
+        \hypersetup{urlcolor=primary}
+
         \vfill
+
         {\large
-        Elisa Picilli [NF22500332]\\[0.3em]
-        Alessia Gatto [NF22500351]\\[0.3em]
-        Alessandro Bonelli [NF22500420]\par}
-        \vspace*{3cm}
+        Elisa Picilli \hspace{0.3em}{\small\color{softgray}NF22500332}\\[0.5em]
+        Alessia Gatto \hspace{0.3em}{\small\color{softgray}NF22500351}\\[0.5em]
+        Alessandro Bonelli \hspace{0.3em}{\small\color{softgray}NF22500420}\par}
+
+        \vspace*{2.5cm}
     \end{titlepage}
 
     \tableofcontents
@@ -172,13 +203,13 @@
     delle funzionalità core, al fine di individuare eventuali criticità e proporre ottimizzazioni. In particolare, lo scopo è di misurare il
     consumo energetico durante scenari di esecuzione riproducibili e sotto carico.\\
     \textbf{Tool(s):} \texttt{EnergiBridge}\\
-    \textbf{SDG collegati:} \textbf{SDG 7} (\textit{Affordable and Clean Energy}) e \textbf{SDG 13} (\textit{Climate Action}), poiché l'ottimizzazione del consumo energetico lato server riduce gli sprechi elettrici e le emissioni di gas serra associate all'esecuzione del software.
+    \textbf{SDG(s) collegati:} \textbf{SDG 7} (\textit{Affordable and Clean Energy}) e \textbf{SDG 13} (\textit{Climate Action}), poiché l'ottimizzazione del consumo energetico lato server riduce gli sprechi elettrici e le emissioni di gas serra associate all'esecuzione del software.
 
     \item[G2 -- Analisi delle prestazioni energetiche del front-end]
     \textbf{Descrizione:} Analizzare le prestazioni energetiche del front-end di RevHire, misurando il consumo di energia durante l'interazione degli utenti con l'applicazione.
     In particolare, lo scopo è di analizzare la complessità delle pagine, il peso delle risorse e il numero di richieste HTTP. \\
     \textbf{Tool(s):} \texttt{EcoIndex}, \texttt{GreenIT Analysis}, \texttt{Website Carbon Calculator}\\
-    \textbf{SDG collegati:} \textbf{SDG 12} (\textit{Responsible Consumption and Production}) e \textbf{SDG 13} (\textit{Climate Action}), in quanto la riduzione del peso delle pagine e del traffico di rete limita il consumo di risorse sui dispositivi client e l'impronta carbonica dell'interazione digitale.
+    \textbf{SDG(s) collegati:} \textbf{SDG 12} (\textit{Responsible Consumption and Production}) e \textbf{SDG 13} (\textit{Climate Action}), in quanto la riduzione del peso delle pagine e del traffico di rete limita il consumo di risorse sui dispositivi client e l'impronta carbonica dell'interazione digitale.
     \end{description}
     
     \subsection{Obiettivi per la sostenibilità tecnica}
@@ -186,33 +217,35 @@
     \item[G3 -- Rilevamento di criticità strutturali nel codice sorgente]
     \textbf{Descrizione:} Il tool scelto consente di rilevare le criticità strutturali (dal punto di vista energetico) e le violazioni delle best practices di sviluppo presenti nel codice sorgente di RevHire, al fine di identificare possibili miglioramenti e ottimizzazioni. \\
     \textbf{Tool(s):} \texttt{Creedengo, utilizzato come plugin di SonarQube}\\
-    \textbf{SDG collegati:} \textbf{SDG 12} (\textit{Responsible Consumption and Production}) e \textbf{SDG 8} (\textit{Decent Work and Economic Growth}), poiché l'adozione di standard di \textit{green coding} e la rimozione di inefficienze strutturali riducono lo spreco computazionale e aumentano la manutenibilità del codice, migliorando al contempo la \textit{Developer Experience} e riducendo lo stress legato alla gestione del debito tecnico.
+    \textbf{SDG(s) collegati:} \textbf{SDG 12} (\textit{Responsible Consumption and Production}) e \textbf{SDG 8} (\textit{Decent Work and Economic Growth}), poiché l'adozione di standard di \textit{green coding} e la rimozione di inefficienze strutturali riducono lo spreco computazionale e aumentano la manutenibilità del codice, migliorando al contempo la \textit{Developer Experience} e riducendo lo stress legato alla gestione del debito tecnico.
 
     \item[G4 -- Analisi delle prestazioni e del comportamento del backend]
     \textbf{Descrizione:} L'analisi è volta a esaminare il comportamento del sistema in condizioni di carico,
     individuare eventuali limitazioni nell'elaborazione e verificare l'efficacia degli interventi di ottimizzazione sulle prestazioni complessive e sulle singole componenti.
     \\
     \textbf{Tool(s):} \texttt{JMH, JMeter}\\
-    \textbf{SDG collegati:} \textbf{SDG 9} (\textit{Industry, Innovation, and Infrastructure}), in quanto migliorare la scalabilità e l'efficienza elaborativa contribuisce a costruire un'infrastruttura digitale resiliente e capace di gestire i carichi senza sovradimensionamenti hardware.
+    \textbf{SDG(s) collegati:} \textbf{SDG 9} (\textit{Industry, Innovation, and Infrastructure}), in quanto migliorare la scalabilità e l'efficienza elaborativa contribuisce a costruire un'infrastruttura digitale resiliente e capace di gestire i carichi senza sovradimensionamenti hardware.
     \end{description}
 
     \subsection{Obiettivi per la sostenibilità sociale}
     \begin{description}[style=nextline, leftmargin=1em, itemsep=1em]
     \item[G5 -- Analisi delle dinamiche organizzative e collaborative del team di sviluppo]
     \textbf{Descrizione:} Lo scopo è quello di capire come il lavoro è organizzato all'interno del team di sviluppo e come si collabora per raggiungere gli obiettivi comuni. \\
-    Inoltre, verrà analizzato se sono presenti eventuali community smell che possano indicare criticità nella comunicazione e nella collaborazione tra i membri del team. \\
-    \textbf{Tool(s):} \texttt{GUIDO, CS Detector, Codescene}\\
-    \textbf{SDG collegati:} \textbf{SDG 8} (\textit{Decent Work and Economic Growth}), poiché individuare e mitigare i \textit{community smell} migliora il benessere organizzativo, previene il debito sociale e favorisce condizioni di lavoro sane ed eque per gli sviluppatori.
+    Inoltre, l'obiettivo è verificare se sono presenti eventuali community smell che possano indicare criticità nella comunicazione e nella collaborazione tra i membri del team. \\
+    \textbf{Tool(s):} \texttt{GUIDO, CS Detector, CodeScene}\\
+    \textbf{SDG(s) collegati:} \textbf{SDG 8} (\textit{Decent Work and Economic Growth}), poiché individuare e mitigare i \textit{community smell} migliora il benessere organizzativo, previene il debito sociale e favorisce condizioni di lavoro sane ed eque per gli sviluppatori.
     \end{description}
 
 
 
     \subsection{Obiettivi per la sostenibilità economica}
     \begin{description}[style=nextline, leftmargin=1em, itemsep=1em]
-    \item[G6 -- TODO ]
-    \textbf{Descrizione:}  \\
-    \textbf{Tool(s):} \texttt{} \\
-    \textbf{SDG collegati:}
+    \item[G6 -- Valutazione dei rischi legali delle librerie di terze parti]
+    \textbf{Descrizione:} L'obiettivo è verificare le licenze delle librerie open source utilizzate dal progetto e le
+    vulnerabilità note delle versioni adottate, per accertare che le licenze non impongano vincoli incompatibili con l'uso previsto
+    e che le dipendenze non espongano il progetto a rischi legali o di manutenzione nel tempo.  \\
+    \textbf{Tool(s):} \texttt{FOSSA} \\
+    \textbf{SDG(s) collegati:} \textbf{SDG 8} (\textit{Decent Work and Economic Growth}) e \textbf{SDG 9} (\textit{Industry, Innovation, and Infrastructure}), poiché verificare la conformità delle licenze evita sanzioni e costi imprevisti, tutelando la stabilità economica del progetto e l'affidabilità dell'infrastruttura nel tempo.
     \end{description}
 
 
@@ -385,67 +418,104 @@
     Per la valutazione delle prestazioni dell'applicazione è stata utilizzata una suite
     di test automatizzati con Apache JMeter, gestita mediante gli script
     \textit{misure\_reali.sh} e \textit{run\_jmeter.sh}. Il primo definisce la sequenza
-    e i parametri dei test, mentre il secondo gestisce l'esecuzione delle singole run. \\ \\
-    I test vengono eseguiti in un ambiente controllato, con Oracle su Docker e
-    l'applicazione Spring Boot avviata da jar con heap di 1 GB, log ridotti e
-    \textit{show-sql} disattivato. Prima di ogni run il database viene ripristinato
-    con gli stessi dati e vengono esportati i CSV utilizzati da JMeter per simulare
-    gli utenti. Tra una run e la successiva è prevista una pausa di 120 secondi,
-    così da mantenere condizioni di esecuzione confrontabili. \\ \\
-    Le misurazioni sono suddivise in due sessioni:
-    \begin{itemize}
-        \item \textbf{Stress test}: cinque run dedicate alla ricerca delle offerte,
-        al login, alla generazione del PDF del CV e alle dashboard di seeker ed
-        employer. Gli utenti aumentano progressivamente (10, 20, 30, 50, 70),
-        con 90 secondi per gradino e senza pause tra le richieste, per individuare
-        la capacità massima del sistema.
-        \item \textbf{Performance test}: valuta il comportamento con carichi realistici,
-        attraverso test di \textbf{load} sulle singole funzioni e su uno scenario misto
-        ripetuto tre volte, uno \textbf{spike} test con incremento improvviso da 10 a 100
-        utenti e uno \textbf{soak} test con 50 utenti per 20 minuti. Vengono inoltre
-        testate le operazioni di registrazione.
-    \end{itemize}
-    Per ogni run vengono salvati i risultati grezzi (\textit{results.jtl}),
-    i report HTML, i metadati relativi all'ambiente e alla versione del codice
-    (\textit{metadata.txt}) e i riepiloghi delle misurazioni. \\ \\
-    L'intera procedura viene ripetuta sulla versione \textit{before} e sulla
-    versione \textit{after}, mantenendo invariati ambiente, database e parametri,
-    così da rendere confrontabili i risultati. Le ripetizioni permettono inoltre
-    di stimare la variabilità delle misure, inferiore allo 0,5\% per lo scenario
-    misto e pari a circa il 9\% per quelle energetiche. \\ \\
-    La metodologia presenta due limiti: nel soak test non è stato monitorato
-    l'utilizzo della memoria, quindi non è possibile escludere eventuali memory
-    leak; inoltre, EnergiBridge misura il consumo dell'intero sistema, includendo
-    JMeter, Docker, Oracle e gli altri processi, e non quello della sola applicazione.
+    e i parametri delle sessioni di test, mentre il secondo gestisce l'esecuzione delle
+    singole run e la raccolta dei risultati.
 
+    I test vengono eseguiti in un ambiente controllato, con Oracle su Docker e
+    l'applicazione Spring Boot avviata da JAR con heap di 1 GB, log ridotti e
+    \textit{show-sql} disattivato. Prima di ogni run, il database viene ripristinato
+    e popolato con dati di test; vengono inoltre esportati i file CSV utilizzati da
+    JMeter per simulare gli utenti e recuperare le informazioni necessarie alle
+    richieste. Tra una run e la successiva, nelle sessioni di stress e performance,
+    è prevista una pausa di 120 secondi, per ridurre l'influenza del carico precedente
+    sulle misurazioni successive. \\ \\
+    Lea valutazione delle prestazioni comprende diverse tipologie di test,
+    ciascuna finalizzata ad analizzare il comportamento dell'applicazione in
+    condizioni di carico differenti:
+
+    \begin{itemize}
+        \item \textbf{Load test}: verifica il comportamento dell'applicazione
+        in presenza di un numero definito di utenti concorrenti. Sono stati
+        eseguiti test sulle funzionalità di ricerca delle offerte, login,
+        download del PDF del CV e registrazione. È stato inoltre utilizzato
+        uno scenario Mixed, ripetuto tre volte, con 100 utenti per 300 secondi.
+
+        \item \textbf{Stress test}: valuta la capacità dell'applicazione di
+        gestire carichi progressivamente crescenti, con l'obiettivo di
+        individuare il punto in cui le prestazioni iniziano a degradare.
+        Sono state testate cinque funzionalità: ricerca delle offerte,
+        login, download del PDF del CV e dashboard di seeker ed employer.
+        Per ciascuna sono stati utilizzati cinque gradini di carico,
+        con 10, 20, 30, 50 e 70 utenti, mantenuti per 90 secondi ciascuno.
+
+        \item \textbf{Spike test}: verifica la reazione dell'applicazione
+        ad un aumento improvviso del traffico. La prova parte da 10 utenti
+        iniziali, ai quali se ne aggiungono improvvisamente altri 100,
+        simulando un picco di accessi.
+
+        \item \textbf{Soak test}: valuta la stabilità dell'applicazione
+        mantenendo un carico costante per un periodo prolungato. È stato
+        utilizzato lo scenario Mixed con 50 utenti virtuali per 20 minuti.
+
+
+    \end{itemize}
+
+    Lo scenario Mixed rappresenta una modalità di utilizzo
+    che combina le operazioni di diverse categorie di utenti.
+    In particolare, simula l'attività di seeker ed employer, in cui gli utenti seeker (80\%)
+    possono cercare e consultare offerte, inviare candidature, gestire
+    i preferiti e scaricare il CV, mentre gli utenti employer (20\%) possono consultare la
+    dashboard e le candidature ricevute, oltre ad aggiornarne lo stato.
 
     \subsubsection{EnergiBridge}
-    Per stimare quanta energia consuma il backend di RevHire è stato utilizzato
-    EnergiBridge, che legge i contatori di potenza della macchina mentre l'applicazione
-    lavora. \\ \\
-    La procedura è automatizzata con la sessione \textit{energy} di \textit{misure\_reali.sh}
-    che stabilisce cosa misurare e con quali parametri. In questo caso, \textit{run\_jmeter.sh}
-    avvia l'applicazione dal JAR, fa partire EnergiBridge insieme a JMeter e lo ferma quando il carico finisce,
-    salvando i dati nella cartella della prova. \\ \\ Alla fine \textit{energy\_summary.py}
-    legge i file prodotti e calcola i diversi valori. \\ \\
-    Per ogni versione sono state fatte due misure:
+    Per stimare il consumo energetico durante l'esecuzione di RevHire è stato utilizzato
+    EnergiBridge, uno strumento che acquisisce i dati relativi al consumo energetico
+    dell'intero sistema durante l'esecuzione delle prove. Le misurazioni consentono
+    di confrontare il consumo a riposo con quello registrato durante l'esecuzione
+    di un carico applicativo controllato.
+
+    La procedura è automatizzata mediante la sessione \textit{energy} dello script
+    \textit{misure\_reali.sh}, che definisce le prove da eseguire e i relativi parametri.
+    Lo script \textit{run\_jmeter.sh} si occupa invece di avviare l'applicazione dal
+    JAR e, durante le prove sotto carico, di avviare EnergiBridge insieme a JMeter.
+    Al termine della misurazione, EnergiBridge viene arrestato e i dati acquisiti
+    vengono salvati nella cartella della relativa run.
+
+    Per ciascuna versione dell'applicazione sono state effettuate due tipologie
+    di misurazione:
     \begin{itemize}
-        \item \textbf{cosumo a riposo}: 300 secondi con l'applicazione accesa ma nessuna
-        richieta, per avere un valore di riferimento del consumo di base;
-        \item \textbf{consumo sotto carico}: tre prove con lo scenario misto di JMeter,
-        con 50 utenti, 10 secondi per arrivare a regime, 240 secondi di carico e 200 ms
-        di pausa tra una richiesta e l'altra.
+        \item \textbf{Consumo a riposo}: l'applicazione viene mantenuta avviata
+        per 300 secondi, senza generare richieste tramite JMeter. Questa prova
+        permette di ottenere un valore di riferimento del consumo energetico
+        del sistema in assenza di carico applicativo.
+
+        \item \textbf{Consumo sotto carico}: vengono eseguite tre prove con lo
+        scenario Mixed di JMeter, utilizzando 50 utenti virtuali. Il tempo di
+        \textit{ramp-up} è di 10 secondi, mentre il carico viene mantenuto per
+        240 secondi. Tra le richieste è impostata una pausa fissa di 200 ms.
+        Durante ciascuna prova EnergiBridge acquisisce i dati energetici
+        dell'intero sistema.
     \end{itemize}
-    Le condizioni sono rimaste invariate in entrambe le prove per fare in modo che i risultati fossero confrontabili. \\
-    Ogni prova produce:
+
+    Le condizioni di esecuzione e i parametri sono mantenuti invariati per entrambe
+    le versioni, in modo da rendere confrontabili le misurazioni.
+
+    Le prove producono diversi file:
     \begin{itemize}
-        \item un file \textit{energy.csv} con il consumo campionato nel tempo e un breve
-        riepilogo;
-        \item un file \textit{metadata.txt} che descrive il computer, il commit, la configurazione
-        della misura e i parametri di JMeter;
-        \item una sintesi calcolata da \textit{energy\_summary.py} con durata, energia totale in joule,
-        potenza media, uso medio della CPU ed energia per richiesta.
+        \item un file \textit{energy.csv}, contenente i campioni del consumo energetico
+        acquisiti nel tempo;
+        \item un file \textit{energy\_summary.txt}, prodotto da EnergiBridge, con
+        un riepilogo della misurazione;
+        \item un file \textit{metadata.txt}, che descrive il computer utilizzato,
+        la versione del codice, la configurazione dell'ambiente e i parametri
+        della prova.
     \end{itemize}
+
+    Infine, \textit{energy\_summary.py} elabora i file delle diverse prove e produce
+    una sintesi che comprende la durata della misurazione, l'energia totale in joule,
+    la potenza media, l'utilizzo medio della CPU e l'energia per richiesta.
+
+
 
     \subsection{Sociale}
     La valutazione della dimensione sociale mira a misurare la sostenibilità organizzativa e collaborativa dello
@@ -474,18 +544,35 @@
 
     \subsubsection{CodeScene}
     CodeScene è una piattaforma web di analisi del software basata sulla behavioral code analysis che combina la qualità del codice sorgente
-    con i dati storici di Git Hub. Permette di individuare gli hotspot (file ad alta complessità modificati frequentemente), valutare il
-    debito tecnico e analizzare le dinamiche sociali dei team di sviluppo per prevenire colli di bottiglia e rischi architetturali.
+    con i dati storici di Git Hub.
+    Nonostante CodeScene permetta di analizzare numerosi aspetti tecnici e organizzativi del repository, ai fini della valutazione sociale le metriche che sono state considerate sono:
 
-    TODO
+    \begin{itemize}
+        \item \textbf{Bus Factor} \textit{(simulazione di off-boarding)}: partendo da chi ha scritto e modificato ogni file, simula cosa succederebbe se uno sviluppatore lasciasse il progetto e mostra quanto codice resterebbe senza nessuno che lo conosce.
+        \item \textbf{Delivery effectiveness}: guarda come evolve il team nel tempo. La produzione si misura come numero di commit per autore attivo e si confronta con quanti contributori ci sono, per capire se aggiungere persone fa produrre di più.
+        \item \textbf{Author churn trends}: mostra quanto cambia il team nel tempo, cioè quanti autori entrano ed escono, e quindi quanto è stabile.
+    \end{itemize}
+    Per l’interpretazione delle misurazioni abbiamo usato le fasce che CodeScene associa ai punteggi (sano, problematico, non sano), tenendo conto che i dati dipendono dalla storia dei commit.
 
     \subsection{Economica}
 
-    TODO
+    La valutazione della dimensione economica mira ad analizzare la sostenibilità finanziaria, legale e di lungo periodo
+    del progetto software, verificando che l'architettura e le scelte implementative non espongano il sistema a rischi di blocco
+    commerciale, costi di licenza imprevisti o sanzioni legate alla mancata conformità normativa.
 
     \subsubsection{FOSSA}
+    FOSSA è stato utilizzato per analizzare automaticamente le dipendenze del progetto, dirette e transitive,
+    e verificare la conformità delle relative licenze open source. Lo strumento è stato inserito nella pipeline
+    di GitHub Actions della repository tramite il workflow \texttt{fossa.yml} in modo che ad ogni aggiornamento del codice il progetto viene compilato con Maven e sottoposto automaticamente alla scansione.
 
-    TODO
+    L'analisi si basa su:
+    \begin{itemize}
+        \item le dipendenze indicate nel file \texttt{pom.xml} di Maven e quelle che ne derivano indirettamente;
+        \item le licenze di ciascuna libreria, sia quelle dichiarate dagli autori nei metadati del pacchetto sia quelle che lo strumento rileva nei file contenuti nel pacchetto stesso.
+    \end{itemize}
+
+    Ogni licenza viene confrontata con una policy che distingue quelle accettabili da quelle da verificare o non ammesse.
+    Il risultato si consulta nell'interfaccia web di FOSSA, dove ogni pacchetto è associato al proprio stato (per esempio flagged o denied) e, per i casi valutati, alla motivazione della decisione. Per la documentazione sono stati raccolti gli screenshot delle analisi.
 
     \section{SSE Improvements}
     In questa sezione vengono descritte le modifiche apportate al sistema, al seguito delle misurazioni
@@ -637,9 +724,7 @@
         valorizzando i contributi costruttivi e scoraggiando comportamenti isolazionisti.
     \end{itemize}
 
-    \subsection{Qualcosa sulle licenze}
 
-    TODO
 
 
 %-----------------------------------------------------------------------------------------------%
@@ -1223,8 +1308,122 @@
     \end{figure}
 
     \subsubsection{CodeScene}
+    Per quanto riguarda la simulazione di \textbf{off-boarding} (\emph{Bus Factor}), l'analisi evidenzia una forte concentrazione
+    della proprietà del codice. Sebbene nello storico del repository compaiano cinque
+    sviluppatori distinti, la mappa di distribuzione della conoscenza
+    mostra che l'intera codebase attiva è presidiata in modo maggioritario da due soli contributori: \textbf{Ameer} e \textbf{Dharmashri}.
+
+    In particolare, la struttura del progetto appare suddivisa in due macro-aree distinte, ciascuna attribuibile quasi esclusivamente
+    a uno dei due sviluppatori principali. Di conseguenza, il Bus Factor del sistema risulta essere pari a \textbf{2}. Simulando l'uscita
+    dal team di uno solo di questi due contributori, circa metà del codice sorgente resterebbe priva di un referente con adeguata familiarità,
+    generando un elevato rischio di perdita di conoscenza tecnica.
+    Tale evidenza conferma la forte centralizzazione già riscontrata nell'analisi delle Pull Request tramite GUIDO e CS Detector,
+    pur dovendo essere contestualizzata nell'ambito di uno sviluppo universitario in cui l'attività di integrazione dei commit è stata
+    gestita prevalentemente da un nucleo ristretto del team.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.65\textwidth]{img/social/offboarding-base.png}
+        \caption{Simulazione di \emph{off-boarding} (\emph{Bus Factor}) su CodeScene: stato attuale del team.}
+        \label{fig:codescene-offboarding}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.65\textwidth]{img/social/offboarding-ameer.png}
+        \caption{Simulazione di \emph{off-boarding} su CodeScene: impatto dell'uscita di \emph{Ameer}.}
+        \label{fig:codescene-offboarding-ameer}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.65\textwidth]{img/social/offboarding-dharmashri.png}
+        \caption{Simulazione di \emph{off-boarding} su CodeScene: impatto dell'uscita di \emph{Dharmashri}.}
+        \label{fig:codescene-offboarding-dharmashri}
+    \end{figure}
+
+    Per quanto riguarda la \textbf{Delivery effectiveness} (Fig.~\ref{fig:codescene-delivery}), l'analisi dell'intero arco di sviluppo del repository
+    (compreso tra fine febbraio e fine marzo 2026) mostra un nucleo attivo medio di circa \textbf{3 contributori} al mese (2,75).
+    La produttività individuale, misurata in termini di commit per autore attivo, raggiunge il picco nelle fasi centrali del progetto
+    (fino a 8--9 commit per autore), per poi calare progressivamente nelle ultime settimane (scendendo a 2 commit per autore) in corrispondenza
+    del completamento delle funzionalità e della consegna finale.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.95\textwidth]{img/social/delivery_effectiveness.png}
+        \caption{Andamento della \emph{Delivery effectiveness}: confronto tra numero di autori attivi mensili e commit per autore nel tempo.}
+        \label{fig:codescene-delivery}
+    \end{figure}
+
+
+    L'analisi dell'\textbf{Author churn trends} (Fig.~\ref{fig:codescene-churn}) evidenzia invece come la composizione del team sia passata
+    da \textbf{3 autori} nel mese di febbraio a \textbf{5 contributori} complessivi nel mese di marzo, grazie all'ingresso di nuovi membri
+    nella seconda metà dello sviluppo. Tuttavia, questo ampliamento del gruppo non ha prodotto un aumento proporzionale dell'output per singolo sviluppatore:
+    ciò indica che il contributo principale al codice sorgente è rimasto concentrato sul nucleo iniziale del team e che l'integrazione di nuovi
+    membri non ha incrementato l'efficienza produttiva (effetto coerente con la Legge di Brooks). Nel complesso, i trend osservati collocano il progetto
+    in una fascia \textbf{problematica}, principalmente a causa della breve durata dello sviluppo universitario e della concentrazione
+    delle attività di commit su pochi membri del gruppo.
+
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.95\textwidth]{img/social/author_churn.png}
+        \caption{Evoluzione della composizione del team (\emph{Author Churn Trends}) tra febbraio e marzo 2026.}
+        \label{fig:codescene-churn}
+    \end{figure}
 
     \subsection{Economica}
     \subsubsection{FOSSA}
+    L'analisi FOSSA sull'applicazione ha mostrato in partenza 2 dipendenze con stato Denied, 54 segnalazioni Flagged,
+    una dipendenza non riconosciuta e 94 vulnerabilità note.
+
+    I due problemi Denied riguardavano le componenti di JMH che è stato usato solo per misurare le prestazioni ed è
+    quindi separato dall’applicazione. FOSSA lo ha bloccato perché è rilasciato sotto GPL-2.0, una licenza che di norma
+    obbliga a pubblicare il codice dei programmi che la includono, e la sua regola predefinita la vieta.
+    La licenza di JMH, però, comprende la Classpath Exception di OpenJDK, che toglie proprio quell'obbligo e permette di
+    usare la libreria dentro programmi con licenze diverse. Per questo, la segnalazione è stata accettata.
+
+    La dipendenza non riconosciuta era l'applicazione stessa, richiamata come libreria dal modulo dei benchmark che
+    essendo codice scritto da noi e non una libreria esterna, non ha bisogno di un controllo sulla licenza.
+
+    Le segnalazioni Flagged riguardavano licenze di vario tipo:
+    \begin{itemize}
+        \item EPL-2.0;
+        \item LGPL (versioni 2.1 e 3.0);
+        \item CDDL-1.1;
+        \item GPL-2.0 con Classpath Exception;
+        \item licenza gratuita di Oracle per il driver JDBC.
+    \end{itemize}
+
+    Provengono dai framework utilizzati (Spring, Hibernate, Jakarta EE, Tomcat, Logback, AspectJ) e dalle librerie per la generazione dei PDF. Ogni segnalazione è stata esaminata singolarmente, ed è emerso che:
+    \begin{itemize}
+        \item molti pacchetti offrono più licenze tra cui scegliere (per esempio EPL-2.0 oppure BSD, EPL-2.0 oppure LGPL), e in questi casi è stata adottata la più permissiva;
+        \item nessuna libreria è stata modificata nei suoi sorgenti;
+        \item l'applicazione viene eseguita come servizio e non distribuita come prodotto, quindi gli obblighi legati alla ridistribuzione non scattano;
+        \item una segnalazione (GPL-2.0-or-later su openhtmltopdf) era un errore di riconoscimento e il file indicato riporta in realtà un'intestazione LGPL.
+
+    \end{itemize}
+    Le segnalazioni sono state quindi considerate accettabili e conservate in FOSSA con la relativa giustificazione.
+    Sono state inoltre risolte le vulnerabilità rilevate e mediante l'aggiornamento di Spring Boot dalla 3.2.5 alla 3.5.16,
+    quello di PDFBox e l'allineamento delle versioni nel modulo dei benchmark sono state eliminate quasi tutte. Infine, ne restavano
+    tre su Spring Framework 6.2, la cui correzione gratuita esiste solo con Spring Framework 7 (cioè con Spring Boot 4) ma esse
+    riguardano funzioni che l'applicazione non usa e sono state accettate con motivazione.
+    Al termine non risultano problemi attivi. \\ \\
+    Per quanto riguarda la nostra repository, non è stato possibile aggiungere una licenza in quanto essa è una fork di un progetto di cui non siamo proprietari e che
+    non possiede nessuna licenza dichiarata.  \\ \\
+    L'analisi completa tramite il tool FOSSA è disponibile al seguente link:
+    \href{https://app.fossa.com/projects/custom%2B65410%2Fgithub.com%2FBoneelli%2FRevHire_WebApplication/refs/branch/main/8c74e799fe3ec8dafd18f7f38bad3e548f6ed63c?revisionScanId=134389521}{analisi FOSSA completa}
+    \newpage
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.99\textwidth]{img/fossa/FOSSA_before.png}
+        \caption{Before - dashboard di FOSSA prima degli interventi}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.99\textwidth]{img/fossa/FOSSA_after.png}
+        \caption{After - dashboard di FOSSA dopo gli interventi}
+    \end{figure}
 
 \end{document}
