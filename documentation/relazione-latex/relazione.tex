@@ -429,7 +429,7 @@
     richieste. Tra una run e la successiva, nelle sessioni di stress e performance,
     è prevista una pausa di 120 secondi, per ridurre l'influenza del carico precedente
     sulle misurazioni successive. \\ \\
-    Lea valutazione delle prestazioni comprende diverse tipologie di test,
+    La valutazione delle prestazioni comprende diverse tipologie di test,
     ciascuna finalizzata ad analizzare il comportamento dell'applicazione in
     condizioni di carico differenti:
 
@@ -598,7 +598,6 @@
     queste categorie sono stati considerati come falsi positivi.
 
     \subsubsection{Performance e Microbenchmark -- Analisi dinamica}
-    \label{subsubsec:modifiche-performance}
     Sulla base dei risultati dei test di microbenchmark e performance sono state individuate le
     funzionalità più critiche in termini di consumo energetico e prestazioni, sulle quali sono state
     valutate delle possibili ottimizzazioni ispezionando il codice. In particolare le funzionalità più
@@ -644,6 +643,7 @@
     candidature ricevute e da valutare, il sistema eseguiva quattro interrogazioni separate, una per ciascun dato,
     e rileggeva dal database un profilo già disponibile. Le interrogazioni sono state ridotte a due e il profilo
     non viene più riletto, sempre al fine di provare a ridurre il consumo energetico e migliorare le prestazioni.
+    \label{subsubsec:modifiche-performance}
 
     \subsection{Frontend}
     \subsubsection{Riduzione del carico di rete e delle risorse esterne}
@@ -735,7 +735,7 @@
 %-----------------------------------------------------------------------------------------------%
 %-----------------------------------------------------------------------------------------------%
 
-
+    \newpage
     \section{Risultati e Confronto}
     In questa sezione vengono riportati i risultati delle misurazioni effettuate sul progetto dopo le modifiche e
     ottimizzazioni descritte nella sezione precedente, e viene effettuato un confronto con i risultati della
@@ -1014,7 +1014,6 @@
 
     \begin{table}[htbp]
         \centering
-        \label{tab:jmh_comparison}
         \footnotesize
         \setlength{\tabcolsep}{3.5pt}
         \begin{subtable}[t]{0.56\textwidth}
@@ -1083,6 +1082,7 @@
             \end{tabular}
         \end{subtable}
         \caption{Confronto delle prestazioni dei benchmark JMH prima e dopo le modifiche.}
+        \label{tab:jmh_comparison}
     \end{table}
 
     \subsubsection{JMeter}
@@ -1123,7 +1123,6 @@
     \begin{table}[H]
         \centering
         \small
-        \label{tab:load-before-after}
         \resizebox{\textwidth}{!}{
             \begin{tabular}{lrrrrrr}
                 \toprule
@@ -1143,6 +1142,7 @@
             \end{tabular}
         }
         \caption{Load test a uso misto: confronto before/after (media di 3 ripetizioni, tempi in ms).}
+        \label{tab:load-before-after}
     \end{table}
 
     \begin{figure}[H]
