@@ -133,14 +133,14 @@
     salvare le offerte tra i preferiti e controllare lo stato di ciò che ha
     inviato.
 
-    Il datore di lavoro, invece, puà registrare la propria azienda e pubblicare, modificare,
+    Il datore di lavoro, invece, può registrare la propria azienda e pubblicare, modificare,
     chiudere, riaprire o eliminare le offerte di lavoro. Per ogni
     offerta vede i candidati, può filtrarli per competenze ed esperienza,
     accettare o rifiutare le candidature e scrivere note interne. Ha anche una
     dashboard con il numero di offerte, di offerte attive, di candidature
     ricevute e di quelle ancora da valutare.
 
-    L'applicazione possiede un architettura a strati, per cui il codice è diviso in controller,
+    L'applicazione possiede un'architettura a strati, per cui il codice è diviso in controller,
     servizi, repository ed entità, le pagine sono generate lato server con
     Thymeleaf e i dati sono salvati su un database Oracle tramite JPA/Hibernate.
 
@@ -192,7 +192,7 @@
 
     \section{Obiettivi}
     L'obiettivo del progetto è quello di misurare le prestazioni del sistema attuale
-    in merito ai 4 pilastri della sostenibilità software (ambientale, tecnica, sociale ed economica), al fine
+    sulla base dei 4 pilastri della sostenibilità software (ambientale, tecnica, sociale ed economica), al fine
     di individuare eventuali criticità e proporre ottimizzazioni (ove possibile) per mitigare i possibili
     impatti negativi.
     Si nota che le metriche che riguardano la \textbf{fairness} non sono state utilizzate in quanto il progetto non presenta
@@ -219,12 +219,12 @@
     \subsection{Obiettivi per la sostenibilità tecnica}
     \begin{description}[style=nextline, leftmargin=1em, itemsep=1em]
     \item[G3 -- Rilevamento di criticità strutturali nel codice sorgente]
-    \textbf{Descrizione:} Il tool scelto consente di rilevare le criticità strutturali (dal punto di vista energetico) e le violazioni delle best practices di sviluppo presenti nel codice sorgente di RevHire, al fine di identificare possibili miglioramenti e ottimizzazioni. \\
+    \textbf{Descrizione:} Rilevare le criticità strutturali (dal punto di vista energetico) e le violazioni delle best practices di sviluppo presenti nel codice sorgente di RevHire, al fine di identificare possibili miglioramenti e ottimizzazioni. \\
     \textbf{Tool(s):} \texttt{Creedengo, utilizzato come plugin di SonarQube}\\
     \textbf{SDG(s) collegati:} \textbf{SDG 12} (\textit{Responsible Consumption and Production}) e \textbf{SDG 8} (\textit{Decent Work and Economic Growth}), poiché l'adozione di standard di \textit{green coding} e la rimozione di inefficienze strutturali riducono lo spreco computazionale e aumentano la manutenibilità del codice, migliorando al contempo la \textit{Developer Experience} e riducendo lo stress legato alla gestione del debito tecnico.
 
     \item[G4 -- Analisi delle prestazioni e del comportamento del backend]
-    \textbf{Descrizione:} L'analisi è volta a esaminare il comportamento del sistema in condizioni di carico,
+    \textbf{Descrizione:} Esaminare il comportamento del sistema in condizioni di carico,
     individuare eventuali limitazioni nell'elaborazione e verificare l'efficacia degli interventi di ottimizzazione sulle prestazioni complessive e sulle singole componenti.
     \\
     \textbf{Tool(s):} \texttt{JMH, JMeter}\\
@@ -234,7 +234,7 @@
     \subsection{Obiettivi per la sostenibilità sociale}
     \begin{description}[style=nextline, leftmargin=1em, itemsep=1em]
     \item[G5 -- Analisi delle dinamiche organizzative e collaborative del team di sviluppo]
-    \textbf{Descrizione:} Lo scopo è quello di capire come il lavoro è organizzato all'interno del team di sviluppo e come si collabora per raggiungere gli obiettivi comuni. \\
+    \textbf{Descrizione:} Capire come il lavoro è organizzato all'interno del team di sviluppo e come si collabora per raggiungere gli obiettivi comuni. \\
     Inoltre, l'obiettivo è verificare se sono presenti eventuali community smell che possano indicare criticità nella comunicazione e nella collaborazione tra i membri del team. \\
     \textbf{Tool(s):} \texttt{GUIDO, CS Detector, CodeScene}\\
     \textbf{SDG(s) collegati:} \textbf{SDG 8} (\textit{Decent Work and Economic Growth}), poiché individuare e mitigare i \textit{community smell} migliora il benessere organizzativo, previene il debito sociale e favorisce condizioni di lavoro sane ed eque per gli sviluppatori.
@@ -245,7 +245,7 @@
     \subsection{Obiettivi per la sostenibilità economica}
     \begin{description}[style=nextline, leftmargin=1em, itemsep=1em]
     \item[G6 -- Valutazione dei rischi legali delle librerie di terze parti]
-    \textbf{Descrizione:} L'obiettivo è verificare le licenze delle librerie open source utilizzate dal progetto e le
+    \textbf{Descrizione:} Verificare le licenze delle librerie open source utilizzate dal progetto e le
     vulnerabilità note delle versioni adottate, per accertare che le licenze non impongano vincoli incompatibili con l'uso previsto
     e che le dipendenze non espongano il progetto a rischi legali o di manutenzione nel tempo.  \\
     \textbf{Tool(s):} \texttt{FOSSA} \\
@@ -266,7 +266,7 @@
     La valutazione del profilo tecnico-ambientale e del consumo energetico di RevHire
     segue un approccio \emph{before/after}, in cui le misurazioni sono state effettuate prima e dopo l'applicazione delle ottimizzazioni individuate.
     Le prestazioni, i consumi energetici e la qualità del codice sono stati misurati una prima volta sulla versione
-    originale del progetto (\emph{baseline}), appena clonato il repository.
+    originale del progetto, appena clonato il repository.
     Dopo aver applicato le ottimizzazioni individuate, le stesse misure sono
     state ripetute sulla versione modificata. Entrambe le misurazioni sono state
     eseguite sullo stesso branch \texttt{main}, in due momenti diversi: la
@@ -346,7 +346,7 @@
     \begin{itemize}
         \item Una valutazione globale espressa tramite una scala di rating che va da A$^+$ (la classe più efficiente) a F (la meno efficiente);
         \item La posizione percentuale inerente alla pagina rispetto alla media globale dei siti web analizzati;
-        \item La stima della quantità di CO$_2$e emessa per singola visita (espressa in grammi);
+        \item La stima della quantità di CO$_2$ emessa per singola visita (espressa in grammi);
         \item L'impatto annuale proiettato su base di traffico ipotetica (es. 10.000 visite mensili), specificando a cosa potrebbe corrispondere relativamente a consumo in kWh, chilometri equivalenti in auto elettrica e alberi necessari all'assorbimento;
         \item L'indicazione sulla tipologia di energia utilizzata dai server di hosting e la relativa diminuzione di emissioni (in percentuale) in caso di adozione di un green hosting.
     \end{itemize}
@@ -354,12 +354,12 @@
     Per quanto riguarda l'interpretazione dei risultati, una classe di rating più alta
     (con valore massimo pari ad A$^+$)
     e una percentuale di efficienza globale elevata indicano un sito ecologicamente sostenibile, mentre valori minimi
-    di CO$_2$e indicano un ridotto consumo energetico durante il trasferimento dei dati, orientando eventuali
+    di CO$_2$ e indicano un ridotto consumo energetico durante il trasferimento dei dati, orientando eventuali
     interventi verso la riduzione del peso della pagina o al miglioramento dell'efficienza dell'hosting.
     
     \subsubsection{Creedengo}
     Creedengo è un plugin per SonarQube che individua, tramite analisi statica,
-    pattern di codice che consumano energia in modo inutile e suggerisce
+    pattern di codice che consumano energia in modo superfluo e suggerisce
     ottimizzazioni sulla base di regole.
 
     Come descritto in precedenza, l'analisi \emph{before} è stata eseguita sul codice dell'applicazione prima
@@ -367,7 +367,7 @@
     l'analisi \emph{after} è stata eseguita alla fine dello stesso branch, dopo le
     modifiche. Entrambe le analisi usano lo stesso profilo di regole.
 
-    Come output, lo strumento riporta il numero di \emph{issue} che violano le
+    Come output, lo strumento riporta il numero di issue che violano le
     regole di Creedengo e/o di SonarQube. Ogni issue sulla qualità del codice
     appartiene a una categoria (\emph{Maintainability}, \emph{Reliability} o
     \emph{Security}) ed è corredata da tag che indicano il tipo di regola
@@ -382,7 +382,7 @@
     configurazione (usata anche nel profilo di testing) con database H2 in memoria, così da isolare il metodo misurato
     dall'infrastruttura esterna.
 
-    I benchmark si trovano in un modulo Maven separato (cartella
+    I benchmarks si trovano in un modulo Maven separato (cartella
     \texttt{benchmarks}), che produce un JAR eseguibile, \texttt{benchmarks.jar}.
     Il modulo contiene una classe di benchmark per ciascuna funzionalità core:
     \begin{itemize}
@@ -481,9 +481,9 @@
     Lo script \textit{run\_jmeter.sh} si occupa invece di avviare l'applicazione dal
     JAR e, durante le prove sotto carico, di avviare EnergiBridge insieme a JMeter.
     Lo scenario utilizzato per le misurazioni sotto carico è lo scenario \textit{mixed} (lo stesso
-    usato per il load test),
+    usato per il load test).
     Al termine della misurazione, EnergiBridge viene arrestato e i dati acquisiti
-    vengono salvati nella cartella della relativa run.
+    vengono salvati nella cartella \texttt{jmeter/results/} della relativa run.
 
     Per ciascuna versione dell'applicazione sono state effettuate due tipologie
     di misurazione:
@@ -524,7 +524,7 @@
     \subsection{Sociale}
     La valutazione della dimensione sociale mira a misurare la sostenibilità organizzativa e collaborativa dello
     sviluppo software, analizzando come il team interagisce e si distribuisce il lavoro all'interno del progetto.
-    A differenza dell'analisi ambientale o prestazionale, questa prospettiva osserva il fattore umano ed evolutivo
+    A differenza dell'analisi ambientale o tecnica, questa prospettiva osserva il fattore umano ed evolutivo
     del repository: individua sia eventuali dinamiche comunicative sub-ottimali (note come \emph{community smell},
     che pur non generando errori sintattici immediati possono aumentare il debito sociale e deteriorare nel tempo la
     qualità del codice), sia la distribuzione della conoscenza tecnica, il livello di accoppiamento tra gli sviluppatori
@@ -548,7 +548,7 @@
 
     \subsubsection{CodeScene}
     CodeScene è una piattaforma web di analisi del software basata sulla behavioral code analysis che combina la qualità del codice sorgente
-    con i dati storici di Git Hub.
+    con i dati storici di GitHub.
     Nonostante CodeScene permetta di analizzare numerosi aspetti tecnici e organizzativi del repository, ai fini della valutazione sociale le metriche che sono state considerate sono:
 
     \begin{itemize}
@@ -556,7 +556,7 @@
         \item \textbf{Delivery effectiveness}: guarda come evolve il team nel tempo. La produzione si misura come numero di commit per autore attivo e si confronta con quanti contributori ci sono, per capire se aggiungere persone fa produrre di più.
         \item \textbf{Author churn trends}: mostra quanto cambia il team nel tempo, cioè quanti autori entrano ed escono, e quindi quanto è stabile.
     \end{itemize}
-    Inoltre, al fine di eseguire un'analisi più chiara, è stato accorpato un alias per uno degli autori (in particolare \textbf{Ameer}), in quanto il tool non è in grado di distinguere tra due account GitHub diversi appartenenti alla stessa persona.
+    Inoltre, al fine di eseguire un'analisi più chiara, è stato accorpato un alias per uno degli autori (\textbf{Ameer}), in quanto il tool non è in grado di distinguere tra due account GitHub diversi appartenenti alla stessa persona.
 
     Per l’interpretazione delle misurazioni sono state utilizzate le fasce che CodeScene associa ai punteggi (sano, problematico, non sano), tenendo conto che i dati dipendono dalla storia dei commit.
 
@@ -581,7 +581,7 @@
     Il risultato si consulta nell'interfaccia web di FOSSA, dove ogni pacchetto è associato al proprio stato (per esempio flagged o denied) e, per i casi valutati, alla motivazione della decisione. Per la documentazione sono stati raccolti gli screenshot delle analisi.
 
     \section{SSE Improvements}
-    In questa sezione vengono descritte le modifiche apportate al sistema, al seguito delle misurazioni
+    In questa sezione vengono descritte le modifiche apportate al sistema, in seguito alle misurazioni
     effettuate sulla versione originale del progetto attraverso gli strumenti descritti nella sezione della metodologia.
     Tali modifiche si applicano principalmente sull'aspetto tecnico e ambientale, e si limitano a semplici consigli su come mitigare gli smell rilevati per l'aspetto sociale.
 
@@ -589,7 +589,7 @@
 
     \subsubsection{Pattern inefficienti -- Analisi statica}
     Tutti i pattern di codice individuati da \textbf{Creedengo} sono stati corretti in modo semplice,
-    seguendo le indicazioni fornite dallo strumento stesso, eccezion fatta per la regola
+    seguendo le indicazioni fornite dallo strumento stesso, fatta eccezione per la regola
     "\texttt{The variable is never reassigned and can be 'final'}", non applicata ai package
     \texttt{entity}, \texttt{repository} e \texttt{dto} e ai parametri delle lambda
     expressions. Tale scelta è giustificata dal fatto che: le interfacce repository sono
@@ -686,13 +686,13 @@ if (skillsStr != null && !skillsStr.isBlank()) {
     di tempo, CPU utilizzata e quindi in energia.
 
 
-    Sebbene \textbf{Login e Registrazione} risultino le funzionalità più onerose e meno performanti, è stato
+    Sebbene \textbf{Login} e \textbf{Registrazione} risultino le funzionalità più onerose e meno performanti, è stato
     deciso di non intervenire su di esse poichè la loro complessità è dovuta principalmente all'uso di BCrypt
     per la cifratura delle password, che è un algoritmo di hashing sicuro ma computazionalmente costoso e che
     è stato preferito mantenere a discapito di una migliore efficienza.
 
 
-    Per le funzionalità di \textbf{candidature ricevute dagli employer} e \textbf{candidature inviate e preferiti dai job seeker},
+    Per le funzionalità di \textbf{candidature ricevute dagli employer} e \textbf{candidature inviate} e \textbf{preferiti dai job seeker},
     è stato individuato un problema di N+1 query, ovvero l'applicazione leggeva l'elenco e poi tornava al database una
     volta per ogni elemento (per recuperare il lavoro, il candidato o l'azienda collegati).
     Per cui la soluzione adottata al fine di provare a ridurre il consumo energetico e migliorare le prestazioni, è stata quella di
@@ -832,10 +832,7 @@ List<EmployerApplicationDTO> findEmployerApplicationDTOs(
     drasticamente i kilobyte scaricati per ciascuna vista.
 
     Di seguito è riportato, a titolo esemplificativo, un estratto del template \texttt{login.html}
-    prima e dopo l'ottimizzazione. Poiché lo stesso intervento è stato replicato in modo analogo su
-    tutti i template HTML dell'applicazione (\emph{Home}, \emph{Registrazione}, \emph{Reset Password},
-    \emph{Dashboard}, \emph{Resume Builder} e \emph{Ricerca Lavori}), si riporta questo singolo caso
-    rappresentativo per evitare ridondanze. Nella versione originale, la pagina caricava font e icone
+    prima e dopo l'ottimizzazione. Nella versione originale, la pagina caricava font e icone
     da CDN esterni, un'immagine di sfondo da Unsplash e i glifi tramite tag \texttt{<i>} di Font
     Awesome; nella versione ottimizzata, tali risorse sono state sostituite da font di sistema, sfondo
     CSS puro e icone \texttt{<svg>} inline.
@@ -1030,9 +1027,6 @@ breakanywhere
     \subsection{Ambientale \& Tecnico}
 
     \subsubsection{EcoIndex}
-    L'analisi tramite EcoIndex è stata utilizzata per valutare l'impatto ambientale complessivo
-    della vista principale dell'applicazione, fornendo una stima sintetica basata su complessità
-    del DOM, numero di richieste HTTP e volume di dati trasferiti.
     Il confronto tra la versione originale (\emph{before}) e la versione ottimizzata (\emph{after}),
     riportato in Figura~\ref{fig:ecoindex-confronto}, evidenzia un miglioramento netto degli indicatori
     legati al traffico di rete: pur mantenendo la classe qualitativa \textbf{A}, il punteggio
@@ -1235,9 +1229,7 @@ breakanywhere
     \end{figure}
 
     \subsubsection{Website Carbon Calculator}
-    L'analisi tramite Website Carbon Calculator è stata impiegata per stimare l'impronta
-    carbonica della pagina principale dell'applicazione e tradurre il consumo energetico
-    legato al trasferimento dati in indicatori ambientali immediati. Poiché i valori rilevati
+    Poiché i valori rilevati
     prima e dopo gli interventi di ottimizzazione sono rimasti identici, in
     Figura~\ref{fig:websitecarbon-confronto} viene riportato l'unico report ottenuto, valido
     per entrambe le versioni: l'applicazione mantiene la valutazione massima \textbf{A+},
@@ -1295,7 +1287,7 @@ breakanywhere
     \subsubsection{JMH}
     Nella Tabella~\ref{tab:jmh_comparison} sono riportati i risultati dei benchmark JMH prima e dopo le modifiche.
     In particolare, si può notare l'effetto positivo delle ottimizzazioni sulle funzionalità di ricerca globale e
-    filtrata dei job e sulla conversione del CV in html, mentre invece le altre funzionalità non intaccate dalle
+    filtrata dei job e sulla conversione del CV in HTML, mentre invece le altre funzionalità non intaccate dalle
     modifiche (descritte nella Sezione~\ref{subsubsec:modifiche-performance}) hanno mantenuto le stesse prestazioni.
 
     \begin{table}[htbp]
@@ -1616,14 +1608,14 @@ breakanywhere
     \begin{figure}[H]
         \centering
         \includegraphics[width=0.65\textwidth]{img/social/offboarding-ameer.png}
-        \caption{Simulazione di \emph{off-boarding} su CodeScene: impatto dell'uscita di \emph{Ameer}.}
+        \caption{Simulazione di \emph{off-boarding} su CodeScene -- impatto dell'uscita di \emph{Ameer}.}
         \label{fig:codescene-offboarding-ameer}
     \end{figure}
 
     \begin{figure}[H]
         \centering
         \includegraphics[width=0.65\textwidth]{img/social/offboarding-dharmashri.png}
-        \caption{Simulazione di \emph{off-boarding} su CodeScene: impatto dell'uscita di \emph{Dharmashri}.}
+        \caption{Simulazione di \emph{off-boarding} su CodeScene -- impatto dell'uscita di \emph{Dharmashri}.}
         \label{fig:codescene-offboarding-dharmashri}
     \end{figure}
 
@@ -1690,9 +1682,9 @@ breakanywhere
     \end{itemize}
     Le segnalazioni sono state quindi considerate accettabili e conservate in FOSSA con la relativa giustificazione.
     Sono state inoltre risolte le vulnerabilità rilevate e mediante l'aggiornamento di Spring Boot dalla 3.2.5 alla 3.5.16,
-    quello di PDFBox e l'allineamento delle versioni nel modulo dei benchmark sono state eliminate quasi tutte. Infine, ne restavano
-    tre su Spring Framework 6.2, la cui correzione gratuita esiste solo con Spring Framework 7 (cioè con Spring Boot 4) ma esse
-    riguardano funzioni che l'applicazione non usa e sono state accettate con motivazione.
+    quello di PDFBox e l'allineamento delle versioni nel modulo dei benchmark sono state eliminate quasi tutte. Infine, le
+    restanti tre vulnerabilità su Spring Framework 6.2 (risolvibili gratuitamente solo con l'aggiornamento a Spring Framework 7)
+    interessano funzionalità che l'applicazione non utilizza e sono state quindi accettate con motivazione.
     Al termine non risultano problemi attivi. \\ \\
     Per quanto riguarda la nostra repository, non è stato possibile aggiungere una licenza in quanto essa è una fork di un progetto di cui non siamo proprietari e che
     non possiede nessuna licenza dichiarata.  \\ \\
@@ -1702,13 +1694,13 @@ breakanywhere
     \begin{figure}[H]
         \centering
         \includegraphics[width=0.99\textwidth]{img/fossa/FOSSA_before.png}
-        \caption{Before - dashboard di FOSSA prima degli interventi}
+        \caption{Before -- dashboard di FOSSA prima degli interventi}
     \end{figure}
 
     \begin{figure}[H]
         \centering
         \includegraphics[width=0.99\textwidth]{img/fossa/FOSSA_after.png}
-        \caption{After - dashboard di FOSSA dopo gli interventi}
+        \caption{After -- dashboard di FOSSA dopo gli interventi}
     \end{figure}
 
 
@@ -1720,7 +1712,7 @@ breakanywhere
     Il lavoro svolto su RevHire ci ha permesso di metterci alla prova su un progetto software non sviluppato da noi, al fine di individuare le principali inefficienze, intervenire su di esse valutando i relativi trade-off e verificarne gli effetti.
 
     Da questa esperienza abbiamo imparato che la sostenibilità del software non si limita al risparmio di energia, ma coinvolge anche la qualità del codice, la possibilità di mantenerlo nel tempo e gli aspetti sociali e legali del progetto.
-    Abbiamo inoltre compreso che non è un aspetto da valutare soltanto nella fase iniziale, ma deve essere considerata durante l'intero processo di sviluppo del software, dalla progettazione fino alla manutenzione.
+    Abbiamo inoltre compreso che la sostenibilità non è un aspetto da valutare soltanto nella fase iniziale, ma deve essere considerata durante l'intero processo di sviluppo del software, dalla progettazione fino alla manutenzione.
 
     \subsection{Miglioramenti conseguiti e trade-off}
 
@@ -1731,12 +1723,13 @@ breakanywhere
     \begin{itemize}
         \item \textbf{Efficienza e manutenibilità:} le query che restituiscono direttamente i DTO riducono il lavoro richiesto al database e all'applicazione, ma legano maggiormente lo strato di persistenza al formato delle risposte.
         \item \textbf{Consumo e sicurezza:} il costo computazionale del login, dovuto anche all'uso di BCrypt, è un compromesso che abbiamo scelto di mantenere, poiché ridurlo per risparmiare risorse indebolirebbe la protezione delle password.
+        \item \textbf{Efficienza e usabilità:} alcune viste, come la pagina di ricerca delle offerte di lavoro (Fig.~\ref{fig:greenit-confronto-search-job}), presentano un numero elevato di elementi nel DOM rispetto alle pagine di autenticazione. Abbiamo scelto di non modificare la struttura funzionale del layout né di rimuovere i componenti informativi, poiché sono necessari all'usabilità della piattaforma, preferendo preservare l'esperienza utente a discapito di un'ulteriore riduzione dei nodi DOM.
     \end{itemize}
 
-    \subsection{Limiti rimanenti}
-    Nonostante i miglioramenti ottenuti dalle ottimizzazioni risultino soddisfacenti, permangono alcuni limiti che vale la pena evidenziare, come:
+    \subsection{Limitazioni}
+    Nonostante i miglioramenti ottenuti dalle ottimizzazioni risultino soddisfacenti, restano alcuni limiti che vale la pena evidenziare, come:
     \begin{itemize}
-        \item \textbf{Analisi sociale:} per poter eseguire csDetector è stato necessario aprire noi una issue nel repository. I risultati sono quindi influenzati da un dato introdotto dal gruppo, anche se tale issue ha avuto un peso minimo sull'analisi complessiva.
+        \item \textbf{Analisi sociale:} per poter eseguire csDetector è stato necessario aprire una issue nel repository. I risultati sono quindi influenzati da un dato introdotto dal gruppo, anche se tale issue ha avuto un peso minimo sull'analisi complessiva.
         \item \textbf{Ambiente di misurazione:} applicazione, database e generatore di carico erano eseguiti sulla stessa macchina, per cui i consumi misurati non possono essere attribuiti alla sola applicazione.
         \item \textbf{Differenze tra ambienti:} il front-end è stato misurato sulla versione distribuita su Render con database MySQL, mentre il back-end in locale con Oracle.
         \item \textbf{Licenza:} il progetto originale non dispone di una licenza e di conseguenza non è stato possibile attribuire una licenza alla nostra fork senza un'approvazione del team proprietario del repository.
