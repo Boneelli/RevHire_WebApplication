@@ -800,9 +800,9 @@ List<EmployerApplicationDTO> findEmployerApplicationDTOs(
     caricamento delle pagine e al trasferimento delle risorse statiche, ispezionando i template
     HTML dell'applicazione. In particolare, le criticità più rilevanti risultano essere:
     \begin{itemize}
-        \item \textbf{Dipendenza da librerie e font esterni su CDN} (Fig.~\ref{fig:ecoindex-confronto}:
+        \item \textbf{Dipendenza da librerie, font e immagini esterni su CDN} (Fig.~\ref{fig:ecoindex-confronto}:
         peso della pagina principale pari a 0,179~MB e 3 richieste HTTP verso domini esterni nella
-        versione \emph{before};
+        versione \emph{before});
         \item \textbf{Richieste HTTP superflue ed errori 404} (assenza della favicon dichiarata nei
         template, con conseguenti richieste automatiche fallite verso \texttt{/favicon.ico}, e
         riferimenti errati a script locali nella dashboard).
@@ -822,14 +822,96 @@ List<EmployerApplicationDTO> findEmployerApplicationDTOs(
     a discapito di una ulteriore diminuzione dei nodi DOM.
 
     \paragraph{}
-    Per quanto riguarda la \textbf{dipendenza da librerie e font esterni}, è stato individuato un
-    sovraccarico dovuto al caricamento di fogli di stile e set di icone ospitati su CDN esterni
-    (tra cui Font Awesome e Google Fonts). La soluzione adottata è stata quella di rimuovere tali
+    Per quanto riguarda la \textbf{dipendenza da librerie, font e immagini esterni}, è stato individuato un
+    sovraccarico dovuto al caricamento di fogli di stile, set di icone e immagini ospitati su server esterni
+    (tra cui Font Awesome, Google Fonts e Unsplash). La soluzione adottata è stata quella di rimuovere tali
     collegamenti esterni nei template HTML (\emph{Home}, \emph{Login}, \emph{Registrazione},
     \emph{Reset Password}, \emph{Dashboard}, \emph{Resume Builder} e \emph{Ricerca Lavori}),
-    sostituendoli con regole CSS native leggere (basate su Flexbox e CSS Grid), font di sistema
-    standard e icone vettoriali \texttt{<svg>} integrate direttamente nel markup, riducendo
+    sostituendoli con regole CSS native leggere (basate su Flexbox, CSS Grid e gradienti locali),
+    font di sistema standard e icone vettoriali \texttt{<svg>} integrate direttamente nel markup, riducendo
     drasticamente i kilobyte scaricati per ciascuna vista.
+
+    Di seguito è riportato, a titolo esemplificativo, un estratto del template \texttt{login.html}
+    prima e dopo l'ottimizzazione. Poiché lo stesso intervento è stato replicato in modo analogo su
+    tutti i template HTML dell'applicazione (\emph{Home}, \emph{Registrazione}, \emph{Reset Password},
+    \emph{Dashboard}, \emph{Resume Builder} e \emph{Ricerca Lavori}), si riporta questo singolo caso
+    rappresentativo per evitare ridondanze. Nella versione originale, la pagina caricava font e icone
+    da CDN esterni, un'immagine di sfondo da Unsplash e i glifi tramite tag \texttt{<i>} di Font
+    Awesome; nella versione ottimizzata, tali risorse sono state sostituite da font di sistema, sfondo
+    CSS puro e icone \texttt{<svg>} inline.
+
+    \begin{listing}[H]
+        \caption{Dipendenze esterne e icone nel template (\texttt{login.html}) -- prima.}
+        \label{lst:frontend-resources-before}
+        \begin{minted}
+[
+frame=lines,
+framesep=2mm,
+baselinestretch=1.2,
+bgcolor=LightGray,
+fontsize=\footnotesize,
+linenos,
+breaklines,
+breakanywhere
+]
+{html}
+<!-- Fogli di stile e font su CDN esterni -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet">
+
+<style>
+    * { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .brand-side {
+        background: linear-gradient(135deg, rgba(37,99,235,0.95), rgba(30,64,175,0.95)),
+                    url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&q=80');
+    }
+</style>
+
+<!-- Icona caricata tramite libreria esterna Font Awesome -->
+<label>
+    <i class="fas fa-envelope" style="margin-right:8px;color:var(--primary);"></i>
+    Email Address
+</label>
+        \end{minted}
+    \end{listing}
+
+    \begin{listing}[H]
+        \caption{Font di sistema, CSS nativo e SVG inline (\texttt{login.html}) -- dopo.}
+        \label{lst:frontend-resources-after}
+        \begin{minted}
+[
+frame=lines,
+framesep=2mm,
+baselinestretch=1.2,
+bgcolor=LightGray,
+fontsize=\footnotesize,
+linenos,
+breaklines,
+breakanywhere
+]
+{html}
+<style>
+    * {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont,
+                     'Segoe UI', Roboto, sans-serif;
+    }
+    .brand-side {
+        background: linear-gradient(135deg, #2563eb, #1e40af);
+    }
+</style>
+
+<!-- Icona vettoriale SVG integrata direttamente nel markup -->
+<label>
+    <svg width="15" height="15" viewBox="0 0 24 24"
+         fill="currentColor" aria-hidden="true">
+        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+    </svg>
+    Email Address
+</label>
+        \end{minted}
+    \end{listing}
 
     \subsubsection{Conformità alle best practice di ecodesign}
     Dall'analisi delle regole di ecodesign verificate dagli strumenti è emersa inoltre la seguente
@@ -846,8 +928,64 @@ List<EmployerApplicationDTO> findEmployerApplicationDTOs(
     nell'intestazione (\texttt{<head>}) dei template un foglio di stile \texttt{@media print}
     minificato e codificato come \emph{Data URI} (\texttt{media="print"}), che nasconde barre di
     navigazione e pulsanti durante la stampa. Contestualmente, è stato aggiunto il tag
-    \texttt{<link rel="icon" href="data:,">} e sono stati corretti i percorsi degli script locali
-    per azzerare gli errori HTTP 404.
+    \texttt{<link rel="icon" href="data:,">} per evitare richieste automatiche fallite verso
+    \texttt{/favicon.ico} e sono stati corretti i percorsi degli script locali per azzerare gli
+    errori HTTP 404.
+
+    Anche in questo caso si riporta l'intestazione \texttt{<head>} di \texttt{login.html} come esempio
+    rappresentativo della modifica applicata trasversalmente a tutte le viste dell'applicazione,
+    mostrando il passaggio dalla versione originale (priva di favicon e foglio di stampa) a quella
+    ottimizzata con favicon e regole \texttt{@media print} integrate come \emph{Data URI}.
+
+    \begin{listing}[H]
+        \caption{Intestazione \texttt{<head>} (\texttt{login.html}) -- prima.}
+        \label{lst:frontend-ecodesign-before}
+        \begin{minted}
+[
+frame=lines,
+framesep=2mm,
+baselinestretch=1.2,
+bgcolor=LightGray,
+fontsize=\footnotesize,
+linenos,
+breaklines,
+breakanywhere
+]
+{html}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | RevHire</title>
+    <!-- Nessuna favicon dichiarata e nessun foglio di stile per la stampa -->
+</head>
+        \end{minted}
+    \end{listing}
+
+    \begin{listing}[H]
+        \caption{Intestazione \texttt{<head>} con favicon e print CSS inline (\texttt{login.html}) -- dopo.}
+        \label{lst:frontend-ecodesign-after}
+        \begin{minted}
+[
+frame=lines,
+framesep=2mm,
+baselinestretch=1.2,
+bgcolor=LightGray,
+fontsize=\footnotesize,
+linenos,
+breaklines,
+breakanywhere
+]
+{html}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | RevHire</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" media="print"
+          href="data:text/css,@media%20print{body{background:%23fff!important;color:%23000!important;height:auto;overflow:visible;font-family:'Century%20Gothic',Arial,sans-serif!important}.brand-side,.btn-login,.back-link,.password-wrapper%20button{display:none!important}}">
+</head>
+        \end{minted}
+    \end{listing}
 
 
     \subsection{Mitigazione degli smell sociali}
