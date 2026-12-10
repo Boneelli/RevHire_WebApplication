@@ -59,6 +59,10 @@
 }
 \newcommand{\voce}[2]{\textcolor[HTML]{#1}{\rule{1.8ex}{1.8ex}}~#2}
 
+\usepackage{minted}
+\definecolor{LightGray}{gray}{0.95}
+\renewcommand{\listingscaption}{Listato}
+
 \begin{document}
 
 %Copertina
@@ -260,7 +264,7 @@
 
     \subsection{Ambientale \& Tecnico}
     La valutazione del profilo tecnico-ambientale e del consumo energetico di RevHire
-    segue un approccio \emph{before/after} che è stata descritta accorpando le due dimensioni poichè esse risultano fortemente accoppiate e legate.
+    segue un approccio \emph{before/after}, in cui le misurazioni sono state effettuate prima e dopo l'applicazione delle ottimizzazioni individuate.
     Le prestazioni, i consumi energetici e la qualità del codice sono stati misurati una prima volta sulla versione
     originale del progetto (\emph{baseline}), appena clonato il repository.
     Dopo aver applicato le ottimizzazioni individuate, le stesse misure sono
@@ -288,11 +292,10 @@
     il rispetto delle buone pratiche di ecodesign (tra cui gestione della cache, esternalizzazione delle risorse e
     uso di font standard).
 
-    Il punteggio varia da 0 a 100 ed è calcolato dal confronto dei tre parametri misurati con i valori di riferimento
-    del database dello strumento. Ad esso corrisponde una classe di efficienza da A (migliore) a G (peggiore),
+    Il punteggio varia da 0 a 100 e ad esso corrisponde una classe di efficienza da A (migliore) a G (peggiore),
     oltre alla posizione della pagina nella classifica globale.
 
-    Oltre al punteggio, EcoIndex controlla 14 buone pratiche di ecodesign (referenziale RWEB di Green IT),
+    Oltre al punteggio, EcoIndex controlla 14 buone pratiche di ecodesign,
     suddivise tra rete, dispositivo utente e datacenter.
 
     L'output consiste in un report sintetico contenente:
@@ -376,10 +379,9 @@
     prestazioni delle funzionalità core di RevHire a livello di singolo metodo,
     isolate dal resto dell'applicazione, in modo ripetibile e confrontabile tra la
     versione originale e quella ottimizzata. Per queste misure è stata usata la
-    configurazione con database H2 in memoria, così da isolare il metodo misurato
+    configurazione (usata anche nel profilo di testing) con database H2 in memoria, così da isolare il metodo misurato
     dall'infrastruttura esterna.
 
-    \paragraph{Utilizzo}
     I benchmark si trovano in un modulo Maven separato (cartella
     \texttt{benchmarks}), che produce un JAR eseguibile, \texttt{benchmarks.jar}.
     Il modulo contiene una classe di benchmark per ciascuna funzionalità core:
@@ -492,7 +494,7 @@
         del sistema in assenza di carico applicativo.
 
         \item \textbf{Consumo sotto carico}: vengono eseguite tre prove con lo
-        scenario Mixed di JMeter utilizzando 50 utenti virtuali, al fine di simulare un carico realistico e rappresentativo dell'utilizzo dell'applicazione.
+        scenario \textit{mixed} di JMeter utilizzando 50 utenti virtuali, al fine di simulare un carico realistico e rappresentativo dell'utilizzo dell'applicazione.
         Il tempo di \textit{ramp-up} è di 10 secondi, mentre il carico viene mantenuto per
         240 secondi. Tra le richieste è impostata una pausa fissa di 200 ms.
         Durante ciascuna prova EnergiBridge acquisisce i dati energetici
@@ -554,7 +556,9 @@
         \item \textbf{Delivery effectiveness}: guarda come evolve il team nel tempo. La produzione si misura come numero di commit per autore attivo e si confronta con quanti contributori ci sono, per capire se aggiungere persone fa produrre di più.
         \item \textbf{Author churn trends}: mostra quanto cambia il team nel tempo, cioè quanti autori entrano ed escono, e quindi quanto è stabile.
     \end{itemize}
-    Per l’interpretazione delle misurazioni abbiamo usato le fasce che CodeScene associa ai punteggi (sano, problematico, non sano), tenendo conto che i dati dipendono dalla storia dei commit.
+    Inoltre, al fine di eseguire un'analisi più chiara, è stato accorpato un alias per uno degli autori (in particolare \textbf{Ameer}), in quanto il tool non è in grado di distinguere tra due account GitHub diversi appartenenti alla stessa persona.
+
+    Per l’interpretazione delle misurazioni sono state utilizzate le fasce che CodeScene associa ai punteggi (sano, problematico, non sano), tenendo conto che i dati dipendono dalla storia dei commit.
 
     \subsection{Economica}
 
@@ -597,6 +601,66 @@
     Per cui le issues segnalate da Creedengo nella misurazione \texttt{after} che appartengono a
     queste categorie sono stati considerati come falsi positivi.
 
+    Di seguito è riportato un esempio di codice prima e dopo la correzione
+    della regola \texttt{Avoid Spring repository call in loop or stream}. Nella versione
+    originale, il salvataggio delle competenze del CV eseguiva una chiamata al database
+    per ogni elemento della lista, come segnalato dallo strumento. Nella versione corretta,
+    gli elementi vengono costruiti in memoria e salvati con un'unica chiamata a
+    \texttt{saveAll}.
+
+    \begin{listing}[H]
+        \caption{Salvataggio delle competenze del CV (\texttt{JobSeekerController}) -- prima.}
+        \label{lst:creedengo-loop-before}
+        \begin{minted}
+[
+frame=lines,
+framesep=2mm,
+baselinestretch=1.2,
+bgcolor=LightGray,
+fontsize=\footnotesize,
+linenos
+]
+{java}
+if (skillsStr != null) {
+    for (String s : skillsStr.split(",")) {
+        ResumeSkill skill = new ResumeSkill();
+        skill.setResume(resume);
+        skill.setSkillName(s.trim());
+        resumeSkillRepo.save(skill);      // una INSERT per ogni competenza
+    }
+}
+        \end{minted}
+    \end{listing}
+
+    \begin{listing}[H]
+        \caption{Salvataggio delle competenze del CV (\texttt{JobSeekerController}) -- dopo.}
+        \label{lst:creedengo-loop-after}
+        \begin{minted}
+[
+frame=lines,
+framesep=2mm,
+baselinestretch=1.2,
+bgcolor=LightGray,
+fontsize=\footnotesize,
+linenos
+]
+{java}
+if (skillsStr != null && !skillsStr.isBlank()) {
+    List<ResumeSkill> skills = Arrays.stream(skillsStr.split(","))
+            .map(String::trim)
+            .filter(s -> !s.isEmpty())
+            .map(skillName -> {
+                ResumeSkill skill = new ResumeSkill();
+                skill.setResume(resume);
+                skill.setSkillName(skillName);
+                return skill;
+            })
+            .toList();
+    resumeSkillRepo.saveAll(skills);      // una sola chiamata fuori dal ciclo
+}
+        \end{minted}
+    \end{listing}
+
     \subsubsection{Performance e Microbenchmark -- Analisi dinamica}
     Sulla base dei risultati dei test di microbenchmark e performance sono state individuate le
     funzionalità più critiche in termini di consumo energetico e prestazioni, sulle quali sono state
@@ -620,35 +684,119 @@
     Gli interventi effettuati seguono la strategia di ridurre il numero di interrogazioni al database
     necessarie per servire ciascuna richiesta, e la quantità di dati letti, al fine di provare a ridurre il costo
     di tempo, CPU utilizzata e quindi in energia.
-    \paragraph{}
+
+
     Sebbene \textbf{Login e Registrazione} risultino le funzionalità più onerose e meno performanti, è stato
     deciso di non intervenire su di esse poichè la loro complessità è dovuta principalmente all'uso di BCrypt
     per la cifratura delle password, che è un algoritmo di hashing sicuro ma computazionalmente costoso e che
     è stato preferito mantenere a discapito di una migliore efficienza.
-    \paragraph{}
+
+
     Per le funzionalità di \textbf{candidature ricevute dagli employer} e \textbf{candidature inviate e preferiti dai job seeker},
     è stato individuato un problema di N+1 query, ovvero l'applicazione leggeva l'elenco e poi tornava al database una
     volta per ogni elemento (per recuperare il lavoro, il candidato o l'azienda collegati).
     Per cui la soluzione adottata al fine di provare a ridurre il consumo energetico e migliorare le prestazioni, è stata quella di
     diminuire il numero di interrogazioni, sostituendo le molte interrogazioni con una sola che recupera in un colpo solo tutte le
     informazioni da mostrare.
-    \paragraph{}
+
+
     Nell'\textbf{elenco e nella ricerca dei job}, per mostrare poche informazioni a video (titolo, sede,
     stipendio, tipo di contratto e azienda), il sistema caricava ogni annuncio per intero e recuperava l'azienda
     a parte, con un costo che cresceva insieme al numero di annunci. Anche in questo caso si è provato a ridurre
     il consumo energetico facendo restituire al database direttamente i soli campi necessari, con una sola
     interrogazione.
-    \paragraph{}
+
+
     Infine, nella \textbf{dashboard employer}, per mostrare il numero di annunci pubblicati e aperti, più le
     candidature ricevute e da valutare, il sistema eseguiva quattro interrogazioni separate, una per ciascun dato,
     e rileggeva dal database un profilo già disponibile. Le interrogazioni sono state ridotte a due e il profilo
     non viene più riletto, sempre al fine di provare a ridurre il consumo energetico e migliorare le prestazioni.
     \label{subsubsec:modifiche-performance}
 
+    Di seguito è riportato un esempio di codice prima e dopo le modifiche, in particolare
+    per il recupero delle candidature ricevute dagli employer. Nella versione originale,
+    per ogni candidatura venivano eseguite query aggiuntive per recuperare il lavoro,
+    il candidato e il CV collegati (problema N+1). Nella versione ottimizzata, invece,
+    una sola query JPQL con \texttt{JOIN} restituisce direttamente il DTO con i soli
+    campi necessari.
+
+    \begin{listing}[H]
+        \caption{Candidature ricevute (\texttt{ApplicationServiceImpl}) -- prima.}
+        \label{lst:query-app-before}
+        \begin{minted}
+[
+frame=lines,
+framesep=2mm,
+baselinestretch=1.2,
+bgcolor=LightGray,
+fontsize=\footnotesize,
+linenos
+]
+{java}
+public List<EmployerApplicationDTO> getApplicationsByEmployer(Long userId) {
+    EmployerProfile employer = employerRepository.findByUserUserId(userId)
+            .orElseThrow(() -> new RuntimeException("Employer profile not found"));
+
+    return applicationRepository
+            .findByJobEmployerEmployerId(employer.getEmployerId())
+            .stream()
+            .map(app -> new EmployerApplicationDTO(
+                    app.getApplicationId(),
+                    app.getJob().getTitle(),             // query per ogni candidatura
+                    app.getJob().getJobId(),
+                    app.getSeeker().getFullName(),       // query per ogni candidatura
+                    app.getSeeker().getUser().getEmail(),// query per ogni candidatura
+                    app.getStatus(),
+                    app.getAppliedDate(),
+                    app.getResume() != null ? app.getResume().getResumeId() : null
+            ))
+            .toList();
+}
+        \end{minted}
+    \end{listing}
+    \begin{listing}[H]
+        \caption{Candidature ricevute (\texttt{ApplicationServiceImpl} e \texttt{ApplicationRepository}) -- dopo.}
+        \label{lst:query-app-after}
+        \begin{minted}
+[
+frame=lines,
+framesep=2mm,
+baselinestretch=1.2,
+bgcolor=LightGray,
+fontsize=\footnotesize,
+linenos
+]
+{java}
+// ApplicationServiceImpl
+public List<EmployerApplicationDTO> getApplicationsByEmployer(Long userId) {
+    EmployerProfile employer = employerRepository.findByUserUserId(userId)
+            .orElseThrow(() -> new RuntimeException("Employer profile not found"));
+
+    return applicationRepository.findEmployerApplicationDTOs(employer.getEmployerId());
+}
+
+// ApplicationRepository
+@Query("""
+        SELECT new com.RevHire.dto.EmployerApplicationDTO(
+            a.applicationId, j.title, j.jobId, s.fullName, u.email,
+            a.status, a.appliedDate, r.resumeId)
+        FROM Application a
+        JOIN a.job j
+        JOIN a.seeker s
+        JOIN s.user u
+        LEFT JOIN a.resume r
+        WHERE j.employer.employerId = :employerId
+        """)
+
+List<EmployerApplicationDTO> findEmployerApplicationDTOs(
+@Param("employerId") Long employerId);
+        \end{minted}
+    \end{listing}
+
     \subsection{Frontend}
     \subsubsection{Riduzione del carico di rete e delle risorse esterne}
-    Sulla base dei risultati ottenuti tramite \textbf{EcoIndex}, \textbf{GreenIT Analysis} e
-    \textbf{Website Carbon Calculator} sono state individuate le principali criticità legate al
+    Sulla base dei risultati ottenuti principalmente tramite \textbf{EcoIndex} e \textbf{GreenIT Analysis}
+    sono state individuate le principali criticità legate al
     caricamento delle pagine e al trasferimento delle risorse statiche, ispezionando i template
     HTML dell'applicazione. In particolare, le criticità più rilevanti risultano essere:
     \begin{itemize}
@@ -985,7 +1133,7 @@
 
     \subsubsection{Creedengo}
     Nella Figura~\ref{fig:confronto_creedengo} sono riportati i risultati dell'analisi statica di Creedengo
-    effettuata in seguito alle modifiche, dove si può notare come il numero d issue rilevate dal tool sia
+    effettuata in seguito alle modifiche, dove si può notare come il numero di issue rilevate dal tool sia
     passato da 902 iniziali a 381. Nello specifico, le 381 issue rimanenti sono tutte relative alla stessa
     regola "\texttt{The variable is never reassigned and can be 'final'}" e sono state considerate come falsi
     positivi, come spiegato nella Sezione~\ref{subsubsec:modifiche-performance}.
@@ -1119,7 +1267,8 @@
     \end{itemize}
 
     Tali differenze tra le due versioni dimostrano che gli interventi applicati offrono miglioramenti concreti in termini di prestazioni, stabilità e
-    scalabilità, confermando l'efficacia del refactoring effettuato sul backend. Di seguito sono riportati i grafici e le tabelle più esplicative per le ottimizzazioni applicate.
+    scalabilità, confermando l'efficacia del refactoring effettuato sul backend. Di seguito sono riportati i grafici e le tabelle più esplicative per le ottimizzazioni applicate,
+    mentre i riepiloghi dei risultati completi dei test sono disponibili nel repository del progetto, nelle cartelle \texttt{jmeter/results/before} e \texttt{jmeter/results/after}.
     \begin{table}[H]
         \centering
         \small
@@ -1243,7 +1392,7 @@
             \textbf{Metrica} & \textbf{Before} & \textbf{After} & \textbf{Diff.} & \textbf{Var.} \\
             \midrule
             Consumo a riposo (W) & 2,22 & 2,20 & $-0{,}02$ & $-0{,}9\%$ \\
-            Potenza media sotto carico (W) & 7,33 & 4,10 & $-3{,}23$ & $-44{,}0\%$ \\
+            \textbf{Potenza media sotto carico (W)} & 7,33 & 4,10 & $\mathbf{-3{,}23}$ & $\mathbf{-44{,}0\%}$ \\
             Frequenza CPU media (MHz) & 3\,504 & 3\,504 & $0$ & $0{,}0\%$ \\
             CPU usage medio (\%) & 25,1 & 20,9 & $-4{,}2$ & $-16{,}7\%$ \\
             CPU usage picco (\%) & 70,3 & 69,9 & $-0{,}4$ & $-0{,}6\%$ \\
@@ -1251,10 +1400,10 @@
             Memoria usata picco (MB) & 6\,216 & 6\,248 & $+32$ & $+0{,}5\%$ \\
             Richieste servite & 58\,928 & 58\,154 & $-774$ & $-1{,}3\%$ \\
             \midrule
-            Energia totale (J) & 1873,9 & 1048,5 & $-825{,}4$ & $-44{,}0\%$ \\
-            Energia per richiesta (J) & 0,0318 & 0,0180 & $-0{,}0138$ & $-43{,}4\%$ \\
-            Energia netta (J) & 1306,3 & 487,2 & $-819{,}1$ & $-62{,}7\%$ \\
-            Energia netta per richiesta (J) & 0,02216 & 0,00838 & $-0{,}01378$ & $-62{,}2\%$ \\
+            \textbf{Energia totale (J)} & 1873,9 & 1048,5 & $\mathbf{-825{,}4}$ & $\mathbf{-44{,}0\%}$ \\
+            \textbf{Energia per richiesta (J)} & 0,0318 & 0,0180 & $\mathbf{-0{,}0138}$ & $\mathbf{-43{,}4\%}$ \\
+            \textbf{Energia netta (J)} & 1306,3 & 487,2 & $\mathbf{-819{,}1}$ & $\mathbf{-62{,}7\%}$ \\
+            \textbf{Energia netta per richiesta (J)} & 0,02216 & 0,00838 & $\mathbf{-0{,}01378}$ & $\mathbf{-62{,}2\%}$ \\
             \midrule
             Variazione tra le 3 misure (energia totale) & 9,9\% & 2,9\% & $-7{,}0$~pt & \\
             Variazione tra le 3 misure (energia netta) & 14,1\% & 6,1\% & $-8{,}0$~pt & \\
@@ -1273,9 +1422,12 @@
     all'interno del team di sviluppo: \emph{Black-cloud Effect} (BCE), \emph{Prima-donnas Effect}
     (PDE), \emph{Radio Silence} (RS), \emph{Unhealthy Interaction} (UI) e \emph{Toxic Communication} (TC).
     L'emergere di questi smell trova riscontro diretto nelle metriche strutturali estratte durante l'analisi, infatti
-    mentre sul piano dei commit tutti i membri collaborano in modo paritario (Figura~\ref{fig:commit-centrality}),
-    la rete delle Pull Request evidenziata in Figura~\ref{fig:prs-centrality}, mostra invece una forte centralizzazione,
-    in cui un solo sviluppatore agisce da snodo principale. Tuttavia, tali evidenze devono essere però
+    mentre sul piano dei commit tutti i 5 membri del team risultano collegati tra loro (Figura~\ref{fig:commit-centrality}, un componente risulta duplicato),
+    il contributo effettivo è però fortemente sbilanciato: un solo membro ha autorato circa il 70\% dei commit,
+    mentre un altro meno del 2\%. La rete delle Pull Request (Figura~\ref{fig:prs-centrality}) evidenzia invece
+    una forte centralizzazione, in cui un solo utente esterno al team, \texttt{ErDineshK}, che non ha effettuato commit
+    e non è tra i membri indicati nel README, agisce da snodo principale
+    (presumibilmente in qualità di revisore). Tuttavia, tali evidenze devono essere però
     interpretate anche rispetto al contesto universitario e all'arco temporale in cui si è svolto lo sviluppo
     (team ristretto collocato nello stesso fuso orario e gran parte del coordinamento
     avvenuto su canali esterni al repository), che ha portato i modelli automatizzati a sovrastimare alcune
@@ -1298,7 +1450,7 @@
     \begin{figure}[H]
         \centering
         \includegraphics[width=0.65\textwidth]{img/social/PRs_0.pdf}
-        \caption{Grafo dell'analisi CsDetector sulla centralità delle Pull Request.}
+        \caption{Grafo dell'analisi CsDetector sulla centralità delle Pull Request (alcuni membri risultano duplicati).}
         \label{fig:prs-centrality}
     \end{figure}
 
