@@ -193,7 +193,7 @@
     \section{Obiettivi}
     L'obiettivo del progetto è quello di misurare le prestazioni del sistema attuale
     sulla base dei 4 pilastri della sostenibilità software (ambientale, tecnica, sociale ed economica), al fine
-    di individuare eventuali criticità e proporre ottimizzazioni (ove possibile) per mitigare i possibili
+    di individuare eventuali criticità e proporre ottimizzazioni (dove possibile) per mitigare i possibili
     impatti negativi.
     Si nota che le metriche che riguardano la \textbf{fairness} non sono state utilizzate in quanto il progetto non presenta
     moduli di intelligenza artificiale.
@@ -212,7 +212,7 @@
     \item[G2 -- Analisi delle prestazioni energetiche del front-end]
     \textbf{Descrizione:} Analizzare le prestazioni energetiche del front-end di RevHire, misurando il consumo di energia durante l'interazione degli utenti con l'applicazione.
     In particolare, lo scopo è di analizzare la complessità delle pagine, il peso delle risorse e il numero di richieste HTTP. \\
-    \textbf{Tool(s):} \texttt{EcoIndex}, \texttt{GreenIT Analysis}, \texttt{Website Carbon Calculator}\\
+    \textbf{Tool(s):} \texttt{EcoIndex}, \texttt{GreenIT--Analysis}, \texttt{WebsiteCarbon Calculator}\\
     \textbf{SDG(s) collegati:} \textbf{SDG 12} (\textit{Responsible Consumption and Production}) e \textbf{SDG 13} (\textit{Climate Action}), in quanto la riduzione del peso delle pagine e del traffico di rete limita il consumo di risorse sui dispositivi client e l'impronta carbonica dell'interazione digitale.
     \end{description}
     
@@ -245,9 +245,10 @@
     \subsection{Obiettivi per la sostenibilità economica}
     \begin{description}[style=nextline, leftmargin=1em, itemsep=1em]
     \item[G6 -- Valutazione dei rischi legali delle licenze software]
-    \textbf{Descrizione:} L'obiettivo è verificare le regole d'uso delle librerie esterne integrate nel progetto,
-    assicurando che non creino problemi legali, violazioni del diritto d'autore o limiti indesiderati su come il software
-    potrà essere distribuito e riutilizzato in futuro. \\
+    \textbf{Descrizione:} Analizzare le licenze delle librerie esterne integrate nel progetto, verificandone la compatibilità con le modalità
+    di utilizzo e distribuzione del software. In questo modo si intende individuare eventuali obblighi, restrizioni o vincoli legali che
+    potrebbero compromettere la sostenibilità del progetto o limitarne la distribuzione e il riutilizzo futuro.
+    \\
     \textbf{Tool(s):} \texttt{FOSSA} \\
     \textbf{SDG(s) collegati:} \textbf{SDG 8} (\textit{Decent Work and Economic Growth}) e \textbf{SDG 9} (\textit{Industry, Innovation, and Infrastructure}), poiché verificare la conformità delle licenze evita sanzioni e costi imprevisti, tutelando la stabilità economica del progetto e l'affidabilità dell'infrastruttura nel tempo.
     \end{description}
@@ -258,7 +259,7 @@
 % CAPITOLO 3: METODOLOGIA
 %-----------------------------------------------------------------------------------------------%
 %-----------------------------------------------------------------------------------------------%
-
+\newpage
 
     \section{Metodologia}
 
@@ -346,7 +347,7 @@
     \begin{itemize}
         \item Una valutazione globale espressa tramite una scala di rating che va da A$^+$ (la classe più efficiente) a F (la meno efficiente);
         \item La posizione percentuale inerente alla pagina rispetto alla media globale dei siti web analizzati;
-        \item La stima della quantità di CO$_2$ emessa per singola visita (espressa in grammi);
+        \item La stima della quantità di CO$_2$e emessa per singola visita (espressa in grammi);
         \item L'impatto annuale proiettato su base di traffico ipotetica (es. 10.000 visite mensili), specificando a cosa potrebbe corrispondere relativamente a consumo in kWh, chilometri equivalenti in auto elettrica e alberi necessari all'assorbimento;
         \item L'indicazione sulla tipologia di energia utilizzata dai server di hosting e la relativa diminuzione di emissioni (in percentuale) in caso di adozione di un green hosting.
     \end{itemize}
@@ -354,7 +355,7 @@
     Per quanto riguarda l'interpretazione dei risultati, una classe di rating più alta
     (con valore massimo pari ad A$^+$)
     e una percentuale di efficienza globale elevata indicano un sito ecologicamente sostenibile, mentre valori minimi
-    di CO$_2$ e indicano un ridotto consumo energetico durante il trasferimento dei dati, orientando eventuali
+    di CO$_2$e indicano un ridotto consumo energetico durante il trasferimento dei dati, orientando eventuali
     interventi verso la riduzione del peso della pagina o al miglioramento dell'efficienza dell'hosting.
     
     \subsubsection{Creedengo}
@@ -402,7 +403,8 @@
     aver compilato il progetto con \texttt{mvn clean install -DskipTests} nella
     radice e \texttt{mvn clean package} nella cartella stessa:
     \begin{verbatim}
-    java -jar target/benchmarks.jar -rf json -rff results_after.json | tee run_after.log
+    java -jar target/benchmarks.jar \
+    -rf json -rff results_after.json | tee run_after.log
     \end{verbatim}
 
     JMH stampa a console una tabella con una riga per ogni benchmark e le
@@ -579,6 +581,7 @@
     Ogni licenza viene confrontata con una policy che distingue quelle accettabili da quelle da verificare o non ammesse.
     Il risultato si consulta nell'interfaccia web di FOSSA, dove ogni pacchetto è associato al proprio stato (per esempio flagged o denied) e, per i casi valutati, alla motivazione della decisione. Per la documentazione sono stati raccolti gli screenshot delle analisi.
 
+    \newpage
     \section{SSE Improvements}
     In questa sezione vengono descritte le modifiche apportate al sistema, in seguito alle misurazioni
     effettuate sulla versione originale del progetto attraverso gli strumenti descritti nella sezione della metodologia.
@@ -599,7 +602,7 @@
     discapito della manutenibilità), con un impatto trascurabile sul consumo energetico.
     Per cui le issues segnalate da Creedengo nella misurazione \texttt{after} che appartengono a
     queste categorie sono stati considerati come falsi positivi.
-
+    \label{subsubsec:modifiche-creedengo}
     Di seguito è riportato un esempio di codice prima e dopo la correzione
     della regola \texttt{Avoid Spring repository call in loop or stream}. Nella versione
     originale, il salvataggio delle competenze del CV eseguiva una chiamata al database
@@ -713,15 +716,14 @@ if (skillsStr != null && !skillsStr.isBlank()) {
     \label{subsubsec:modifiche-performance}
 
     Di seguito è riportato un esempio di codice prima e dopo le modifiche, in particolare
-    per il recupero delle candidature ricevute dagli employer. Nella versione originale,
-    per ogni candidatura venivano eseguite query aggiuntive per recuperare il lavoro,
-    il candidato e il CV collegati (problema N+1). Nella versione ottimizzata, invece,
-    una sola query JPQL con \texttt{JOIN} restituisce direttamente il DTO con i soli
-    campi necessari.
+    per per la ricerca dei job da parte di un job seeker. Nella versione originale, la ricerca caricava ogni annuncio per intero
+    e, per ciascuno, eseguiva una query aggiuntiva per recuperare l'azienda collegata (problema N+1),
+    anche se a video servono pochi campi. Nella versione ottimizzata, invece, una sola query JPQL
+    con \texttt{JOIN} restituisce direttamente i \texttt{JobDTO} con i soli campi necessari.
 
     \begin{listing}[H]
-        \caption{Candidature ricevute (\texttt{ApplicationServiceImpl}) -- prima.}
-        \label{lst:query-app-before}
+        \caption{Ricerca dei job (\texttt{JobServiceImpl}) -- prima.}
+        \label{lst:query-search-before}
         \begin{minted}
 [
 frame=lines,
@@ -729,33 +731,30 @@ framesep=2mm,
 baselinestretch=1.2,
 bgcolor=LightGray,
 fontsize=\footnotesize,
+breaklines,
 linenos
 ]
 {java}
-public List<EmployerApplicationDTO> getApplicationsByEmployer(Long userId) {
-    EmployerProfile employer = employerRepository.findByUserUserId(userId)
-            .orElseThrow(() -> new RuntimeException("Employer profile not found"));
+public List<JobDTO> searchJobs(String title, String location, Integer experience,
+        String education, Double minSalary, Double maxSalary, String jobType) {
 
-    return applicationRepository
-            .findByJobEmployerEmployerId(employer.getEmployerId())
+    return jobRepository.advancedSearch(title, location, experience,
+                    education, minSalary, maxSalary, jobType)   // Job completi
             .stream()
-            .map(app -> new EmployerApplicationDTO(
-                    app.getApplicationId(),
-                    app.getJob().getTitle(),             // query per ogni candidatura
-                    app.getJob().getJobId(),
-                    app.getSeeker().getFullName(),       // query per ogni candidatura
-                    app.getSeeker().getUser().getEmail(),// query per ogni candidatura
-                    app.getStatus(),
-                    app.getAppliedDate(),
-                    app.getResume() != null ? app.getResume().getResumeId() : null
+            .map(job -> new JobDTO(
+                    job.getJobId(), job.getTitle(), job.getLocation(),
+                    job.getSalaryMin(), job.getSalaryMax(),
+                    job.getJobType(), job.getStatus(),
+                    job.getEmployer().getCompanyName()          // query per ogni job
             ))
             .toList();
 }
         \end{minted}
     \end{listing}
+
     \begin{listing}[H]
-        \caption{Candidature ricevute (\texttt{ApplicationServiceImpl} e \texttt{ApplicationRepository}) -- dopo.}
-        \label{lst:query-app-after}
+        \caption{Ricerca dei job (\texttt{JobServiceImpl} e \texttt{JobRepository}) -- dopo.}
+        \label{lst:query-search-after}
         \begin{minted}
 [
 frame=lines,
@@ -763,32 +762,31 @@ framesep=2mm,
 baselinestretch=1.2,
 bgcolor=LightGray,
 fontsize=\footnotesize,
+breaklines,
 linenos
 ]
 {java}
-// ApplicationServiceImpl
-public List<EmployerApplicationDTO> getApplicationsByEmployer(Long userId) {
-    EmployerProfile employer = employerRepository.findByUserUserId(userId)
-            .orElseThrow(() -> new RuntimeException("Employer profile not found"));
+// JobServiceImpl
+public List<JobDTO> searchJobs(String title, String location, Integer experience,
+        String education, Double minSalary, Double maxSalary, String jobType) {
 
-    return applicationRepository.findEmployerApplicationDTOs(employer.getEmployerId());
+    return jobRepository.advancedSearchDtos(title, location, experience,
+            education, minSalary, maxSalary, jobType);
 }
 
-// ApplicationRepository
+// JobRepository (i filtri sono gli stessi di advancedSearch)
 @Query("""
-        SELECT new com.RevHire.dto.EmployerApplicationDTO(
-            a.applicationId, j.title, j.jobId, s.fullName, u.email,
-            a.status, a.appliedDate, r.resumeId)
-        FROM Application a
-        JOIN a.job j
-        JOIN a.seeker s
-        JOIN s.user u
-        LEFT JOIN a.resume r
-        WHERE j.employer.employerId = :employerId
+        SELECT new com.RevHire.dto.JobDTO(
+            j.jobId, j.title, j.location, j.salaryMin, j.salaryMax,
+            j.jobType, j.status, e.companyName)
+        FROM Job j
+        JOIN j.employer e
+        WHERE (:title IS NULL OR LOWER(j.title) LIKE LOWER(CONCAT('%', :title, '%')))
+        AND (:location IS NULL OR LOWER(j.location) LIKE LOWER(CONCAT('%', :location, '%')))
+        // ... altri filtri
+        AND j.status = 'OPEN'
         """)
-
-List<EmployerApplicationDTO> findEmployerApplicationDTOs(
-@Param("employerId") Long employerId);
+List<JobDTO> advancedSearchDtos(@Param("title") String title, /* ... */);
         \end{minted}
     \end{listing}
 
@@ -1028,7 +1026,7 @@ breakanywhere
     riportato in Figura~\ref{fig:ecoindex-confronto}, evidenzia un miglioramento netto degli indicatori
     legati al traffico di rete: pur mantenendo la classe qualitativa \textbf{A}, il punteggio
     complessivo sale da \textbf{94/100} a \textbf{96/100} (migliorando il posizionamento globale
-    da 5126/643306 a 2228/657087). Tale incremento è riconducibile all'eliminazione delle dipendenze
+    da 5126/643297 a 2228/657087). Tale incremento è riconducibile all'eliminazione delle dipendenze
     da CDN esterni e alla sostituzione delle icone con elementi SVG inline, interventi che hanno
     ridotto il peso trasferito da \textbf{0,179~MB} a \textbf{0,002~MB} (-98,9\%) e le richieste
     HTTP da \textbf{3} a \textbf{1} singola richiesta, lasciando invariata la struttura snella del
@@ -1086,8 +1084,8 @@ breakanywhere
         \item \textbf{Incremento del punteggio EcoIndex:} tutte le viste consolidano la classe
         di efficienza \textbf{A} con valori compresi tra \textbf{93,45} e \textbf{97,98}
         (nello specifico: \textbf{97,98} per \emph{Login}, \textbf{96,96} per \emph{Registrazione},
-        \textbf{94,55} per \emph{Dashboard Candidato}, \textbf{94,40} per \emph{Resume Builder} e
-        \textbf{93,45} per \emph{Ricerca Lavori});
+        \textbf{94,55} per \emph{Dashboard Candidato}, \textbf{94,40} per \emph{Resume Builder},
+        \textbf{93,45} per \emph{Ricerca Lavori} e \textbf{95,10} per \emph{Reset Password});
         \item \textbf{Azzeramento delle richieste per sotto-risorse e snellezza del DOM:} grazie
         all'eliminazione delle dipendenze da CDN esterni, all'integrazione inline di icone SVG e
         stili di stampa e al riutilizzo della cache del browser durante la sessione di navigazione,
@@ -1265,7 +1263,7 @@ breakanywhere
     effettuata in seguito alle modifiche, dove si può notare come il numero di issue rilevate dal tool sia
     passato da 902 iniziali a 382. Nello specifico, le 382 issue rimanenti sono tutte relative alla stessa
     regola "\texttt{The variable is never reassigned and can be 'final'}" e sono state considerate come falsi
-    positivi, come spiegato nella Sezione~\ref{subsubsec:modifiche-performance}.
+    positivi, come spiegato nella Sezione~\ref{subsubsec:modifiche-creedengo}.
     \begin{figure}[H]
         \centering
         \begin{subfigure}[b]{0.48\textwidth}
@@ -1592,12 +1590,13 @@ breakanywhere
     mostra che l'intera codebase attiva è presidiata in modo maggioritario da due soli contributori: \textbf{Ameer} e \textbf{Dharmashri}.
 
     In particolare, la struttura del progetto appare suddivisa in due macro-aree distinte, ciascuna attribuibile quasi esclusivamente
-    a uno dei due sviluppatori principali. Di conseguenza, il Bus Factor del sistema risulta essere pari a \textbf{2}. Simulando l'uscita
-    dal team di uno solo di questi due contributori, circa metà del codice sorgente resterebbe priva di un referente con adeguata familiarità,
-    generando un elevato rischio di perdita di conoscenza tecnica.
+    a uno dei due sviluppatori principali. Di conseguenza, il Bus Factor del sistema risulta essere pari a \textbf{2}, in quanto entrambi i contributori sono
+    necessari per garantire un'adeguata copertura della conoscenza tecnica sull'intera codebase.
+    Infatti, simulando l'uscita
+    dal team di uno solo di questi due contributori, circa metà del codice sorgente resterebbe priva di un referente con adeguata familiarità.
     Tale evidenza conferma la forte centralizzazione già riscontrata nell'analisi delle Pull Request tramite GUIDO e CS Detector,
     pur dovendo essere contestualizzata nell'ambito di uno sviluppo universitario in cui l'attività di integrazione dei commit è stata
-    gestita prevalentemente da un nucleo ristretto del team.
+    gestita prevalentemente da un nucleo ristretto del team. \\
 
     \begin{figure}[H]
         \centering
@@ -1652,8 +1651,8 @@ breakanywhere
 
     \subsection{Economica}
     \subsubsection{FOSSA}
-    L'analisi FOSSA sull'applicazione ha mostrato in partenza 2 dipendenze con stato Denied, 54 segnalazioni Flagged,
-    una dipendenza non riconosciuta e 93 vulnerabilità note.
+    L'analisi FOSSA sull'applicazione ha mostrato in partenza 2 dipendenze con stato Denied, 54 segnalazioni Flagged e
+    una dipendenza non riconosciuta.
 
     I due problemi Denied riguardavano le componenti di JMH che è stato usato solo per misurare le prestazioni ed è
     quindi separato dall’applicazione. FOSSA lo ha bloccato perché è rilasciato sotto GPL-2.0, una licenza che di norma
@@ -1677,15 +1676,10 @@ breakanywhere
     \begin{itemize}
         \item molti pacchetti offrono più licenze tra cui scegliere (per esempio EPL-2.0 oppure BSD, EPL-2.0 oppure LGPL), e in questi casi è stata adottata la più permissiva;
         \item nessuna libreria è stata modificata nei suoi sorgenti;
-        \item l'applicazione viene eseguita come servizio e non distribuita come prodotto, quindi gli obblighi legati alla ridistribuzione non scattano;
         \item una segnalazione (GPL-2.0-or-later su openhtmltopdf) era un errore di riconoscimento e il file indicato riporta in realtà un'intestazione LGPL.
 
     \end{itemize}
     Le segnalazioni sono state quindi considerate accettabili e conservate in FOSSA con la relativa giustificazione.
-    Sono state inoltre risolte le vulnerabilità rilevate e mediante l'aggiornamento di Spring Boot dalla 3.2.5 alla 3.5.16,
-    quello di PDFBox e l'allineamento delle versioni nel modulo dei benchmark sono state eliminate quasi tutte. Infine, le
-    restanti tre vulnerabilità su Spring Framework 6.2 (risolvibili gratuitamente solo con l'aggiornamento a Spring Framework 7)
-    interessano funzionalità che l'applicazione non utilizza e sono state quindi accettate con motivazione.
     Al termine non risultano problemi attivi. \\ \\
     Per quanto riguarda la nostra repository, non è stato possibile aggiungere una licenza in quanto essa è una fork di un progetto di cui non siamo proprietari e che
     non possiede nessuna licenza dichiarata.  \\ \\
@@ -1704,49 +1698,49 @@ breakanywhere
         \caption{After -- dashboard di FOSSA dopo gli interventi}
     \end{figure}
 
-    \subsection{Privacy}
-    Poiché RevHire gestisce dati personali di candidati e datori di lavoro
-    (email, curriculum, candidature, credenziali di accesso), si evidenziano
-    alcune criticità relative alla privacy e alla protezione dei dati:
+    \subsection*{Privacy}
+    Durante l'analisi del progetto sono state trovate alcune criticità relative alla privacy e alla protezione dei dati personali,
+    un aspetto fondamentale per la sostenibilità sociale ed economica del software. Infatti tutelare i diritti degli utenti garantisce
+    la fiducia nel sistema e previene rischi legali che ne comprometterebbero l'affidabilità e la continuità operativa nel tempo. Poiché
+    RevHire gestisce informazioni sensibili di candidati e datori di lavoro (email, curriculum, candidature e credenziali di accesso),
+    vale la pena evidenziare le seguenti vulnerabilità:
     \begin{itemize}
-        \item non risultano un'informativa sul trattamento dei dati, una
-        gestione del consenso e una politica di conservazione;
-        \item l'hashing delle credenziali non viene applicato nelle
-        funzionalità di reset e modifica della password, che salvano
-        la nuova password in chiaro fino al login successivo;
-        \item i curriculum caricati dagli utenti vengono salvati nel
-        repository, nella cartella \texttt{uploads}, e non in uno
-        storage dedicato e protetto.
+        \item non risultano presenti un'informativa sul trattamento dei dati, un meccanismo di gestione del consenso e una politica di conservazione;
+        \item l'hashing delle credenziali non viene applicato nelle funzionalità di reset e modifica della password, salvando la nuova
+        password in chiaro fino al login successivo;
+        \item i curriculum caricati dagli utenti vengono memorizzati direttamente all'interno del repository,
+        nella cartella \texttt{uploads}, e non in uno storage dedicato e protetto.
     \end{itemize}
-    Trattandosi di un progetto universitario non pensato per un uso reale,
-    queste criticità sono state documentate ma non corrette. In uno scenario
-    reale, invece, esporrebbero gli utenti al rischio di accessi non
-    autorizzati ai loro dati e il sistema a possibili violazioni del GDPR.
+
+    Trattandosi di un progetto universitario non pensato per un uso reale, queste criticità sono
+    state documentate ma non corrette. In uno scenario reale, invece, esporrebbero gli utenti
+    al rischio di accessi non autorizzati ai loro dati e il sistema a possibili violazioni.
+
+
 
 
 \newpage
+
     \section{Conclusioni}
     \label{sec:conclusioni}
 
-    Il lavoro svolto su RevHire ci ha permesso di metterci alla prova su un progetto software non sviluppato da noi, al fine di individuare le principali inefficienze, intervenire su di esse valutando i relativi trade-off e verificarne gli effetti.
+    Il lavoro svolto su RevHire ha permesso di metterci alla prova su un progetto software non sviluppato da noi, al fine di individuare le principali inefficienze, intervenire su di esse valutando i relativi trade-off e verificarne gli effetti.
 
-    Da questa esperienza abbiamo imparato che la sostenibilità del software non si limita al risparmio di energia, ma coinvolge anche la qualità del codice, la possibilità di mantenerlo nel tempo e gli aspetti sociali e legali del progetto.
-    Abbiamo inoltre compreso che la sostenibilità non è un aspetto da valutare soltanto nella fase iniziale, ma deve essere considerata durante l'intero processo di sviluppo del software, dalla progettazione fino alla manutenzione.
+    Da questa esperienza abbiamo imparato che la sostenibilità del software non si limita al risparmio di energia, ma coinvolge anche la qualità del codice, la manutenibilità e gli aspetti sociali e legali del progetto.
+    Abbiamo inoltre compreso che la sostenibilità non è un requisito da valutare soltanto nella fase iniziale, ma deve essere considerata durante tutti i processi di sviluppo e manutenzione del software.
 
     \subsection{Miglioramenti conseguiti e trade-off}
 
-    Gli interventi principali hanno riguardato la sostenibilità ambientale, e si sono basati su un'ottimizzazione dell'accesso ai dati nella gestione delle candidature e dei preferiti, nell'elenco e nella ricerca delle offerte di lavoro e nella dashboard del datore di lavoro.
-    Tali modifiche, insieme alle altre (come la risoluzione delle segnalazioni di Creedengo e degli strumenti di analisi del front-end), hanno portato a un miglioramento complessivo delle prestazioni e della sostenibilità ambientale del sistema, pur richiedendo alcuni compromessi.
-
-    Tra i trade-off individuati troviamo:
+    Gli interventi principali hanno riguardato la sostenibilità ambientale, e si sono basati su un'ottimizzazione dell'accesso ai dati per ridurre il numero di query e il carico sul database.
+    Tali modifiche, insieme alle altre (sia lato backend che frontend), hanno portato a un miglioramento complessivo delle prestazioni e della sostenibilità ambientale del sistema, pur richiedendo alcuni compromessi, come:
     \begin{itemize}
         \item \textbf{Efficienza e manutenibilità:} le query che restituiscono direttamente i DTO riducono il lavoro richiesto al database e all'applicazione, ma legano maggiormente lo strato di persistenza al formato delle risposte.
-        \item \textbf{Consumo e sicurezza:} il costo computazionale del login, dovuto anche all'uso di BCrypt, è un compromesso che abbiamo scelto di mantenere, poiché ridurlo per risparmiare risorse indebolirebbe la protezione delle password.
-        \item \textbf{Efficienza e usabilità:} alcune viste, come la pagina di ricerca delle offerte di lavoro (Fig.~\ref{fig:greenit-confronto-search-job}), presentano un numero elevato di elementi nel DOM rispetto alle pagine di autenticazione. Abbiamo scelto di non modificare la struttura funzionale del layout né di rimuovere i componenti informativi, poiché sono necessari all'usabilità della piattaforma, preferendo preservare l'esperienza utente a discapito di un'ulteriore riduzione dei nodi DOM.
+        \item \textbf{Consumo e sicurezza:} il costo computazionale del login, dovuto anche all'uso di BCrypt, è un compromesso che è stato scelto di mantenere, poiché ridurlo per risparmiare risorse indebolirebbe la protezione delle password.
+        \item \textbf{Efficienza e usabilità:} nonostante alcune viste presentino un numero elevato di elementi nel DOM, è stato scelto di non modificare la struttura funzionale del layout né i componenti informativi, preferendo preservare l'esperienza utente a discapito di un'ulteriore riduzione dei nodi DOM.
     \end{itemize}
 
     \subsection{Limitazioni}
-    Nonostante i miglioramenti ottenuti dalle ottimizzazioni risultino soddisfacenti, restano alcuni limiti che vale la pena evidenziare, come:
+    Nonostante i miglioramenti ottenuti, restano alcuni limiti che vale la pena evidenziare, come:
     \begin{itemize}
         \item \textbf{Analisi sociale:} per poter eseguire csDetector è stato necessario aprire una issue nel repository. I risultati sono quindi influenzati da un dato introdotto dal gruppo, anche se tale issue ha avuto un peso minimo sull'analisi complessiva.
         \item \textbf{Ambiente di misurazione:} applicazione, database e generatore di carico erano eseguiti sulla stessa macchina, per cui i consumi misurati non possono essere attribuiti alla sola applicazione.
@@ -1755,12 +1749,9 @@ breakanywhere
     \end{itemize}
 
     \subsection{Possibili sviluppi futuri}
-    Per quanto riguarda gli sviluppi futuri, si possono individuare alcune direzioni per migliorare ulteriormente e mantenere nel tempo la sostenibilità del software, come:
-    \begin{itemize}
-        \item ripetere le misure in un ambiente dedicato, con più ripetizioni alternate e un dataset più ampio;
-        \item integrare test di prestazioni nella pipeline di sviluppo per intercettare eventuali regressioni.
-    \end{itemize}
-    Inoltre è possibile continuare a monitorare e mantenere la sostenibilità del software anche nel tempo, attraverso una pipeline di integrazione continua che includa tutti gli strumenti di analisi, test e misurazioni applicati durante il corso.
+    Per quanto riguarda gli sviluppi futuri, si possono individuare alcune direzioni per migliorare ulteriormente e mantenere nel tempo la sostenibilità del software,
+    come: ripetere le misure in un ambiente dedicato e integrare test di prestazioni nella pipeline di sviluppo per continuare a monitorare e mantenere
+    la sostenibilità del software anche nel tempo.
 
 
 \end{document}
