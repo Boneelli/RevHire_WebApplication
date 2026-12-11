@@ -402,8 +402,7 @@
     aver compilato il progetto con \texttt{mvn clean install -DskipTests} nella
     radice e \texttt{mvn clean package} nella cartella stessa:
     \begin{verbatim}
-    java -jar target/benchmarks.jar -e MyBenchmark \
-    -rf json -rff results.json | tee run.log
+    java -jar target/benchmarks.jar -rf json -rff results_after.json | tee run_after.log
     \end{verbatim}
 
     JMH stampa a console una tabella con una riga per ogni benchmark e le
@@ -436,13 +435,13 @@
     condizioni di carico differenti:
 
     \begin{itemize}
-        \item \textbf{Load test}: verifica il comportamento dell'applicazione
+        \item \textbf{Load test} (\textit{load\_test.jmx}): verifica il comportamento dell'applicazione
         in presenza di un numero definito di utenti concorrenti. Sono stati
         eseguiti test sulle funzionalità di ricerca delle offerte, login,
         download del PDF del CV e registrazione. È stato inoltre utilizzato
         uno scenario \textit{mixed}, ripetuto tre volte, con 100 utenti per 300 secondi.
 
-        \item \textbf{Stress test}: valuta la capacità dell'applicazione di
+        \item \textbf{Stress test} (\textit{stress\_test.jmx}): valuta la capacità dell'applicazione di
         gestire carichi progressivamente crescenti, con l'obiettivo di
         individuare il punto in cui le prestazioni iniziano a degradare.
         Sono state testate cinque funzionalità: ricerca delle offerte,
@@ -450,12 +449,12 @@
         Per ciascuna sono stati utilizzati cinque gradini di carico,
         con 10, 20, 30, 50 e 70 utenti, mantenuti per 90 secondi ciascuno.
 
-        \item \textbf{Spike test}: verifica la reazione dell'applicazione
+        \item \textbf{Spike test} (\textit{spike\_test.jmx}): verifica la reazione dell'applicazione
         ad un aumento improvviso del traffico. La prova parte da 10 utenti
         iniziali, ai quali se ne aggiungono improvvisamente altri 100,
         simulando un picco di accessi.
 
-        \item \textbf{Soak test}: valuta la stabilità dell'applicazione
+        \item \textbf{Soak test} (\textit{soak\_test.jmx}): valuta la stabilità dell'applicazione
         mantenendo un carico costante per un periodo prolungato. È stato
         utilizzato lo scenario \textit{mixed} con 50 utenti virtuali per 20 minuti.
 
@@ -994,20 +993,18 @@ breakanywhere
     Per mitigare le criticità emerse dall'analisi socio-tecnica del repository (dettagliate nella
     Sezione~\ref{result-GUIDO}), è possibile applicare le strategie operative proposte da \textbf{GUIDO}:
     \begin{itemize}
-        \item \textbf{Definizione di un piano di comunicazione (\emph{Create communication plan}):}
-        stabilire canali dedicati, scadenze regolari e regole chiare per la condivisione delle decisioni
-        tecniche, prevenendo il sovraccarico informativo (\emph{BCE}) e riducendo i ritardi nelle
-        interazioni (\emph{UI});
-        \item \textbf{Ristrutturazione dei flussi di collaborazione (\emph{Restructure the community}):}
-        decentralizzare la gestione delle Pull Request eliminando i colli di bottiglia informativi
+        \item \textbf{Definizione di un piano di comunicazione:}
+        prevenendo il sovraccarico informativo (\emph{BCE}) e riducendo i ritardi nelle interazioni (\emph{UI});
+        \item \textbf{Ristrutturazione dei flussi di collaborazione:}
+        eliminando i colli di bottiglia informativi
         (\emph{RS}) e favorendo una revisione paritaria tra tutti i membri (\emph{PDE});
-        \item \textbf{Mentoring ed esercizi di coesione (\emph{Mentoring} e \emph{Cohesion exercising}):}
-        affiancare i contributori più isolati e promuovere pratiche condivise per rafforzare il dialogo
+        \item \textbf{Mentoring ed esercizi di coesione:}
+        per rafforzare il dialogo
         costruttivo e prevenire episodi di comunicazione tossica (\emph{TC});
-        \item \textbf{Monitoraggio e meccanismi di feedback (\emph{Monitoring}, \emph{Social-rewarding}
-        e \emph{Social sanctioning mechanism}):} introdurre verifiche periodiche del clima collaborativo,
+        \item \textbf{Monitoraggio e meccanismi di feedback:}
         valorizzando i contributi costruttivi e scoraggiando comportamenti isolazionisti.
     \end{itemize}
+    Tali strategie risultano comunque generiche e relative ai community smell rilevati dai tools, nonostante il progetto sia stato sviluppato in ambito universitario da un team ristretto e con una comunicazione (presumibilmente) diretta.
 
 
 
@@ -1763,6 +1760,7 @@ breakanywhere
         \item ripetere le misure in un ambiente dedicato, con più ripetizioni alternate e un dataset più ampio;
         \item integrare test di prestazioni nella pipeline di sviluppo per intercettare eventuali regressioni.
     \end{itemize}
+    Inoltre è possibile continuare a monitorare e mantenere la sostenibilità del software anche nel tempo, attraverso una pipeline di integrazione continua che includa tutti gli strumenti di analisi, test e misurazioni applicati durante il corso.
 
 
 \end{document}
