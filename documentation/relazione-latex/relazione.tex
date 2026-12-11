@@ -244,10 +244,10 @@
 
     \subsection{Obiettivi per la sostenibilità economica}
     \begin{description}[style=nextline, leftmargin=1em, itemsep=1em]
-    \item[G6 -- Valutazione dei rischi legali delle librerie di terze parti]
-    \textbf{Descrizione:} Verificare le licenze delle librerie open source utilizzate dal progetto e le
-    vulnerabilità note delle versioni adottate, per accertare che le licenze non impongano vincoli incompatibili con l'uso previsto
-    e che le dipendenze non espongano il progetto a rischi legali o di manutenzione nel tempo.  \\
+    \item[G6 -- Valutazione dei rischi legali delle licenze software]
+    \textbf{Descrizione:} L'obiettivo è verificare le regole d'uso delle librerie esterne integrate nel progetto,
+    assicurando che non creino problemi legali, violazioni del diritto d'autore o limiti indesiderati su come il software
+    potrà essere distribuito e riutilizzato in futuro. \\
     \textbf{Tool(s):} \texttt{FOSSA} \\
     \textbf{SDG(s) collegati:} \textbf{SDG 8} (\textit{Decent Work and Economic Growth}) e \textbf{SDG 9} (\textit{Industry, Innovation, and Infrastructure}), poiché verificare la conformità delle licenze evita sanzioni e costi imprevisti, tutelando la stabilità economica del progetto e l'affidabilità dell'infrastruttura nel tempo.
     \end{description}
@@ -1264,7 +1264,7 @@ breakanywhere
     \subsubsection{Creedengo}
     Nella Figura~\ref{fig:confronto_creedengo} sono riportati i risultati dell'analisi statica di Creedengo
     effettuata in seguito alle modifiche, dove si può notare come il numero di issue rilevate dal tool sia
-    passato da 902 iniziali a 381. Nello specifico, le 381 issue rimanenti sono tutte relative alla stessa
+    passato da 902 iniziali a 382. Nello specifico, le 382 issue rimanenti sono tutte relative alla stessa
     regola "\texttt{The variable is never reassigned and can be 'final'}" e sono state considerate come falsi
     positivi, come spiegato nella Sezione~\ref{subsubsec:modifiche-performance}.
     \begin{figure}[H]
@@ -1362,6 +1362,8 @@ breakanywhere
         \caption{Confronto delle prestazioni dei benchmark JMH prima e dopo le modifiche.}
         \label{tab:jmh_comparison}
     \end{table}
+
+
 
     \subsubsection{JMeter}
 
@@ -1652,7 +1654,7 @@ breakanywhere
     \subsection{Economica}
     \subsubsection{FOSSA}
     L'analisi FOSSA sull'applicazione ha mostrato in partenza 2 dipendenze con stato Denied, 54 segnalazioni Flagged,
-    una dipendenza non riconosciuta e 94 vulnerabilità note.
+    una dipendenza non riconosciuta e 93 vulnerabilità note.
 
     I due problemi Denied riguardavano le componenti di JMH che è stato usato solo per misurare le prestazioni ed è
     quindi separato dall’applicazione. FOSSA lo ha bloccato perché è rilasciato sotto GPL-2.0, una licenza che di norma
@@ -1703,6 +1705,24 @@ breakanywhere
         \caption{After -- dashboard di FOSSA dopo gli interventi}
     \end{figure}
 
+    \subsection{Privacy}
+    Poiché RevHire gestisce dati personali di candidati e datori di lavoro
+    (email, curriculum, candidature, credenziali di accesso), si evidenziano
+    alcune criticità relative alla privacy e alla protezione dei dati:
+    \begin{itemize}
+        \item non risultano un'informativa sul trattamento dei dati, una
+        gestione del consenso e una politica di conservazione;
+        \item l'hashing delle credenziali non viene applicato nelle
+        funzionalità di reset e modifica della password, che salvano
+        la nuova password in chiaro fino al login successivo;
+        \item i curriculum caricati dagli utenti vengono salvati nel
+        repository, nella cartella \texttt{uploads}, e non in uno
+        storage dedicato e protetto.
+    \end{itemize}
+    Trattandosi di un progetto universitario non pensato per un uso reale,
+    queste criticità sono state documentate ma non corrette. In uno scenario
+    reale, invece, esporrebbero gli utenti al rischio di accessi non
+    autorizzati ai loro dati e il sistema a possibili violazioni del GDPR.
 
 
 \newpage
