@@ -1091,13 +1091,15 @@ breakanywhere
         (nello specifico: \textbf{97,98} per \emph{Login}, \textbf{96,96} per \emph{Registrazione},
         \textbf{94,55} per \emph{Dashboard Candidato}, \textbf{94,40} per \emph{Resume Builder} e
         \textbf{93,45} per \emph{Ricerca Lavori});
-        \item \textbf{Riduzione del carico di rete e snellezza del DOM:} grazie alla navigazione
-        client-side ottimizzata, all'eliminazione dei font esterni e alla sostituzione delle icone
-        con elementi SVG inline, il traffico di rete si azzera nella maggior parte delle transizioni
-        (\textbf{0 richieste} e \textbf{0~KB} trasferiti, con sole 2 richieste sulla vista di
-        \emph{Reset Password}) mantenendo una struttura del DOM estremamente contenuta
-        (da \textbf{38 elementi} nella \emph{Login} fino a un massimo di \textbf{127 elementi}
-        nella pagina \emph{Ricerca Lavori});
+        \item \textbf{Azzeramento delle richieste per sotto-risorse e snellezza del DOM:} grazie
+        all'eliminazione delle dipendenze da CDN esterni, all'integrazione inline di icone SVG e
+        stili di stampa e al riutilizzo della cache del browser durante la sessione di navigazione,
+        il caricamento delle singole viste server-side non genera richieste HTTP aggiuntive per
+        risorse secondarie nella maggior parte delle pagine analizzate (\textbf{0 richieste} extra
+        e \textbf{0~KB} di asset aggiuntivi trasferiti oltre al documento HTML, con sole 2 richieste
+        sulla vista di \emph{Reset Password}), mantenendo al contempo una struttura del DOM
+        estremamente contenuta (da \textbf{38 elementi} nella \emph{Login} fino a un massimo di
+        \textbf{127 elementi} nella pagina \emph{Ricerca Lavori});
         \item \textbf{Risoluzione di tutte le criticità sulle \emph{best practice}:} il tool
         restituisce esito positivo su tutti i controlli, confermando la corretta minificazione
         di CSS e JavaScript, l'assenza di font personalizzati esterni, l'ottimizzazione delle
